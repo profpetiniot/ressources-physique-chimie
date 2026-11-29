@@ -86,10 +86,9 @@ const RESSOURCES = [
     motsCles: "cours dipôle générateur récepteur circuit série dérivation court-circuit",
     liens: {
       pdf: "pdf/E1-rappels-electricite-4e.pdf",
-      // Retire les // devant une ligne quand le fichier correspondant est déposé dans le dépôt :
-      // carte: "interactif/carte-mentale-e1-rappels-electricite-4e.html",
-      // activite: "interactif/activite-e1-rappels-electricite-4e.html",
-      // quiz: "interactif/quiz-e1-rappels-electricite-4e.html"
+      carte: "interactif/e1-carte-mentale.html",
+      activite: "interactif/e1-activite.html",
+      quiz: "interactif/e1-quiz.html"
     }
   },
 
@@ -102,10 +101,9 @@ const RESSOURCES = [
     motsCles: "cours intensité ampère ampèremetre",
     liens: {
       pdf: "pdf/E2-intensite-du-courant-4e.pdf",
-      // Retire les // devant une ligne quand le fichier correspondant est déposé dans le dépôt :
-      // carte: "interactif/carte-mentale-e2-intensite-du-courant-4e.html",
-      // activite: "interactif/activite-e2-intensite-du-courant-4e.html",
-      // quiz: "interactif/quiz-e2-intensite-du-courant-4e.html"
+      carte: "interactif/e2-carte-mentale.html",
+      activite: "interactif/e2-activite.html",
+      quiz: "interactif/e2-quiz.html"
     }
   },
 
@@ -118,10 +116,9 @@ const RESSOURCES = [
     motsCles: "cours tension volt voltmètre adaptation",
     liens: {
       pdf: "pdf/E3-tension-electrique-4e.pdf",
-      // Retire les // devant une ligne quand le fichier correspondant est déposé dans le dépôt :
-      // carte: "interactif/carte-mentale-e3-tension-electrique-4e.html",
-      // activite: "interactif/activite-e3-tension-electrique-4e.html",
-      // quiz: "interactif/quiz-e3-tension-electrique-4e.html"
+      carte: "interactif/e3-carte-mentale.html",
+      activite: "interactif/e3-activite.html",
+      quiz: "interactif/e3-quiz.html"
     }
   },
 
@@ -134,10 +131,9 @@ const RESSOURCES = [
     motsCles: "cours résistance résistor loi d'ohm ohmmètre",
     liens: {
       pdf: "pdf/E4-la-resistance-4e.pdf",
-      // Retire les // devant une ligne quand le fichier correspondant est déposé dans le dépôt :
-      // carte: "interactif/carte-mentale-e4-la-resistance-4e.html",
-      // activite: "interactif/activite-e4-la-resistance-4e.html",
-      // quiz: "interactif/quiz-e4-la-resistance-4e.html"
+      carte: "interactif/e4-carte-mentale.html",
+      activite: "interactif/e4-activite.html",
+      quiz: "interactif/e4-quiz.html"
     }
   }
 
