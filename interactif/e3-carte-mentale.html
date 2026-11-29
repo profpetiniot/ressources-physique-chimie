@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3 · La tension électrique : carte mentale</title>
+<style>
+:root{--bg:#f5f7fa;--fg:#17202e;--card:#fff;--mut:#5b6678;--bd:#d5dbe5;--ac:#1f5fbf;--ok:#17803f;--ko:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#12161d;--fg:#e8ecf3;--card:#1b212c;--mut:#9aa6ba;--bd:#334055;--ac:#7fa8ff;--ok:#4cc98a;--ko:#ff8080}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Georgia,"Times New Roman",serif;background:var(--bg);color:var(--fg)}
+main{max-width:880px;margin:auto;padding:16px}
+h1{font-size:1.5rem;margin:.3em 0}
+h3{margin:0;font-size:1.05rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:12px 0}
+.root{background:var(--ac);color:#fff;text-align:center;padding:14px 18px;border-radius:999px;max-width:420px;margin:18px auto 0;font-weight:700;position:relative}
+.root:after{content:"";position:absolute;left:50%;top:100%;height:18px;border-left:3px solid var(--ac)}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;border-top:3px solid var(--ac);padding-top:14px}
+.b{border-left:8px solid var(--c);padding:10px 12px;width:100%}
+.b ul{margin:8px 0 0;padding-left:18px;display:none}
+.b.open ul{display:block}
+.b.open{background:var(--card)}
+.q{margin:14px 0}
+.q .o{display:block;width:100%;margin:5px 0}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.o.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,var(--card))}
+.ex{color:var(--mut);margin:4px 0 0;font-size:.95rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols button{width:100%;margin-bottom:8px}
+.cols button.sel{border-color:var(--ac);outline:2px solid var(--ac)}
+.cols button.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));cursor:default}
+.cols button.bad{border-color:var(--ko)}
+input{font:inherit;padding:8px;width:140px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
+.sc{font-weight:700;margin:10px 0}
+.msg{min-height:1.5em;margin:8px 0}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<h1>E3 · La tension électrique : carte mentale</h1>
+<div id="v"></div>
+</main>
+<script>
+const d={"t":"E3 · La tension électrique","map":[["Notion et mesure",["Tension U, unité : volt (V)","1 V = 1000 mV = 0,001 kV","Différence d’état électrique entre deux points","Existe aux bornes de chaque dipôle"]],["Voltmètre",["Branché en dérivation aux bornes du dipôle","Bornes « VΩ » et « COM »","Calibre le plus grand possible, puis on diminue","Borne V du côté + du générateur"]],["Circuit en série",["Loi d’additivité : Ugéné = U1 + U2 + …","L’ordre des dipôles ne change pas les tensions"]],["Cas particuliers",["Circuit ouvert : 0 V aux bornes des récepteurs, Ugéné aux bornes de l’interrupteur","Fil : U = 0 V","Interrupteur fermé : U = 0 V"]],["Dérivation et adaptation",["Ugéné = somme des tensions des récepteurs d’une même boucle","Adapter : choisir le générateur qui donne aux récepteurs leurs valeurs nominales"]]],"pairs":[["Tension électrique","Se mesure en volts (V)"],["Voltmètre","Se branche en dérivation"],["Circuit en série","Ugéné = somme des tensions des récepteurs"],["Circuit en dérivation","Ugéné = somme des tensions d’une même boucle"],["Interrupteur fermé","U = 0 V"],["1 V","1000 mV"]],"q":[["Comment branche-t-on un voltmètre ?",["En série","En dérivation aux bornes du dipôle","Entre deux fils","Dans la branche principale"],1,"Contrairement à l’ampèremètre."],["Série : générateur 6 V, deux lampes. U1 = 4 V. Que vaut U2 ?",["10 V","4 V","2 V","6 V"],2,"Ugéné = U1 + U2, donc U2 = 6 − 4 = 2 V."],["Circuit ouvert : quelle tension aux bornes de l’interrupteur ?",["0 V","Celle du générateur","La moitié de celle du générateur","Celle des lampes"],1,"Aucune tension aux bornes des récepteurs, toute la tension est aux bornes de l’interrupteur."],["Quelle est la tension aux bornes d’un interrupteur fermé ?",["0 V","6 V","Celle du générateur","12 V"],0,"Un interrupteur fermé est identique à un fil."],["En dérivation, la tension du générateur est égale à la somme des tensions des récepteurs…",["de tout le circuit","d’une même boucle","de la branche principale","de la plus grande branche"],1,"Pour chaque boucle du circuit."],["Une lampe « 6 V ; 100 mA » est branchée sur une pile de 4,5 V. Elle brille…",["normalement","plus fort que la normale","moins fort que la normale","pas du tout"],2,"La tension est inférieure à la tension nominale."],["Deux lampes identiques « 6 V » en série sur un générateur 6 V. Elles brillent…",["normalement","très fort","peu (3 V chacune)","pas du tout"],2,"6 V partagés entre deux lampes identiques : 3 V chacune."]]};
+const C=["#1f5fbf","#c0392b","#17803f","#b7791f","#7b3fa0"];
+const $=s=>document.querySelector(s);
+$("#v").innerHTML='<div class="root">'+d.t+'</div><div class="br">'+d.map.map((b,i)=>'<button class="b" style="--c:'+C[i%5]+'"><h3>'+b[0]+'</h3><ul>'+b[1].map(x=>'<li>'+x+'</li>').join("")+'</ul></button>').join("")+'</div><p class="ex">Clique sur chaque branche pour la déplier. <button id="all">Tout déplier</button></p>';
+document.querySelectorAll(".b").forEach(b=>b.onclick=()=>b.classList.toggle("open"));
+$("#all").onclick=()=>document.querySelectorAll(".b").forEach(b=>b.classList.add("open"));
+</script></body></html>
