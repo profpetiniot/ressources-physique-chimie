@@ -119,7 +119,8 @@ const RESSOURCES = [
       pdf: "pdf/E3-tension-electrique-4e.pdf",
       carte: "interactif/e3-carte-mentale.html",
       activite: "interactif/e3-activite.html",
-      quiz: "interactif/e3-quiz.html"
+      quiz: "interactif/e3-quiz.html",
+      animation: "interactif/animation-voltmetre-derivation-4e.html"
     }
   },
 
