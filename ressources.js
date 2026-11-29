@@ -103,7 +103,8 @@ const RESSOURCES = [
       pdf: "pdf/E2-intensite-du-courant-4e.pdf",
       carte: "interactif/e2-carte-mentale.html",
       activite: "interactif/e2-activite.html",
-      quiz: "interactif/e2-quiz.html"
+      quiz: "interactif/e2-quiz.html",
+      animation: "interactif/animation-ampermetre-serie-4e.html"
     }
   },
 
