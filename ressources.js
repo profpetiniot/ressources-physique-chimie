@@ -75,6 +75,66 @@ const RESSOURCES = [
       activite: "interactif/activite-a3-changements-etat-6e.html",
       quiz: "interactif/quiz-a3-etats-physiques-6e.html"
     }
+  },
+
+   {
+    niveau: "4e",
+    type: "cours",
+    code: "E1",
+    titre: "Rappels d'électricité",
+    description: "Chapitre E1 : Rappels d'électricité de la classe de 5ème.",
+    motsCles: "cours dipôle générateur récepteur circuit série dérivation court-circuit",
+    liens: {
+      pdf: "pdf/e1-rappels-electricite-4e.pdf",
+      carte: "interactif/carte-mentale-e1-rappels-electrcite-4e.html",
+      activite: "interactif/activite-e1-rappels-electrcite-4e.html",
+      quiz: "interactif/quiz-e1-rappels-electrcite-4e.html"
+    }
+  },
+
+    {
+    niveau: "4e",
+    type: "cours",
+    code: "E2",
+    titre: "L'intensité du courant",
+    description: "Chapitre E2 : L'intensité du courant.",
+    motsCles: "cours intensité ampère ampèremetre",
+    liens: {
+      pdf: "pdf/e2-intensite-du-courant-4e.pdf",
+      carte: "interactif/carte-mentale-e2-intensite-du-courant-4e.html",
+      activite: "interactif/activite-e2-intensite-du-courant-4e.html",
+      quiz: "interactif/quiz-e2-intensite-du-courant-4e.html"
+    }
+  },
+
+    {
+    niveau: "4e",
+    type: "cours",
+    code: "E3",
+    titre: "La tension électrique",
+    description: "Chapitre E3 : La tension électrique des dipôles.",
+    motsCles: "cours tension volt voltmètre adaptation",
+    liens: {
+      pdf: "pdf/e3-tension-electrique-4e.pdf",
+      carte: "interactif/carte-mentale-e3-tension-electrique-4e.html",
+      activite: "interactif/activite-e3-tension-electrique-4e.html",
+      quiz: "interactif/quiz-e3-tension-electrique-4e.html"
+    }
+  },
+
+    {
+    niveau: "4e",
+    type: "cours",
+    code: "E4",
+    titre: "La résistance",
+    description: "Chapitre E4 : La résistance électrique.",
+    motsCles: "cours résistance résistor loi d'ohm ohmmètre",
+    liens: {
+      pdf: "pdf/e4-la-resistance-4e.pdf",
+      carte: "interactif/carte-mentale-e4-la-resistance-4e.html",
+      activite: "interactif/activite-e4-la-resistance-4e.html",
+      quiz: "interactif/quiz-e4-la-resistance-4e.html"
+    }
   }
 
 ];
