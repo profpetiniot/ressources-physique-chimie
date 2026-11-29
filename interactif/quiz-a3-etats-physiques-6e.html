@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — États physiques et changement d'état | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre A3 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>États physiques et changement d'état</h1>
+  <p>9 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {q:"Combien existe-t-il d'états physiques ?",
+   options:["Deux","Trois","Quatre","Cinq"],
+   correct:1,
+   explain:"Il existe trois états physiques : solide, liquide et gazeux."},
+  {q:"Un solide a-t-il une forme propre ?",
+   options:["Oui, il garde sa forme quel que soit le récipient","Non, il prend la forme de son récipient","Non, il occupe tout le volume disponible","Cela dépend du solide"],
+   correct:0,
+   explain:"Un solide a une forme propre : il garde sa forme quel que soit son récipient."},
+  {q:"Qu'est-ce que la « surface libre » d'un liquide ?",
+   options:["Le fond du récipient","La partie du liquide en contact avec l'air","La totalité du liquide","Une propriété des solides"],
+   correct:1,
+   explain:"La surface libre est la partie du liquide en contact avec l'air ; elle est plane et horizontale."},
+  {q:"Un gaz occupe-t-il tout le volume disponible ?",
+   options:["Oui","Non, il garde une forme propre","Seulement s'il est chauffé","Seulement la vapeur d'eau"],
+   correct:0,
+   explain:"Un gaz occupe toujours tout le volume disponible : il n'a pas de forme propre."},
+  {q:"Comment appelle-t-on le passage de l'état solide à l'état liquide ?",
+   options:["La vaporisation","La fusion","La solidification","La sublimation"],
+   correct:1,
+   explain:"Le passage du solide au liquide s'appelle la fusion ; le passage inverse est la solidification."},
+  {q:"Comment appelle-t-on le passage de l'état liquide à l'état gazeux ?",
+   options:["La liquéfaction","La sublimation","La vaporisation","La fusion"],
+   correct:2,
+   explain:"Le passage du liquide au gaz s'appelle la vaporisation ; le passage inverse est la liquéfaction."},
+  {q:"Quelle est la différence entre évaporation et ébullition ?",
+   options:["Il n'y a aucune différence","L'évaporation se produit à température ambiante, l'ébullition à 100 °C pour l'eau","L'ébullition concerne les solides","L'évaporation ne concerne que l'eau salée"],
+   correct:1,
+   explain:"La vaporisation à température ambiante est appelée évaporation ; à 100 °C (pour l'eau), on parle d'ébullition."},
+  {q:"Pendant le changement d'état d'un corps pur, la température…",
+   options:["augmente rapidement","diminue rapidement","reste constante (palier de température)","devient négative"],
+   correct:2,
+   explain:"Pendant un changement d'état, un corps pur a une température constante : c'est le palier de température."},
+  {q:"À quelles températures l'eau change-t-elle d'état ?",
+   options:["0 °C et 100 °C","-114 °C et 78 °C","1538 °C et 2861 °C","10 °C et 90 °C"],
+   correct:0,
+   explain:"L'eau change d'état à 0 °C (fusion/solidification) et à 100 °C (vaporisation/liquéfaction)."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

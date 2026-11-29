@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Les matériaux et leurs utilisations | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre A1 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Les matériaux et leurs utilisations</h1>
+  <p>8 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {q:"Qu'est-ce qu'un matériau ?",
+   options:["Une chose définie par sa forme, sa couleur et sa fonction","Toute matière entrant dans la fabrication d'un objet","Un objet recyclable","Un objet fabriqué en usine"],
+   correct:1,
+   explain:"Un matériau est toute matière entrant dans la fabrication d'un objet. C'est l'objet qui est défini par sa forme, sa couleur et sa fonction."},
+  {q:"Le PVC et le polyéthylène appartiennent à la famille des matières…",
+   options:["organiques","métalliques","plastiques","céramiques"],
+   correct:2,
+   explain:"Les matières plastiques sont issues du pétrole : PVC, polyéthylène, polystyrène…"},
+  {q:"Le coton et le bois appartiennent à la famille des matières…",
+   options:["organiques","plastiques","métalliques","céramiques ou minérales"],
+   correct:0,
+   explain:"Les matières organiques sont issues des végétaux ou des animaux : coton, bois, laine, cuir…"},
+  {q:"Le verre et la brique appartiennent à la famille des matières…",
+   options:["organiques","métalliques","céramiques ou minérales","plastiques"],
+   correct:2,
+   explain:"Les matières céramiques ou minérales sont issues de la roche, de la terre ou de l'argile."},
+  {q:"D'où viennent les matériaux métalliques ?",
+   options:["Du pétrole","Des minerais","Des végétaux","De la roche"],
+   correct:1,
+   explain:"Les matériaux métalliques (acier, aluminium, cuivre…) sont issus des minerais."},
+  {q:"Récupérer ou réparer un produit en gardant sa fonction initiale, c'est…",
+   options:["recycler","valoriser","réemployer","réutiliser"],
+   correct:2,
+   explain:"Réemployer consiste à récupérer ou réparer un produit en conservant sa fonction initiale."},
+  {q:"Transformer la matière d'un objet usagé en un nouveau produit, c'est…",
+   options:["réemployer","recycler","réutiliser","jeter"],
+   correct:1,
+   explain:"Recycler permet de transformer la matière en de nouveaux produits."},
+  {q:"Pourquoi ne faut-il jamais jeter un matériau dans la nature ?",
+   options:["Parce que c'est interdit par la loi dans tous les cas","Parce que le temps de décomposition est très variable, parfois très long","Parce que cela coûte cher","Parce que les matériaux sont tous toxiques"],
+   correct:1,
+   explain:"Chaque matériau a un temps de décomposition très variable (quelques mois pour le papier, environ 4000 ans pour le verre)."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

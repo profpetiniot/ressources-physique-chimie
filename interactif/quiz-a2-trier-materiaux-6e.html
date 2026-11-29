@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Comment trier les matériaux ? | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre A2 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Comment trier les matériaux ?</h1>
+  <p>8 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {q:"Que faut-il approcher d'un matériau pour tester s'il est aimanté ?",
+   options:["Une pile","Un aimant","Une lampe","De l'eau salée"],
+   correct:1,
+   explain:"On approche un aimant du matériau et on observe s'il y a attraction."},
+  {q:"Quels matériaux sont attirés par un aimant ?",
+   options:["Tous les métaux","Uniquement les métaux ferreux (qui contiennent du fer)","Tous les solides","Uniquement l'or et l'argent"],
+   correct:1,
+   explain:"Seuls les métaux ferreux, qui contiennent du fer, subissent les effets de l'aimantation."},
+  {q:"Dans le montage pile + lampe + matériau à tester, que signifie « la lampe brille » ?",
+   options:["Le matériau est aimanté","Le matériau est isolant","Le matériau est conducteur","Le matériau est élastique"],
+   correct:2,
+   explain:"Un matériau est conducteur s'il laisse passer le courant électrique : la lampe brille."},
+  {q:"Les matériaux conducteurs sont principalement…",
+   options:["les métaux","les plastiques","les céramiques","les matières organiques"],
+   correct:0,
+   explain:"On s'aperçoit que les matériaux conducteurs sont les métaux."},
+  {q:"Parmi l'or, l'argent et le cuivre, que peut-on dire ?",
+   options:["Ce sont des isolants","Ce sont de très bons conducteurs","Ils sont aimantés","Ils sont élastiques"],
+   correct:1,
+   explain:"Certains métaux comme l'or, l'argent et le cuivre sont de très bons conducteurs."},
+  {q:"L'eau pure est-elle conductrice ?",
+   options:["Oui, toujours","Non, elle est isolante","Oui, mais seulement si elle est chaude","Non, elle est aimantée"],
+   correct:1,
+   explain:"L'eau pure est isolante, mais l'eau salée, elle, est conductrice."},
+  {q:"Quand on suspend des masses de plus en plus grandes à un élastique, que se passe-t-il ?",
+   options:["Il se raccourcit","Il ne change pas de longueur","Il s'allonge de plus en plus","Il devient aimanté"],
+   correct:2,
+   explain:"Plus la masse suspendue est importante, plus l'élastique s'allonge."},
+  {q:"Deux élastiques de mêmes dimensions donnent des allongements différents pour les mêmes masses. Qu'en déduit-on ?",
+   options:["Ils sont faits du même matériau","Ils ne sont pas faits du même matériau","L'un des deux est aimanté","L'expérience n'est pas fiable"],
+   correct:1,
+   explain:"Deux élastiques identiques devraient donner des résultats identiques : des résultats différents indiquent des matériaux différents."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>
