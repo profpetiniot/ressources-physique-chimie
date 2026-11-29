@@ -77,7 +77,7 @@ const RESSOURCES = [
     }
   },
 
-   {
+  {
     niveau: "4e",
     type: "cours",
     code: "E1",
@@ -85,14 +85,15 @@ const RESSOURCES = [
     description: "Chapitre E1 : Rappels d'électricité de la classe de 5ème.",
     motsCles: "cours dipôle générateur récepteur circuit série dérivation court-circuit",
     liens: {
-      pdf: "pdf/e1-rappels-electricite-4e.pdf",
-      carte: "interactif/carte-mentale-e1-rappels-electrcite-4e.html",
-      activite: "interactif/activite-e1-rappels-electrcite-4e.html",
-      quiz: "interactif/quiz-e1-rappels-electrcite-4e.html"
+      pdf: "pdf/E1-rappels-electricite-4e.pdf",
+      // Retire les // devant une ligne quand le fichier correspondant est déposé dans le dépôt :
+      // carte: "interactif/carte-mentale-e1-rappels-electricite-4e.html",
+      // activite: "interactif/activite-e1-rappels-electricite-4e.html",
+      // quiz: "interactif/quiz-e1-rappels-electricite-4e.html"
     }
   },
 
-    {
+  {
     niveau: "4e",
     type: "cours",
     code: "E2",
@@ -100,14 +101,15 @@ const RESSOURCES = [
     description: "Chapitre E2 : L'intensité du courant.",
     motsCles: "cours intensité ampère ampèremetre",
     liens: {
-      pdf: "pdf/e2-intensite-du-courant-4e.pdf",
-      carte: "interactif/carte-mentale-e2-intensite-du-courant-4e.html",
-      activite: "interactif/activite-e2-intensite-du-courant-4e.html",
-      quiz: "interactif/quiz-e2-intensite-du-courant-4e.html"
+      pdf: "pdf/E2-intensite-du-courant-4e.pdf",
+      // Retire les // devant une ligne quand le fichier correspondant est déposé dans le dépôt :
+      // carte: "interactif/carte-mentale-e2-intensite-du-courant-4e.html",
+      // activite: "interactif/activite-e2-intensite-du-courant-4e.html",
+      // quiz: "interactif/quiz-e2-intensite-du-courant-4e.html"
     }
   },
 
-    {
+  {
     niveau: "4e",
     type: "cours",
     code: "E3",
@@ -115,14 +117,15 @@ const RESSOURCES = [
     description: "Chapitre E3 : La tension électrique des dipôles.",
     motsCles: "cours tension volt voltmètre adaptation",
     liens: {
-      pdf: "pdf/e3-tension-electrique-4e.pdf",
-      carte: "interactif/carte-mentale-e3-tension-electrique-4e.html",
-      activite: "interactif/activite-e3-tension-electrique-4e.html",
-      quiz: "interactif/quiz-e3-tension-electrique-4e.html"
+      pdf: "pdf/E3-tension-electrique-4e.pdf",
+      // Retire les // devant une ligne quand le fichier correspondant est déposé dans le dépôt :
+      // carte: "interactif/carte-mentale-e3-tension-electrique-4e.html",
+      // activite: "interactif/activite-e3-tension-electrique-4e.html",
+      // quiz: "interactif/quiz-e3-tension-electrique-4e.html"
     }
   },
 
-    {
+  {
     niveau: "4e",
     type: "cours",
     code: "E4",
@@ -130,10 +133,11 @@ const RESSOURCES = [
     description: "Chapitre E4 : La résistance électrique.",
     motsCles: "cours résistance résistor loi d'ohm ohmmètre",
     liens: {
-      pdf: "pdf/e4-la-resistance-4e.pdf",
-      carte: "interactif/carte-mentale-e4-la-resistance-4e.html",
-      activite: "interactif/activite-e4-la-resistance-4e.html",
-      quiz: "interactif/quiz-e4-la-resistance-4e.html"
+      pdf: "pdf/E4-la-resistance-4e.pdf",
+      // Retire les // devant une ligne quand le fichier correspondant est déposé dans le dépôt :
+      // carte: "interactif/carte-mentale-e4-la-resistance-4e.html",
+      // activite: "interactif/activite-e4-la-resistance-4e.html",
+      // quiz: "interactif/quiz-e4-la-resistance-4e.html"
     }
   }
 
