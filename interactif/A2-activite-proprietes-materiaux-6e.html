@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activité — Propriétés des matériaux | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.predict-table{width:100%;border-collapse:collapse;margin-bottom:6px;}
+.predict-table td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.predict-table td.mat{font-weight:600;}
+.predict-table .choice-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.choice-btn{
+  background:var(--paper);border:2px solid var(--line);border-radius:999px;
+  padding:5px 14px;font-size:.85rem;cursor:pointer;font-family:'Inter',sans-serif;
+}
+.choice-btn.pick{border-color:var(--sel-bd);background:var(--sel-bg);color:var(--ink);}
+.result-tag{font-size:.82rem;font-weight:700;padding:3px 10px;border-radius:999px;display:none;}
+.result-tag.show{display:inline-block;}
+.result-tag.ok{background:var(--good-bg);color:var(--good);}
+.result-tag.ko{background:var(--bad-bg);color:var(--bad);}
+.chart-wrap{background:var(--paper);border-radius:10px;padding:14px;}
+.chart-legend{display:flex;gap:18px;font-size:.85rem;margin-top:6px;justify-content:center;}
+.chart-legend span{display:flex;align-items:center;gap:6px;}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre A2 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Activité interactive</p>
+  <h1>Teste les propriétés des matériaux</h1>
+  <p>Fais une prédiction pour chaque matériau, puis révèle la réponse.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="bench">
+    <h2>1. Le matériau est-il aimanté ?</h2>
+    <p class="instructions">Pour chaque matériau, clique sur « Aimanté » ou « Non aimanté », puis sur l'œil pour vérifier.</p>
+    <table class="predict-table" id="table-aimant"></table>
+    <div class="score-row">
+      <span class="score" id="score-aimant">0 / 0 vérifiés</span>
+      <button class="btn ghost" id="reset-aimant">Recommencer</button>
+    </div>
+  </section>
+
+  <section class="bench">
+    <h2>2. Conducteur ou isolant ?</h2>
+    <p class="instructions">Imagine le montage pile + lampe + matériau à tester : la lampe brille-t-elle ?</p>
+    <table class="predict-table" id="table-conduc"></table>
+    <div class="score-row">
+      <span class="score" id="score-conduc">0 / 0 vérifiés</span>
+      <button class="btn ghost" id="reset-conduc">Recommencer</button>
+    </div>
+  </section>
+
+  <section class="bench">
+    <h2>3. L'élasticité : deux élastiques, deux résultats</h2>
+    <p class="instructions">Des masses de 50 à 500 g ont été suspendues à deux élastiques. Voici l'allongement mesuré pour chacun.</p>
+    <div class="chart-wrap">
+      <svg id="chart" viewBox="0 0 560 260" style="width:100%;height:auto;" role="img" aria-label="Graphique de l'allongement de deux élastiques en fonction de la masse suspendue"></svg>
+      <div class="chart-legend">
+        <span><i class="swatch" style="background:#6d5dfc"></i> Élastique 1</span>
+        <span><i class="swatch" style="background:#c75146"></i> Élastique 2</span>
+      </div>
+    </div>
+    <p class="instructions" style="margin-top:14px;">Observe les deux courbes : pour une même masse, l'allongement n'est pas identique. Que peut-on en conclure ?</p>
+    <details>
+      <summary class="btn ghost" style="display:inline-block;">Voir la réponse</summary>
+      <p class="instructions" style="margin-top:10px;">Deux élastiques identiques devraient donner les mêmes résultats. Ici, les résultats sont différents : les deux élastiques ne sont donc <strong>pas faits du même matériau</strong>.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — activité d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+function buildPredict(opts){
+  const table=document.getElementById(opts.tableId);
+  const scoreEl=document.getElementById(opts.scoreId);
+  const resetBtn=document.getElementById(opts.resetId);
+  let checked=0;
+
+  function render(){
+    table.innerHTML='';
+    checked=0;
+    opts.items.forEach((item,idx)=>{
+      const tr=document.createElement('tr');
+      const tdMat=document.createElement('td');
+      tdMat.className='mat';
+      tdMat.textContent=item.name;
+      const tdChoice=document.createElement('td');
+      const btnsWrap=document.createElement('div');
+      btnsWrap.className='choice-btns';
+      const b1=document.createElement('button');
+      b1.className='choice-btn'; b1.type='button'; b1.textContent=opts.labelYes;
+      const b2=document.createElement('button');
+      b2.className='choice-btn'; b2.type='button'; b2.textContent=opts.labelNo;
+      const resultTag=document.createElement('span');
+      resultTag.className='result-tag';
+      [b1,b2].forEach((b,i)=>{
+        b.addEventListener('click',()=>{
+          if(item.revealed) return;
+          item.guess = i===0;
+          b1.classList.toggle('pick',i===0);
+          b2.classList.toggle('pick',i===1);
+        });
+      });
+      btnsWrap.append(b1,b2);
+      const checkBtn=document.createElement('button');
+      checkBtn.className='btn ghost';
+      checkBtn.style.marginLeft='10px';
+      checkBtn.style.fontSize='.8rem';
+      checkBtn.style.padding='5px 12px';
+      checkBtn.textContent='Vérifier';
+      checkBtn.addEventListener('click',()=>{
+        if(item.guess===undefined || item.revealed) return;
+        item.revealed=true;
+        const good=item.guess===item.answer;
+        resultTag.textContent=good?'Correct ✓':(opts.labelYes+' / '+opts.labelNo+' : '+(item.answer?opts.labelYes:opts.labelNo));
+        resultTag.className='result-tag show '+(good?'ok':'ko');
+        checked++;
+        scoreEl.textContent=checked+' / '+opts.items.length+' vérifiés';
+      });
+      btnsWrap.appendChild(checkBtn);
+      tdChoice.appendChild(btnsWrap);
+      const tdResult=document.createElement('td');
+      tdResult.appendChild(resultTag);
+      tr.append(tdMat,tdChoice,tdResult);
+      table.appendChild(tr);
+    });
+    scoreEl.textContent='0 / '+opts.items.length+' vérifiés';
+  }
+
+  resetBtn.addEventListener('click',()=>{
+    opts.items.forEach(i=>{delete i.guess; i.revealed=false;});
+    render();
+  });
+  render();
+}
+
+buildPredict({
+  tableId:'table-aimant', scoreId:'score-aimant', resetId:'reset-aimant',
+  labelYes:'Aimanté', labelNo:'Non aimanté',
+  items:[
+    {name:'Fer',answer:true},
+    {name:'Acier (contient du fer)',answer:true},
+    {name:'Cuivre',answer:false},
+    {name:'Aluminium',answer:false},
+    {name:'Or',answer:false},
+    {name:'Plastique',answer:false},
+  ]
+});
+
+buildPredict({
+  tableId:'table-conduc', scoreId:'score-conduc', resetId:'reset-conduc',
+  labelYes:'Conducteur', labelNo:'Isolant',
+  items:[
+    {name:'Cuivre',answer:true},
+    {name:'Aluminium',answer:true},
+    {name:'Plastique',answer:false},
+    {name:'Bois',answer:false},
+    {name:'Verre',answer:false},
+    {name:'Eau pure',answer:false},
+    {name:'Eau salée',answer:true},
+  ]
+});
+
+/* graphique élasticité */
+(function(){
+  const data1=[[0,0],[50,0.6],[100,2.0],[200,6.0],[300,10.8],[400,15.3],[500,18.6]];
+  const data2=[[0,0],[50,1.0],[100,2.7],[200,7.9],[300,14.5],[400,18.4],[500,21.0]];
+  const svg=document.getElementById('chart');
+  const W=560,H=260,pad=40;
+  const maxX=500,maxY=22;
+  function x(v){return pad+(v/maxX)*(W-2*pad);}
+  function y(v){return H-pad-(v/maxY)*(H-2*pad);}
+  function pathFor(data){
+    return data.map((p,i)=>(i===0?'M':'L')+x(p[0])+' '+y(p[1])).join(' ');
+  }
+  let svgContent='';
+  // axes
+  svgContent+='<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#5b6b78" stroke-width="1.5"/>';
+  svgContent+='<line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(H-pad)+'" stroke="#5b6b78" stroke-width="1.5"/>';
+  svgContent+='<text x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="#5b6b78">Masse suspendue (g)</text>';
+  svgContent+='<text x="14" y="'+(H/2)+'" text-anchor="middle" font-size="12" fill="#5b6b78" transform="rotate(-90 14 '+(H/2)+')">Allongement (cm)</text>';
+  [0,100,200,300,400,500].forEach(v=>{
+    svgContent+='<text x="'+x(v)+'" y="'+(H-pad+16)+'" text-anchor="middle" font-size="10" fill="#5b6b78">'+v+'</text>';
+  });
+  [0,5,10,15,20].forEach(v=>{
+    svgContent+='<text x="'+(pad-8)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="10" fill="#5b6b78">'+v+'</text>';
+  });
+  svgContent+='<path d="'+pathFor(data1)+'" fill="none" stroke="#6d5dfc" stroke-width="2.5"/>';
+  svgContent+='<path d="'+pathFor(data2)+'" fill="none" stroke="#c75146" stroke-width="2.5"/>';
+  data1.forEach(p=>svgContent+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="3.5" fill="#6d5dfc"/>');
+  data2.forEach(p=>svgContent+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="3.5" fill="#c75146"/>');
+  svg.innerHTML=svgContent;
+})();
+</script>
+</body>
+</html>

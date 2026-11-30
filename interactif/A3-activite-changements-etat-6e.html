@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activité — Changements d'état | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.diagram-row{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;}
+.diagram-col{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.chart-wrap{background:var(--paper);border-radius:10px;padding:14px;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre A3 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Activité interactive</p>
+  <h1>Les changements d'état en action</h1>
+  <p>Clique sur les flèches pour découvrir le nom de chaque changement d'état, puis entraîne-toi à reconnaître les états.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="bench">
+    <h2>1. Le diagramme des changements d'état</h2>
+    <p class="instructions">Clique sur une flèche entre deux états pour afficher son nom.</p>
+    <div class="diagram-row">
+      <div class="state-box">Solide</div>
+      <div class="diagram-col">
+        <button class="arrow-btn" data-from="Solide" data-to="Liquide" data-name="Fusion" data-dir="chauffe">Fusion →</button>
+        <button class="arrow-btn" data-from="Liquide" data-to="Solide" data-name="Solidification" data-dir="refroidit">← Solidification</button>
+      </div>
+      <div class="state-box">Liquide</div>
+      <div class="diagram-col">
+        <button class="arrow-btn" data-from="Liquide" data-to="Gaz" data-name="Vaporisation" data-dir="chauffe">Vaporisation →</button>
+        <button class="arrow-btn" data-from="Gaz" data-to="Liquide" data-name="Liquéfaction" data-dir="refroidit">← Liquéfaction</button>
+      </div>
+      <div class="state-box">Gaz</div>
+    </div>
+    <div class="diagram-row" style="margin-top:4px;">
+      <button class="arrow-btn" data-from="Solide" data-to="Gaz" data-name="Sublimation" data-dir="chauffe">Solide → Gaz : Sublimation</button>
+      <button class="arrow-btn" data-from="Gaz" data-to="Solide" data-name="Condensation en solide" data-dir="refroidit">Gaz → Solide : Condensation en solide</button>
+    </div>
+    <div class="arrow-caption" id="caption">Clique sur une flèche pour voir le nom du changement d'état.</div>
+  </section>
+
+  <section class="bench">
+    <h2>2. Solide, liquide ou gazeux ?</h2>
+    <p class="instructions">Classe chaque forme de l'eau dans le bon état physique.</p>
+    <div class="chip-bank" id="bank3"></div>
+    <div class="zones" id="zones3">
+      <div class="zone" data-zone="solide" style="--zone-c:#607d8b;--zone-bg:#e7ebed"><h4>Solide</h4><div class="placed-list"></div></div>
+      <div class="zone" data-zone="liquide" style="--zone-c:#2f8f7a;--zone-bg:#e3f1ee"><h4>Liquide</h4><div class="placed-list"></div></div>
+      <div class="zone" data-zone="gazeux" style="--zone-c:#c75146;--zone-bg:#fbe8e5"><h4>Gazeux</h4><div class="placed-list"></div></div>
+    </div>
+    <div class="score-row">
+      <span class="score" id="score3">Score : 0 / 7</span>
+      <button class="btn ghost" id="reset3">Recommencer</button>
+    </div>
+    <div class="feedback-msg" id="feedback3"></div>
+  </section>
+
+  <section class="bench">
+    <h2>3. Le palier de température</h2>
+    <p class="instructions">Expérience : on relève la température de l'eau pure toutes les 15 secondes pendant sa solidification.</p>
+    <div class="chart-wrap">
+      <svg id="chart" viewBox="0 0 560 260" style="width:100%;height:auto;" role="img" aria-label="Graphique de la température de l'eau en fonction du temps lors de sa solidification"></svg>
+    </div>
+    <p class="instructions" style="margin-top:12px;">La zone plate, autour de 0 °C, est le <strong>palier de température</strong> : l'eau liquide et la glace coexistent pendant que le changement d'état se fait. Un mélange, lui, n'a pas de palier.</p>
+  </section>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — activité d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+/* diagramme des flèches */
+const caption=document.getElementById('caption');
+document.querySelectorAll('.arrow-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.arrow-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const dirText=btn.dataset.dir==='chauffe'?'on chauffe':'on refroidit';
+    caption.innerHTML='<strong>'+btn.dataset.name+'</strong> : passage de '+btn.dataset.from.toLowerCase()+' à '+btn.dataset.to.toLowerCase()+' (' +dirText+ ').';
+  });
+});
+
+/* tri des états */
+(function(){
+  const bank=document.getElementById('bank3');
+  const zoneEls=[...document.querySelectorAll('#zones3 .zone')];
+  const scoreEl=document.getElementById('score3');
+  const feedbackEl=document.getElementById('feedback3');
+  const resetBtn=document.getElementById('reset3');
+  const items=[
+    {label:'Glace',zone:'solide'},
+    {label:'Grêle',zone:'solide'},
+    {label:'Neige',zone:'solide'},
+    {label:'Pluie',zone:'liquide'},
+    {label:'Eau douce',zone:'liquide'},
+    {label:'Rosée',zone:'liquide'},
+    {label:'Vapeur d\'eau',zone:'gazeux'},
+  ];
+  let selected=null, correctCount=0;
+  function render(){
+    bank.innerHTML='';
+    items.forEach(item=>{
+      if(item.placed) return;
+      const chip=document.createElement('button');
+      chip.className='chip'; chip.type='button'; chip.textContent=item.label;
+      if(selected===item) chip.classList.add('selected');
+      chip.addEventListener('click',()=>{selected=(selected===item?null:item);render();});
+      bank.appendChild(chip);
+    });
+  }
+  function flash(el,ok){el.classList.add(ok?'flash-good':'flash-bad');setTimeout(()=>el.classList.remove(ok?'flash-good':'flash-bad'),500);}
+  function updateScore(){
+    scoreEl.textContent='Score : '+correctCount+' / '+items.length;
+    if(correctCount===items.length){feedbackEl.textContent='Bravo, toutes les formes de l\'eau sont bien classées !';feedbackEl.className='feedback-msg show good';}
+  }
+  zoneEls.forEach(zoneEl=>{
+    zoneEl.addEventListener('click',()=>{
+      if(!selected) return;
+      const ok=selected.zone===zoneEl.dataset.zone;
+      flash(zoneEl,ok);
+      if(ok){
+        selected.placed=true; correctCount++;
+        const tag=document.createElement('span');
+        tag.className='placed-chip'; tag.textContent=selected.label;
+        zoneEl.querySelector('.placed-list').appendChild(tag);
+        updateScore();
+      }else{
+        feedbackEl.textContent='Pas tout à fait : réessaie avec "'+selected.label+'".';
+        feedbackEl.className='feedback-msg show bad';
+      }
+      selected=null; render();
+    });
+  });
+  resetBtn.addEventListener('click',()=>{
+    items.forEach(i=>i.placed=false); correctCount=0; selected=null;
+    zoneEls.forEach(z=>z.querySelector('.placed-list').innerHTML='');
+    feedbackEl.className='feedback-msg';
+    updateScore(); render();
+  });
+  updateScore(); render();
+})();
+
+/* graphique du palier */
+(function(){
+  const data=[[0,23.9],[10,20.7],[20,15.9],[30,13.7],[40,11.1],[50,8.8],[60,7.3],[70,5.8],[80,4.4],[90,2.9],
+  [100,2.0],[110,1.5],[120,1.2],[130,1.0],[140,0.7],[150,0.6],[160,0.4],[170,0.1],[180,0.0],[190,0.0],
+  [200,0.0],[210,0.0],[220,0.0],[230,0.0],[240,0.0],[250,0.0],[260,-0.2],[270,-0.3],[280,-0.4],[290,-0.4],
+  [300,-0.7],[310,-1.4],[320,-2.1],[330,-2.9],[340,-4.1],[350,-5.6],[360,-6.9],[370,-8],[380,-10],[390,-12]];
+  const svg=document.getElementById('chart');
+  const W=560,H=260,pad=42;
+  const maxX=390,minY=-13,maxY=25;
+  function x(v){return pad+(v/maxX)*(W-2*pad);}
+  function y(v){return H-pad-((v-minY)/(maxY-minY))*(H-2*pad);}
+  let c='';
+  /* zones */
+  c+='<rect x="'+x(0)+'" y="'+pad+'" width="'+(x(180)-x(0))+'" height="'+(H-2*pad)+'" fill="#e3f1ee"/>';
+  c+='<rect x="'+x(180)+'" y="'+pad+'" width="'+(x(285)-x(180))+'" height="'+(H-2*pad)+'" fill="#f8f0dc"/>';
+  c+='<rect x="'+x(285)+'" y="'+pad+'" width="'+(x(maxX)-x(285))+'" height="'+(H-2*pad)+'" fill="#e7ebed"/>';
+  c+='<text x="'+((x(0)+x(180))/2)+'" y="'+(pad+14)+'" text-anchor="middle" font-size="10" fill="#2f8f7a">Liquide</text>';
+  c+='<text x="'+((x(180)+x(285))/2)+'" y="'+(pad+14)+'" text-anchor="middle" font-size="10" fill="#c89b3c">Palier</text>';
+  c+='<text x="'+((x(285)+x(maxX))/2)+'" y="'+(pad+14)+'" text-anchor="middle" font-size="10" fill="#607d8b">Solide</text>';
+  /* axes */
+  c+='<line x1="'+pad+'" y1="'+y(0)+'" x2="'+(W-pad)+'" y2="'+y(0)+'" stroke="#c6ccd0" stroke-width="1"/>';
+  c+='<line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(H-pad)+'" stroke="#5b6b78" stroke-width="1.5"/>';
+  c+='<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#5b6b78" stroke-width="1.5"/>';
+  c+='<text x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="#5b6b78">Temps (s)</text>';
+  c+='<text x="12" y="'+(H/2)+'" text-anchor="middle" font-size="12" fill="#5b6b78" transform="rotate(-90 12 '+(H/2)+')">Température (°C)</text>';
+  [0,100,200,300].forEach(v=>c+='<text x="'+x(v)+'" y="'+(H-pad+16)+'" text-anchor="middle" font-size="10" fill="#5b6b78">'+v+'</text>');
+  [-10,0,10,20].forEach(v=>c+='<text x="'+(pad-8)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="10" fill="#5b6b78">'+v+'</text>');
+  const path=data.map((p,i)=>(i===0?'M':'L')+x(p[0])+' '+y(p[1])).join(' ');
+  c+='<path d="'+path+'" fill="none" stroke="#c75146" stroke-width="2.5"/>';
+  svg.innerHTML=c;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brancher un ampèremètre en série</title>
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--wire:#26435a;--ac:#1d727c;--acfg:#fff;--cur:#c76a00;--lamp:#ffd23f;--lcdbg:#d6e8c8;--lcdfg:#15301a}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:900px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0 .6em}
+.stage{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px}
+svg{display:block;width:100%;height:auto}
+.cap{min-height:5.2em;margin:12px 4px 4px}
+.step{color:var(--mut);font-size:.95rem;margin:0}
+.txt{font-size:1.2rem;font-weight:600;margin:2px 0 0}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--ac)}
+.wire path{stroke:var(--wire);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.comp{fill:var(--card);stroke:var(--wire);stroke-width:3.5}
+.thin{stroke:var(--wire);stroke-width:3;fill:none}
+.lbl{fill:var(--fg);font-size:22px}
+.sym{fill:var(--fg);font-weight:700;font-size:26px}
+.term{fill:var(--card);stroke:var(--wire);stroke-width:3}
+.dot{fill:var(--cur)}
+.badge{fill:var(--ac);stroke:var(--cur);stroke-width:0}
+.badget{fill:var(--acfg);font-weight:700;font-size:20px}
+.lcdbg{fill:var(--lcdbg);stroke:var(--wire);stroke-width:2}
+.lcdt{fill:var(--lcdfg);font:700 24px ui-monospace,Consolas,monospace}
+.arrow path{stroke:var(--cur);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arrow text{fill:var(--cur);font-size:26px;font-weight:700}
+</style></head>
+<body><main>
+<h1>Brancher un ampèremètre en série</h1>
+<div class="stage">
+<svg id="svg" viewBox="0 0 800 420" role="img" aria-label="Animation de 10 secondes : dans un circuit en série avec un générateur 6 V, une lampe, un interrupteur fermé et un résistor, on ouvre le circuit, on place l’ampèremètre dans la coupure, le courant entre par la borne mA et sort par COM, puis l’ampèremètre affiche l’intensité.">
+<defs><radialGradient id="glow"><stop offset="0" style="stop-color:var(--lamp);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--lamp);stop-opacity:0"/></radialGradient></defs>
+
+<g class="wire"><path id="w1" d="M372 100 H140 V225"/><path id="w2" d="M140 225 V350 H660 V100 H428"/></g>
+<g id="dots"></g>
+
+<g transform="translate(400,100)"><circle r="28" class="comp"/><text class="sym" text-anchor="middle" y="9">G</text></g>
+<text class="lbl" x="400" y="62" text-anchor="middle">6 V</text>
+<text class="lbl" x="362" y="90" text-anchor="middle" style="font-weight:700">+</text>
+<text class="lbl" x="438" y="90" text-anchor="middle" style="font-weight:700">−</text>
+
+<g transform="translate(270,350)"><rect x="-30" y="-12" width="60" height="24" class="comp"/></g>
+<text class="lbl" x="270" y="396" text-anchor="middle">R</text>
+
+<g transform="translate(500,350)">
+<circle id="glowc" r="56" fill="url(#glow)" opacity="0"/>
+<circle r="26" class="comp"/>
+<circle id="lampfill" r="24.5" style="fill:var(--lamp)" opacity="0"/>
+<path d="M-18 -18 L18 18 M18 -18 L-18 18" class="thin"/>
+</g>
+<text class="lbl" x="500" y="406" text-anchor="middle">L</text>
+
+<g transform="translate(660,225)">
+<line x1="0" y1="-22" x2="0" y2="22" style="stroke:var(--wire);stroke-width:3.5"/>
+<circle cy="-22" r="6" style="fill:var(--wire)"/><circle cy="22" r="6" style="fill:var(--wire)"/>
+</g>
+<text class="lbl" x="682" y="232">K (fermé)</text>
+
+<g id="openT"><circle cx="140" cy="200" r="5.5" class="term"/><circle cx="140" cy="250" r="5.5" class="term"/></g>
+
+<g id="am" opacity="0"><circle r="25" class="comp"/><text class="sym" y="10" text-anchor="middle" style="font-size:28px">A</text></g>
+
+<g id="bornes" opacity="0">
+<rect x="172" y="178" width="54" height="30" rx="15" class="badge"/><text x="199" y="199" text-anchor="middle" class="badget">mA</text>
+<rect x="172" y="242" width="74" height="30" rx="15" class="badge"/><text x="209" y="263" text-anchor="middle" class="badget">COM</text>
+</g>
+
+<g id="arr" class="arrow" opacity="0"><path d="M131 146 L140 162 L149 146"/><path d="M131 288 L140 304 L149 288"/><text x="118" y="163" text-anchor="end">I</text></g>
+
+<g id="lcd" opacity="0"><rect id="lcdr" x="20" y="205" width="86" height="40" rx="6" class="lcdbg"/><text id="lcdt" x="63" y="234" text-anchor="middle" class="lcdt"></text></g>
+</svg>
+</div>
+<div class="cap"><p class="step" id="step"></p><p class="txt" id="txt"></p></div>
+<div class="ctl">
+<button id="pp" type="button">Pause</button>
+<button id="rj" type="button">Rejouer</button>
+<input id="sl" type="range" min="0" max="10" step="0.05" value="0" aria-label="Position dans l’animation">
+</div>
+
+<script>
+/* Intensité affichée par l'ampèremètre (exemple : résistor de 33 Ω, lampe ≈ 60 Ω sous 6 V ; I ≈ 6 / 93 ≈ 64 mA). */
+const VALEUR="64";
+const T=10,NS="http://www.w3.org/2000/svg";
+const PATH=[[372,100],[140,100],[140,350],[660,350],[660,100],[428,100]];
+const LEN=PATH.slice(1).reduce((s,p,i)=>s+Math.abs(p[0]-PATH[i][0])+Math.abs(p[1]-PATH[i][1]),0);
+const CAP=[
+ [0,"Situation de départ","Dans ce circuit en série, on veut mesurer l’intensité du courant."],
+ [2,"Étape 1 sur 4","On ouvre le circuit à l’endroit où l’on veut mesurer."],
+ [3.5,"Étape 2 sur 4","On place l’ampèremètre dans la coupure : il est branché en série."],
+ [5.5,"Étape 3 sur 4","Le courant entre par la borne « mA » (ou « 10A ») et sort par « COM »."],
+ [7.5,"Étape 4 sur 4","L’ampèremètre affiche l’intensité du courant (exemple : "+VALEUR+" mA)."]
+];
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function pt(s){
+ s=((s%LEN)+LEN)%LEN;
+ for(let i=0;i<PATH.length-1;i++){
+  const a=PATH[i],b=PATH[i+1],d=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);
+  if(s<=d){const k=s/d;return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+  s-=d}
+ return PATH[PATH.length-1];
+}
+const ND=16,dots=[];
+for(let i=0;i<ND;i++){const c=document.createElementNS(NS,"circle");c.setAttribute("r","5.5");c.setAttribute("class","dot");$("dots").appendChild(c);dots.push(c)}
+$("lcdt").textContent=VALEUR+" mA";
+
+function render(t){
+ const gapP=t<2?0:(t<5.5?ease(seg(t,2,2.75)):1);
+ $("w1").setAttribute("d","M372 100 H140 V"+(225-25*gapP));
+ $("w2").setAttribute("d","M140 "+(225+25*gapP)+" V350 H660 V100 H428");
+ const lit=t<2?1:(t<5.5?1-seg(t,2,2.15):seg(t,5.5,5.8));
+ dots.forEach((c,i)=>{const p=pt(i*LEN/ND+t/T*LEN);c.setAttribute("cx",p[0].toFixed(1));c.setAttribute("cy",p[1].toFixed(1))});
+ $("dots").setAttribute("opacity",lit.toFixed(2));
+ $("lampfill").setAttribute("opacity",(.85*lit).toFixed(2));
+ $("glowc").setAttribute("opacity",lit.toFixed(2));
+ $("openT").setAttribute("opacity",(seg(t,2.6,2.9)*(1-seg(t,5,5.5))).toFixed(2));
+ const p=ease(seg(t,3.5,5.5));
+ $("am").setAttribute("transform","translate("+(340-200*p).toFixed(1)+",225)");
+ $("am").setAttribute("opacity",seg(t,3.5,3.9).toFixed(2));
+ const b=seg(t,5.5,6)*(t>=7.5?.6:1);
+ $("bornes").setAttribute("opacity",b.toFixed(2));
+ $("arr").setAttribute("opacity",seg(t,5.5,6).toFixed(2));
+ document.querySelectorAll(".badge").forEach(r=>r.style.strokeWidth=(t>=5.5&&t<7.5)?(2.5+2*Math.sin((t-5.5)*Math.PI*3)).toFixed(2):0);
+ $("lcd").setAttribute("opacity",seg(t,5.6,6.1).toFixed(2));
+ $("lcdr").style.strokeWidth=t>=7.5?4:2;
+ $("lcdr").style.stroke=t>=7.5?"var(--ac)":"var(--wire)";
+ let c=CAP[0];for(const x of CAP)if(t>=x[0])c=x;
+ $("step").textContent=c[1];$("txt").textContent=c[2];
+}
+
+let t=0,playing=false,last=0;
+function frame(now){
+ if(!playing)return;
+ const dt=Math.min((now-last)/1000,.1);last=now;
+ t=(t+dt)%T;render(t);$("sl").value=t;
+ requestAnimationFrame(frame);
+}
+function play(){if(playing)return;playing=true;last=performance.now();$("pp").textContent="Pause";requestAnimationFrame(frame)}
+function pause(){playing=false;$("pp").textContent="Lecture"}
+$("pp").onclick=()=>playing?pause():play();
+$("rj").onclick=()=>{t=0;render(0);$("sl").value=0;play()};
+$("sl").oninput=e=>{pause();t=+e.target.value;render(t)};
+document.addEventListener("keydown",e=>{if(e.key===" "&&e.target===document.body){e.preventDefault();playing?pause():play()}});
+
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){t=9;render(t);$("sl").value=t;pause()}
+else{render(0);play()}
+</script>
+</main></body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E2 · L’intensité du courant : quiz</title>
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--card:#fff;--mut:#53697c;--bd:#cfe3e4;--ac:#1d727c;--acbg:#c9ebe7;--ok:#1d6b3d;--ko:#a8301f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Georgia,"Times New Roman",serif;background:var(--bg);color:var(--fg)}
+main{max-width:880px;margin:auto;padding:16px}
+h1{font-size:1.5rem;margin:.3em 0}
+h3{margin:0;font-size:1.05rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.on{background:var(--acbg);color:var(--fg);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:12px 0}
+.root{background:var(--acbg);color:var(--fg);text-align:center;padding:14px 18px;border-radius:999px;max-width:420px;margin:18px auto 0;font-weight:700;position:relative}
+.root:after{content:"";position:absolute;left:50%;top:100%;height:18px;border-left:3px solid var(--ac)}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;border-top:3px solid var(--ac);padding-top:14px}
+.b{border-left:8px solid var(--c);padding:10px 12px;width:100%}
+.b ul{margin:8px 0 0;padding-left:18px;display:none}
+.b.open ul{display:block}
+.b.open{background:var(--card)}
+.q{margin:14px 0}
+.q .o{display:block;width:100%;margin:5px 0}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.o.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,var(--card))}
+.ex{color:var(--mut);margin:4px 0 0;font-size:.95rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols button{width:100%;margin-bottom:8px}
+.cols button.sel{border-color:var(--ac);outline:2px solid var(--ac)}
+.cols button.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));cursor:default}
+.cols button.bad{border-color:var(--ko)}
+input{font:inherit;padding:8px;width:140px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
+.sc{font-weight:700;margin:10px 0}
+.msg{min-height:1.5em;margin:8px 0}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<h1>E2 · L’intensité du courant : quiz</h1>
+<div id="v"></div>
+</main>
+<script>
+const d={"t":"E2 · L’intensité du courant","map":[["Notion et mesure",["Intensité I, unité : ampère (A)","1 A = 1000 mA","Appareil : ampèremètre, symbole A"]],["Ampèremètre",["Toujours branché en série","Ampères : bornes « 10A » et « COM »","Milliampères : bornes « mA » et « COM », calibre le plus grand possible puis on diminue","Le courant entre par la borne 10A (ou mA) et sort par COM"]],["Circuit ouvert / fermé",["Ouvert : I = 0 A","Fermé : le courant circule","Plus jamais d’intensité négative : inverser les branchements"]],["Circuit en série",["Loi d’unicité : I est la même partout","La place de l’ampèremètre et l’ordre des dipôles n’ont pas d’importance"]],["Circuit en dérivation",["Loi d’additivité : I branche principale = somme des I des branches dérivées","Ex. : I1 = I2 + I3"]]],"pairs":[["Intensité du courant","Se mesure en ampères (A)"],["Ampèremètre","Se branche en série"],["Circuit en série","I est la même partout"],["Circuit en dérivation","I principale = somme des I dérivées"],["Circuit ouvert","I = 0 A"],["1 A","1000 mA"]],"q":[["Quelle est l’unité de l’intensité du courant ?",["Le volt","L’ampère","L’ohm","Le watt"],1,"Symbole A ; on utilise aussi le milliampère (mA)."],["Comment branche-t-on un ampèremètre ?",["En dérivation","En série","Aux bornes du générateur uniquement","Peu importe"],1,"Il se place à l’endroit où l’on veut mesurer l’intensité."],["Série : l’ampèremètre indique 125 mA avant le résistor. Que mesure-t-il après la lampe ?",["Moins de 125 mA","Plus de 125 mA","125 mA","0 mA"],2,"Loi d’unicité : dans un circuit en série, l’intensité est partout la même."],["Quelle est l’intensité dans un circuit ouvert ?",["0 A","1 A","Celle du générateur","Elle dépend de la lampe"],0,"Le courant ne circule pas."],["Dérivation : branche principale 180 mA, moteur 120 mA. Intensité dans l’autre branche ?",["300 mA","120 mA","60 mA","180 mA"],2,"I = 180 − 120 = 60 mA (loi d’additivité)."],["Pour mesurer 125 mA, quel calibre choisir (bornes mA et COM) ?",["2 mA","20 mA","200 mA","Aucun"],2,"125 mA < 200 mA. Les calibres 2 et 20 mA sont trop petits."],["L’ampèremètre affiche −0,10 A. Que faire ?",["Rien, c’est normal","Inverser les branchements de l’ampèremètre","Changer la lampe","Changer de calibre"],1,"Une intensité négative n’a pas de sens ici : on inverse les branchements."]]};
+const $=s=>document.querySelector(s);
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const f=x=>String(+x.toFixed(3)).replace(".",",");
+function quiz(){let s=0,a=0,N=d.q.length;
+$("#v").innerHTML='<div class="sc" id="sc">Score : 0 / '+N+'</div>'+d.q.map((q,i)=>'<div class="card q" id="q'+i+'"><b>'+(i+1)+'. '+q[0]+'</b>'+sh(q[1].map((t,j)=>[t,j])).map(o=>'<button class="o" data-q="'+i+'" data-j="'+o[1]+'">'+o[0]+'</button>').join("")+'<p class="ex" hidden></p></div>').join("")+'<button id="rs">Recommencer</button>';
+$("#rs").onclick=quiz;
+document.querySelectorAll(".o").forEach(b=>b.onclick=()=>{let i=+b.dataset.q,box=$("#q"+i);if(box.dataset.d)return;box.dataset.d=1;a++;
+let c=d.q[i][2];box.querySelectorAll(".o").forEach(o=>{if(+o.dataset.j==c)o.classList.add("ok")});
+if(+b.dataset.j==c)s++;else b.classList.add("ko");
+let p=box.querySelector(".ex");p.hidden=false;p.textContent=d.q[i][3];
+$("#sc").textContent="Score : "+s+" / "+N+(a==N?(s==N?" – parfait, tu es prêt !":s>=N*.7?" – bien, relis les explications des erreurs.":" – revois la carte mentale puis réessaie."):"")})}
+quiz();
+</script></body></html>

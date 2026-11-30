@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activité — Trier les matériaux | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre A1 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Activité interactive</p>
+  <h1>Trie les matériaux et leur devenir</h1>
+  <p>Clique sur un jeton, puis sur la famille (ou le devenir) qui lui correspond.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="bench">
+    <h2>1. Les quatre familles de matériaux</h2>
+    <p class="instructions">Sélectionne un matériau ci-dessous, puis clique sur la famille à laquelle il appartient.</p>
+    <div class="chip-bank" id="bank1"></div>
+    <div class="zones" id="zones1">
+      <div class="zone" data-zone="plastiques" style="--zone-c:#6d5dfc;--zone-bg:#ece9ff"><h4>Plastiques</h4><div class="placed-list"></div></div>
+      <div class="zone" data-zone="organiques" style="--zone-c:#2f8f7a;--zone-bg:#e3f1ee"><h4>Organiques</h4><div class="placed-list"></div></div>
+      <div class="zone" data-zone="metalliques" style="--zone-c:#607d8b;--zone-bg:#e7ebed"><h4>Métalliques</h4><div class="placed-list"></div></div>
+      <div class="zone" data-zone="ceramiques" style="--zone-c:#c77b2e;--zone-bg:#fbead9"><h4>Céramiques / minérales</h4><div class="placed-list"></div></div>
+    </div>
+    <div class="score-row">
+      <span class="score" id="score1">Score : 0 / 8</span>
+      <button class="btn ghost" id="reset1">Recommencer</button>
+    </div>
+    <div class="feedback-msg" id="feedback1"></div>
+  </section>
+
+  <section class="bench">
+    <h2>2. Que deviennent les matériaux en fin de vie ?</h2>
+    <p class="instructions">Associe chaque situation à sa bonne catégorie : réemploi, réutilisation, recyclage ou valorisation énergétique.</p>
+    <div class="chip-bank" id="bank2"></div>
+    <div class="zones" id="zones2">
+      <div class="zone" data-zone="reemploi" style="--zone-c:#c89b3c;--zone-bg:#f8f0dc"><h4>Réemploi</h4><div class="placed-list"></div></div>
+      <div class="zone" data-zone="reutilisation" style="--zone-c:#2f8f7a;--zone-bg:#e3f1ee"><h4>Réutilisation</h4><div class="placed-list"></div></div>
+      <div class="zone" data-zone="recyclage" style="--zone-c:#6d5dfc;--zone-bg:#ece9ff"><h4>Recyclage</h4><div class="placed-list"></div></div>
+      <div class="zone" data-zone="valorisation" style="--zone-c:#c75146;--zone-bg:#fbe8e5"><h4>Valorisation énergétique</h4><div class="placed-list"></div></div>
+    </div>
+    <div class="score-row">
+      <span class="score" id="score2">Score : 0 / 6</span>
+      <button class="btn ghost" id="reset2">Recommencer</button>
+    </div>
+    <div class="feedback-msg" id="feedback2"></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — activité d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+function buildSort(opts){
+  const bank=document.getElementById(opts.bankId);
+  const zonesWrap=document.getElementById(opts.zonesId);
+  const zoneEls=[...zonesWrap.querySelectorAll('.zone')];
+  const scoreEl=document.getElementById(opts.scoreId);
+  const feedbackEl=document.getElementById(opts.feedbackId);
+  const resetBtn=document.getElementById(opts.resetId);
+  let selected=null;
+  let correctCount=0;
+  const total=opts.items.length;
+
+  function render(){
+    bank.innerHTML='';
+    opts.items.forEach(item=>{
+      if(item.placed) return;
+      const chip=document.createElement('button');
+      chip.className='chip';
+      chip.type='button';
+      chip.textContent=item.label;
+      chip.addEventListener('click',()=>{
+        if(selected===item){ selected=null; }
+        else{ selected=item; }
+        render();
+      });
+      if(selected===item) chip.classList.add('selected');
+      bank.appendChild(chip);
+    });
+  }
+
+  function flash(zoneEl,good){
+    zoneEl.classList.add(good?'flash-good':'flash-bad');
+    setTimeout(()=>zoneEl.classList.remove(good?'flash-good':'flash-bad'),500);
+  }
+
+  function updateScore(){
+    scoreEl.textContent='Score : '+correctCount+' / '+total;
+    if(correctCount===total){
+      feedbackEl.textContent='Bravo, tout est bien classé ! '+opts.successNote;
+      feedbackEl.className='feedback-msg show good';
+    }
+  }
+
+  zoneEls.forEach(zoneEl=>{
+    zoneEl.addEventListener('click',()=>{
+      if(!selected) return;
+      const ok=selected.zone===zoneEl.dataset.zone;
+      flash(zoneEl,ok);
+      if(ok){
+        selected.placed=true;
+        correctCount++;
+        const list=zoneEl.querySelector('.placed-list');
+        const tag=document.createElement('span');
+        tag.className='placed-chip';
+        tag.textContent=selected.label;
+        list.appendChild(tag);
+        updateScore();
+      }else{
+        feedbackEl.textContent='Pas tout à fait : réessaie avec "'+selected.label+'".';
+        feedbackEl.className='feedback-msg show bad';
+      }
+      selected=null;
+      render();
+    });
+  });
+
+  resetBtn.addEventListener('click',()=>{
+    opts.items.forEach(i=>i.placed=false);
+    correctCount=0;
+    selected=null;
+    zoneEls.forEach(z=>z.querySelector('.placed-list').innerHTML='');
+    feedbackEl.className='feedback-msg';
+    updateScore();
+    render();
+  });
+
+  updateScore();
+  render();
+}
+
+buildSort({
+  bankId:'bank1', zonesId:'zones1', scoreId:'score1', feedbackId:'feedback1', resetId:'reset1',
+  successNote:'Ce sont bien les 4 grandes familles de matériaux.',
+  items:[
+    {label:'Cuivre',zone:'metalliques'},
+    {label:'Or',zone:'metalliques'},
+    {label:'Laine',zone:'organiques'},
+    {label:'Coton',zone:'organiques'},
+    {label:'Bois',zone:'organiques'},
+    {label:'Aluminium',zone:'metalliques'},
+    {label:'Verre',zone:'ceramiques'},
+    {label:'Argile',zone:'ceramiques'},
+  ]
+});
+
+buildSort({
+  bankId:'bank2', zonesId:'zones2', scoreId:'score2', feedbackId:'feedback2', resetId:'reset2',
+  successNote:'Pense-y à chaque fois qu\'un objet arrive en fin de vie.',
+  items:[
+    {label:'Pneus d\'occasion revendus',zone:'reemploi'},
+    {label:'Pneus rechapés',zone:'reemploi'},
+    {label:'Pneus broyés pour une aire de jeux',zone:'recyclage'},
+    {label:'Pneus broyés dans l\'enrobé routier',zone:'recyclage'},
+    {label:'Pneus utilisés en pare-battage pour un bateau',zone:'reutilisation'},
+    {label:'Pneus brûlés pour un chauffage urbain',zone:'valorisation'},
+  ]
+});
+</script>
+</body>
+</html>
