@@ -3,8 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E4 · La résistance : activité</title>
 <style>
-:root{--bg:#f5f7fa;--fg:#17202e;--card:#fff;--mut:#5b6678;--bd:#d5dbe5;--ac:#1f5fbf;--ok:#17803f;--ko:#c0392b}
-@media(prefers-color-scheme:dark){:root{--bg:#12161d;--fg:#e8ecf3;--card:#1b212c;--mut:#9aa6ba;--bd:#334055;--ac:#7fa8ff;--ok:#4cc98a;--ko:#ff8080}}
+:root{--bg:#f4f9f8;--fg:#26435a;--card:#fff;--mut:#53697c;--bd:#cfe3e4;--ac:#1d727c;--acbg:#c9ebe7;--ok:#1d6b3d;--ko:#a8301f}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.5 Georgia,"Times New Roman",serif;background:var(--bg);color:var(--fg)}
 main{max-width:880px;margin:auto;padding:16px}
@@ -13,9 +12,9 @@ h3{margin:0;font-size:1.05rem}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left}
 button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.on{background:var(--acbg);color:var(--fg);border-color:var(--ac)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:12px 0}
-.root{background:var(--ac);color:#fff;text-align:center;padding:14px 18px;border-radius:999px;max-width:420px;margin:18px auto 0;font-weight:700;position:relative}
+.root{background:var(--acbg);color:var(--fg);text-align:center;padding:14px 18px;border-radius:999px;max-width:420px;margin:18px auto 0;font-weight:700;position:relative}
 .root:after{content:"";position:absolute;left:50%;top:100%;height:18px;border-left:3px solid var(--ac)}
 .br{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;border-top:3px solid var(--ac);padding-top:14px}
 .b{border-left:8px solid var(--c);padding:10px 12px;width:100%}
