@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C2 · Animation : l'effet de serre</title>
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--ac:#1d727c;--sun:#f5b700;--ir:#d1453b;--mol:#5f7d95}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:900px;margin:auto;padding:16px}
+a.back{color:var(--fg);font-size:.9rem}
+h1{font-size:1.4rem;margin:.4em 0 .6em}
+.stage{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;border-radius:8px}
+.cap{min-height:6.2em;margin:12px 4px 4px}
+.step{color:var(--mut);font-size:.95rem;margin:0}
+.txt{font-size:1.15rem;font-weight:600;margin:2px 0 0}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--ac)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 4px 0;font-size:.9rem;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:4px;border-radius:2px}
+.retenir{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:16px}
+.retenir p{margin:.2em 0}
+</style></head>
+<body><main>
+<a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+<h1>L'effet de serre en 5 étapes</h1>
+<div class="stage">
+<svg id="svg" viewBox="0 0 800 450" role="img" aria-label="Animation de 30 secondes en 5 étapes : la lumière du Soleil traverse l'atmosphère et réchauffe le sol ; le sol émet un rayonnement infrarouge ; les gaz à effet de serre captent une partie de ce rayonnement et renvoient de la chaleur vers le sol, la température moyenne passant d'environ −20 °C à environ +15 °C ; enfin l'activité humaine ajoute du CO2, davantage d'infrarouges sont piégés et la température augmente.">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0f2236"/><stop offset=".42" stop-color="#1d3d5c"/><stop offset=".62" stop-color="#7fb4d9"/><stop offset="1" stop-color="#cfe8f5"/>
+ </linearGradient>
+ <radialGradient id="sunG"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#f5b700"/><stop offset="1" stop-color="#f5b700" stop-opacity="0"/></radialGradient>
+ <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<!-- couche atmosphérique -->
+<rect x="0" y="165" width="800" height="90" fill="#bfe1f3" opacity=".22"/>
+<text x="14" y="184" fill="#e8f4fb" font-size="15" font-weight="700">atmosphère</text>
+<text x="300" y="30" fill="#e8f4fb" font-size="15" font-weight="700" id="espace">espace</text>
+<!-- Soleil -->
+<circle cx="70" cy="60" r="70" fill="url(#sunG)"/><circle cx="70" cy="60" r="30" fill="#ffd23f"/>
+<!-- molécules GES -->
+<g id="mols"></g><g id="mols2"></g>
+<!-- rayons -->
+<g id="sunrays"></g>
+<g id="irs"></g>
+<!-- sol -->
+<rect x="0" y="380" width="800" height="70" fill="#5f9e4f"/>
+<rect x="0" y="372" width="800" height="12" fill="#7bb661"/>
+<g fill="#3f6e86"><rect x="430" y="340" width="26" height="40"/><rect x="460" y="325" width="22" height="55"/><rect x="486" y="348" width="30" height="32"/></g>
+<g id="usine"><rect x="560" y="340" width="70" height="40" fill="#6b5a4e"/><rect x="600" y="300" width="14" height="42" fill="#6b5a4e"/><rect x="574" y="312" width="12" height="30" fill="#6b5a4e"/></g>
+<g id="smoke"></g>
+<rect id="warmov" x="0" y="381" width="800" height="69" fill="#e8742c" opacity="0"/>
+<!-- thermomètre -->
+<g id="thermo" opacity="0">
+ <rect x="700" y="40" width="88" height="250" rx="10" fill="#ffffff" opacity=".92"/>
+ <rect x="723" y="62" width="16" height="190" rx="8" fill="#e6eef2" stroke="#26435a" stroke-width="2"/>
+ <circle cx="731" cy="262" r="15" fill="#d1453b" stroke="#26435a" stroke-width="2"/>
+ <rect id="thFill" x="726" y="200" width="10" height="62" fill="#d1453b"/>
+ <line x1="741" x2="751" y1="222" y2="222" stroke="#26435a" stroke-width="2"/><text x="753" y="226" font-size="13" fill="#26435a">−20</text>
+ <line x1="741" x2="751" y1="122" y2="122" stroke="#26435a" stroke-width="2"/><text x="753" y="126" font-size="13" fill="#26435a">+15</text>
+ <text x="744" y="56" font-size="13" text-anchor="middle" fill="#26435a" font-weight="700">°C</text>
+ <text id="thLab" x="744" y="285" font-size="12" text-anchor="middle" fill="#26435a" font-weight="700"></text>
+</g>
+</svg>
+</div>
+<div class="cap"><p class="step" id="step"></p><p class="txt" id="txt"></p></div>
+<div class="ctl">
+<button id="pp" type="button">Pause</button>
+<button id="rj" type="button">Rejouer</button>
+<input id="sl" type="range" min="0" max="30" step="0.05" value="0" aria-label="Position dans l'animation">
+</div>
+<div class="legend">
+ <span><i class="sw" style="background:var(--sun)"></i>Lumière du Soleil</span>
+ <span><i class="sw" style="background:var(--ir)"></i>Rayonnement infrarouge (invisible en réalité)</span>
+ <span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--mol)"></i>Molécule de gaz à effet de serre (taille très exagérée)</span>
+</div>
+<div class="retenir">
+ <p><strong>À retenir :</strong> l'effet de serre est un phénomène <strong>naturel</strong> et <strong>indispensable</strong> à la vie : sans lui, il ferait environ −20 °C sur Terre ; avec lui, environ +15 °C.</p>
+ <p>Le problème, c'est son <strong>accentuation</strong> : en rejetant de plus en plus de gaz à effet de serre (surtout du CO<sub>2</sub>), l'Homme provoque le <strong>réchauffement climatique</strong>.</p>
+</div>
+
+<script>
+const T=30,NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id);
+const CAP=[
+ [0,"Étape 1 sur 5","La lumière du Soleil traverse l'atmosphère et arrive jusqu'au sol."],
+ [5,"Étape 2 sur 5","Le sol absorbe cette lumière et se réchauffe."],
+ [11,"Étape 3 sur 5","Le sol chaud émet à son tour un rayonnement infrarouge, invisible, vers l'atmosphère."],
+ [17,"Étape 4 sur 5","Les gaz à effet de serre (vapeur d'eau, CO₂…) captent une partie des infrarouges et renvoient de la chaleur vers le sol : on passe d'environ −20 °C à environ +15 °C."],
+ [23,"Étape 5 sur 5","L'Homme rejette de plus en plus de CO₂ : davantage d'infrarouges sont piégés et la température moyenne augmente. C'est le réchauffement climatique."]
+];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a));
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+/* pseudo-aléatoire reproductible */
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+
+/* molécules : naturelles puis ajoutées par l'Homme */
+const M1=[],M2=[];
+for(let i=0;i<16;i++)M1.push(mk("circle",{cx:(40+i*44+rnd()*20).toFixed(0),cy:(180+rnd()*65).toFixed(0),r:5.5,fill:"#5f7d95",stroke:"#d1453b","stroke-width":0},$("mols")));
+for(let i=0;i<14;i++)M2.push(mk("circle",{cx:(60+i*46+rnd()*20).toFixed(0),cy:(178+rnd()*70).toFixed(0),r:5.5,fill:"#3d4f5e",stroke:"#d1453b","stroke-width":0,opacity:0},$("mols2")));
+
+/* rayons solaires : petits traits jaunes du Soleil vers le sol */
+const SR=[];
+for(let i=0;i<9;i++){const x2=120+i*62;const l=mk("line",{stroke:"#f5b700","stroke-width":4,"stroke-linecap":"round"},$("sunrays"));SR.push({l,x2,off:i/9})}
+
+/* paquets infrarouges : ondulations rouges */
+const IR=[];
+function wave(){let d="M0 0";for(let k=1;k<=6;k++)d+=" Q"+(k%2?6:-6)+" "+(k*7-3.5)+" 0 "+(k*7);return d}
+for(let i=0;i<14;i++){
+ const g=mk("g",{},$("irs"));
+ mk("path",{d:wave(),fill:"none",stroke:"#d1453b","stroke-width":3,"stroke-linecap":"round"},g);
+ mk("path",{d:"M-6 8 L0 0 L6 8",fill:"none",stroke:"#d1453b","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+ IR.push({g,x:110+i*40+(i%3)*6,off:(i*0.37)%1,rank:(i*7)%14});
+}
+/* fumée */
+const SM=[];for(let i=0;i<8;i++)SM.push(mk("circle",{fill:"#9aa3a8",opacity:0},$("smoke")));
+
+function render(t){
+ /* soleil : toujours actif */
+ SR.forEach(s=>{const u=(t*0.55+s.off)%1;const x1=70,y1=60,y2=378;const xa=x1+(s.x2-x1)*u,ya=y1+(y2-y1)*u,xb=x1+(s.x2-x1)*Math.min(1,u+.08),yb=y1+(y2-y1)*Math.min(1,u+.08);
+  s.l.setAttribute("x1",xa.toFixed(1));s.l.setAttribute("y1",ya.toFixed(1));s.l.setAttribute("x2",xb.toFixed(1));s.l.setAttribute("y2",yb.toFixed(1));
+  s.l.setAttribute("opacity",(t<0.4?seg(t,0,.4):1)*(u>.9?(1-u)*10:1))});
+ /* sol qui chauffe */
+ $("warmov").setAttribute("opacity",(0.32*seg(t,5,9)+0.22*seg(t,23,29)).toFixed(2));
+ /* infrarouges */
+ const irOn=seg(t,11,12);
+ const trapN=t<17?0:(t<23?8:12); /* nombre de paquets (sur 14) renvoyés vers le sol */
+ IR.forEach(p=>{
+  const u=(t*0.32+p.off)%1;let y,down=false;
+  if(p.rank<trapN){ if(u<.5)y=372-(372-205)*(u/.5); else{y=205+(372-205)*((u-.5)/.5);down=true} }
+  else y=372-(372-0)*u;
+  const fade=Math.min(1,u*8,(1-u)*8);
+  p.g.setAttribute("transform","translate("+p.x+","+y.toFixed(1)+")"+(down?" rotate(180)":""));
+  p.g.setAttribute("opacity",(irOn*fade).toFixed(2));
+ });
+ /* molécules qui « captent » */
+ const glow=t>=17?(2+1.5*Math.sin(t*6)):0;
+ M1.forEach(m=>m.setAttribute("stroke-width",glow.toFixed(2)));
+ const add=seg(t,23,26);
+ M2.forEach((m,i)=>{m.setAttribute("opacity",clamp(add*14-i).toFixed(2));m.setAttribute("stroke-width",(glow*(add>0?1:0)).toFixed(2))});
+ /* fumée de l'usine et des activités humaines */
+ SM.forEach((s,i)=>{const u=(t*0.25+i/8)%1;s.setAttribute("cx",(607+Math.sin(u*6+i)*10+u*30).toFixed(1));s.setAttribute("cy",(300-u*90).toFixed(1));s.setAttribute("r",(6+u*14).toFixed(1));s.setAttribute("opacity",(seg(t,23,24)*0.7*(1-u)).toFixed(2))});
+ /* thermomètre : −20 °C → +15 °C (étape 4) puis au-dessus (étape 5) */
+ $("thermo").setAttribute("opacity",seg(t,17,17.8).toFixed(2));
+ const yT=222-100*seg(t,18,22)-28*seg(t,24,29); /* 222 = −20 °C, 122 = +15 °C */
+ $("thFill").setAttribute("y",yT.toFixed(1));$("thFill").setAttribute("height",(262-yT).toFixed(1));
+ $("thLab").textContent=t<23?(t<18?"sans effet de serre":"avec effet de serre"):"réchauffement";
+ /* légende */
+ let c=CAP[0];for(const x of CAP)if(t>=x[0])c=x;$("step").textContent=c[1];$("txt").textContent=c[2];
+}
+let t=0,playing=false,last=0;
+function frame(now){if(!playing)return;const dt=Math.min((now-last)/1000,.1);last=now;t+=dt;if(t>=T){t=T;render(t);$("sl").value=t;pause();return}render(t);$("sl").value=t;requestAnimationFrame(frame)}
+function play(){if(playing)return;if(t>=T)t=0;playing=true;last=performance.now();$("pp").textContent="Pause";requestAnimationFrame(frame)}
+function pause(){playing=false;$("pp").textContent="Lecture"}
+$("pp").onclick=()=>playing?pause():play();
+$("rj").onclick=()=>{t=0;render(0);$("sl").value=0;playing=false;play()};
+$("sl").oninput=e=>{pause();t=+e.target.value;render(t)};
+document.addEventListener("keydown",e=>{if(e.key===" "&&e.target===document.body){e.preventDefault();playing?pause():play()}});
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){t=26;render(t);$("sl").value=t;pause()}else{render(0);play()}
+</script>
+</main></body></html>

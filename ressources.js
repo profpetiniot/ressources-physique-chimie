@@ -210,7 +210,8 @@ const RESSOURCES = [
       pdf: "pdf/C2-effet-de-serre-et-climat-3e.pdf",
       carte: "interactif/C2-carte-mentale-effet-de-serre-et-climat-3e.html",
       activite: "interactif/C2-activite-effet-de-serre-et-climat-3e.html",
-      quiz: "interactif/C2-quiz-effet-de-serre-et-climat-3e.html"
+      quiz: "interactif/C2-quiz-effet-de-serre-et-climat-3e.html",
+      animation: "interactif/C2-animation-effet-de-serre-3e.html"
     }
   }
 
