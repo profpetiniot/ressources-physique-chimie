@@ -9,3 +9,15 @@ Site pédagogique : https://profpetiniot.github.io/ressources-physique-chimie/
 3. Enregistrer (« Commit changes »), attendre 1 à 2 minutes, recharger le site avec Ctrl + F5.
 
 Seul `ressources.js` est à modifier au quotidien. `index.html` et `script.js` n'ont pas à être touchés.
+
+## Convention de nommage
+
+Tous les fichiers d'un chapitre commencent par la référence du chapitre (A1, A2, E1…) et se terminent par la classe (-6e, -4e, -3e) :
+
+- `pdf/E2-intensite-du-courant-4e.pdf` : le cours
+- `interactif/E2-carte-mentale-intensite-du-courant-4e.html` : la carte mentale
+- `interactif/E2-activite-intensite-du-courant-4e.html` : l'activité
+- `interactif/E2-quiz-intensite-du-courant-4e.html` : le quiz
+- `interactif/E2-animation-ampermetre-serie-4e.html` : l'animation
+
+Format : `RÉFÉRENCE-type-sujet-classe.html`, avec type = `carte-mentale`, `activite`, `quiz` ou `animation`. Les fichiers `quiz-engine.js` et `style-interactif.css` sont communs à toutes les pages et gardent leur nom.

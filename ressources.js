@@ -41,9 +41,9 @@ const RESSOURCES = [
     motsCles: "cours matériaux utilisations matière objet familles matériaux environnement décomposition",
     liens: {
       pdf: "pdf/A1-materiaux-et-leurs-utilisations-6e.pdf",
-      carte: "interactif/carte-mentale-a1-materiaux-6e.html",
-      activite: "interactif/activite-a1-tri-materiaux-6e.html",
-      quiz: "interactif/quiz-a1-materiaux-6e.html"
+      carte: "interactif/A1-carte-mentale-materiaux-6e.html",
+      activite: "interactif/A1-activite-tri-materiaux-6e.html",
+      quiz: "interactif/A1-quiz-materiaux-6e.html"
     }
   },
 
@@ -56,9 +56,9 @@ const RESSOURCES = [
     motsCles: "cours trier matériaux propriétés aimant magnétisme conducteur isolant électrique élasticité élastique",
     liens: {
       pdf: "pdf/A2-comment-trier-les-materiaux-6e.pdf",
-      carte: "interactif/carte-mentale-a2-trier-materiaux-6e.html",
-      activite: "interactif/activite-a2-proprietes-materiaux-6e.html",
-      quiz: "interactif/quiz-a2-trier-materiaux-6e.html"
+      carte: "interactif/A2-carte-mentale-trier-materiaux-6e.html",
+      activite: "interactif/A2-activite-proprietes-materiaux-6e.html",
+      quiz: "interactif/A2-quiz-trier-materiaux-6e.html"
     }
   },
 
@@ -71,9 +71,9 @@ const RESSOURCES = [
     motsCles: "cours états physiques changement d'état solide liquide gaz fusion vaporisation solidification palier température corps pur mélange",
     liens: {
       pdf: "pdf/A3-etats-physiques-et-changement-d-etat-6e.pdf",
-      carte: "interactif/carte-mentale-a3-etats-physiques-6e.html",
-      activite: "interactif/activite-a3-changements-etat-6e.html",
-      quiz: "interactif/quiz-a3-etats-physiques-6e.html"
+      carte: "interactif/A3-carte-mentale-etats-physiques-6e.html",
+      activite: "interactif/A3-activite-changements-etat-6e.html",
+      quiz: "interactif/A3-quiz-etats-physiques-6e.html"
     }
   },
 
@@ -86,9 +86,9 @@ const RESSOURCES = [
     motsCles: "cours dipôle générateur récepteur circuit série dérivation court-circuit",
     liens: {
       pdf: "pdf/E1-rappels-electricite-4e.pdf",
-      carte: "interactif/e1-carte-mentale.html",
-      activite: "interactif/e1-activite.html",
-      quiz: "interactif/e1-quiz.html"
+      carte: "interactif/E1-carte-mentale-rappels-electricite-4e.html",
+      activite: "interactif/E1-activite-rappels-electricite-4e.html",
+      quiz: "interactif/E1-quiz-rappels-electricite-4e.html"
     }
   },
 
@@ -101,10 +101,10 @@ const RESSOURCES = [
     motsCles: "cours intensité ampère ampèremetre",
     liens: {
       pdf: "pdf/E2-intensite-du-courant-4e.pdf",
-      carte: "interactif/e2-carte-mentale.html",
-      activite: "interactif/e2-activite.html",
-      quiz: "interactif/e2-quiz.html",
-      animation: "interactif/animation-ampermetre-serie-4e.html"
+      carte: "interactif/E2-carte-mentale-intensite-du-courant-4e.html",
+      activite: "interactif/E2-activite-intensite-du-courant-4e.html",
+      quiz: "interactif/E2-quiz-intensite-du-courant-4e.html",
+      animation: "interactif/E2-animation-ampermetre-serie-4e.html"
     }
   },
 
@@ -117,10 +117,10 @@ const RESSOURCES = [
     motsCles: "cours tension volt voltmètre adaptation",
     liens: {
       pdf: "pdf/E3-tension-electrique-4e.pdf",
-      carte: "interactif/e3-carte-mentale.html",
-      activite: "interactif/e3-activite.html",
-      quiz: "interactif/e3-quiz.html",
-      animation: "interactif/animation-voltmetre-derivation-4e.html"
+      carte: "interactif/E3-carte-mentale-tension-electrique-4e.html",
+      activite: "interactif/E3-activite-tension-electrique-4e.html",
+      quiz: "interactif/E3-quiz-tension-electrique-4e.html",
+      animation: "interactif/E3-animation-voltmetre-derivation-4e.html"
     }
   },
 
@@ -133,9 +133,9 @@ const RESSOURCES = [
     motsCles: "cours résistance résistor loi d'ohm ohmmètre",
     liens: {
       pdf: "pdf/E4-la-resistance-4e.pdf",
-      carte: "interactif/e4-carte-mentale.html",
-      activite: "interactif/e4-activite.html",
-      quiz: "interactif/e4-quiz.html"
+      carte: "interactif/E4-carte-mentale-la-resistance-4e.html",
+      activite: "interactif/E4-activite-la-resistance-4e.html",
+      quiz: "interactif/E4-quiz-la-resistance-4e.html"
     }
   }
 
