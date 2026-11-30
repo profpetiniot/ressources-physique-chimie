@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Notion d'énergie et généralités | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre En1 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Notion d'énergie et généralités</h1>
+  <p>12 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {"q": "Quelle est l'unité de l'énergie dans le système international ?", "options": ["Le watt (W)", "Le joule (J)", "Le volt (V)", "Le kilogramme (kg)"], "correct": 1, "explain": "Toutes les énergies s'expriment en joules (J) dans le système international."},
+  {"q": "Laquelle de ces unités peut aussi exprimer une énergie ?", "options": ["Le kilowattheure (kWh)", "Le mètre (m)", "Le hertz (Hz)", "L'ohm (Ω)"], "correct": 0, "explain": "On utilise parfois la calorie (cal) ou le kilowattheure (kWh)."},
+  {"q": "Un système ayant une grande énergie est un système capable de…", "options": ["rester immobile", "modifier l'état d'autres systèmes avec lesquels il interagit", "produire de la matière", "faire disparaître l'énergie"], "correct": 1, "explain": "C'est la définition donnée dans le cours."},
+  {"q": "Quelle forme d'énergie est associée au mouvement ?", "options": ["L'énergie chimique", "L'énergie mécanique", "L'énergie nucléaire", "L'énergie rayonnante"], "correct": 1, "explain": "L'énergie mécanique est l'énergie liée au mouvement."},
+  {"q": "Les aliments sont une source de quelle forme d'énergie ?", "options": ["Électrique", "Chimique", "Rayonnante", "Nucléaire"], "correct": 1, "explain": "Les aliments et les réactions chimiques sont des sources d'énergie chimique."},
+  {"q": "Laquelle de ces énergies est renouvelable ?", "options": ["Le pétrole", "Le charbon", "L'énergie éolienne", "L'uranium"], "correct": 2, "explain": "Le vent se renouvelle naturellement : l'énergie éolienne est renouvelable. Pétrole, charbon et uranium ont des stocks limités."},
+  {"q": "Pourquoi l'énergie nucléaire est-elle non renouvelable ?", "options": ["Elle produit du CO₂", "Ses stocks d'uranium sont limités", "Elle dépend du Soleil", "Elle n'existe pas"], "correct": 1, "explain": "L'uranium est une ressource dont les stocks sont limités à l'échelle humaine."},
+  {"q": "D'où provient une énergie fossile ?", "options": ["De la dégradation de matières organiques dans le sol", "Du vent", "Du noyau des atomes", "De la lumière du Soleil directement"], "correct": 0, "explain": "Une énergie fossile provient de la dégradation de matières organiques dans le sol (pétrole, charbon, gaz)."},
+  {"q": "Que dit la loi de conservation de l'énergie ?", "options": ["L'énergie se fabrique dans les centrales", "L'énergie ne se fabrique pas et ne disparaît pas : elle se convertit", "L'énergie disparaît avec le temps", "L'énergie ne peut pas changer de forme"], "correct": 1, "explain": "L'énergie ne se fabrique pas et ne disparaît pas ; elle est convertie d'une forme en une autre par un convertisseur."},
+  {"q": "Pour une ampoule, quelle est l'énergie utile ?", "options": ["L'énergie thermique", "L'énergie rayonnante (lumière)", "L'énergie chimique", "L'énergie mécanique"], "correct": 1, "explain": "Une ampoule sert à éclairer : l'énergie utile est l'énergie rayonnante ; l'énergie thermique est « perdue »."},
+  {"q": "Un moteur reçoit 500 J et fournit 400 J d'énergie mécanique. Quel est son rendement ?", "options": ["0,8 soit 80 %", "1,25 soit 125 %", "100 J", "20 %"], "correct": 0, "explain": "rendement = E utile / E reçue = 400 / 500 = 0,8 = 80 %."},
+  {"q": "Ce même moteur : quelle énergie est « perdue » ?", "options": ["400 J", "900 J", "100 J", "500 J"], "correct": 2, "explain": "E reçue = E utile + E perdue, donc E perdue = 500 − 400 = 100 J."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

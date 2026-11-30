@@ -138,6 +138,80 @@ const RESSOURCES = [
       quiz: "interactif/E4-quiz-la-resistance-4e.html",
       simulation: "interactif/E4-simulation-loi-d-ohm-4e.html"
     }
+  },
+  {
+    niveau: "3e",
+    type: "cours",
+    code: "En1",
+    titre: "Notion d'énergie et généralités",
+    description: "Chapitre En1 : définition et unité de l'énergie, formes et sources d'énergie, énergies renouvelables ou non, conservation de l'énergie et rendement.",
+    motsCles: "cours énergie joule kWh formes sources renouvelable non-renouvelable fossile conservation convertisseur chaîne énergétique rendement",
+    liens: {
+      pdf: "pdf/En1-notion-d-energie-3e.pdf",
+      carte: "interactif/En1-carte-mentale-notion-d-energie-3e.html",
+      activite: "interactif/En1-activite-notion-d-energie-3e.html",
+      quiz: "interactif/En1-quiz-notion-d-energie-3e.html"
+    }
+  },
+
+  {
+    niveau: "3e",
+    type: "cours",
+    code: "E1",
+    titre: "Comment produit-on l'électricité ?",
+    description: "Chapitre E1 : l'alternateur et l'induction, les chaînes énergétiques des centrales, la production d'électricité en France et les avantages et inconvénients de chaque centrale.",
+    motsCles: "cours électricité production alternateur aimant bobine induction centrale nucléaire thermique hydroélectrique éolienne photovoltaïque chaîne énergétique",
+    liens: {
+      pdf: "pdf/E1-production-electricite-3e.pdf",
+      carte: "interactif/E1-carte-mentale-production-electricite-3e.html",
+      activite: "interactif/E1-activite-production-electricite-3e.html",
+      quiz: "interactif/E1-quiz-production-electricite-3e.html"
+    }
+  },
+
+  {
+    niveau: "3e",
+    type: "cours",
+    code: "E2",
+    titre: "Les tensions alternatives",
+    description: "Chapitre E2 : tension continue ou alternative, GBF, tension maximale et efficace, période, fréquence et tension du secteur.",
+    motsCles: "cours tension alternative continue GBF sinusoïdale période fréquence hertz efficace maximale secteur 230 V 50 Hz oscilloscope",
+    liens: {
+      pdf: "pdf/E2-tensions-alternatives-3e.pdf",
+      carte: "interactif/E2-carte-mentale-tensions-alternatives-3e.html",
+      activite: "interactif/E2-activite-tensions-alternatives-3e.html",
+      quiz: "interactif/E2-quiz-tensions-alternatives-3e.html"
+    }
+  },
+
+  {
+    niveau: "3e",
+    type: "cours",
+    code: "C1",
+    titre: "Le dioxyde de carbone (CO2)",
+    description: "Chapitre C1 : qui produit le CO2, le cycle du carbone, l'empreinte carbone et comment la réduire.",
+    motsCles: "cours dioxyde de carbone CO2 respiration combustion cycle du carbone empreinte carbone gaz à effet de serre climat développement durable",
+    liens: {
+      pdf: "pdf/C1-dioxyde-de-carbone-3e.pdf",
+      carte: "interactif/C1-carte-mentale-dioxyde-de-carbone-3e.html",
+      activite: "interactif/C1-activite-dioxyde-de-carbone-3e.html",
+      quiz: "interactif/C1-quiz-dioxyde-de-carbone-3e.html"
+    }
+  },
+
+  {
+    niveau: "3e",
+    type: "cours",
+    code: "C2",
+    titre: "Effet de serre et climat",
+    description: "Chapitre C2 : le mécanisme de l'effet de serre, les gaz à effet de serre et l'accentuation de l'effet de serre par l'activité humaine.",
+    motsCles: "cours effet de serre climat réchauffement climatique gaz à effet de serre GES infrarouge vapeur d'eau CO2 méthane ppm",
+    liens: {
+      pdf: "pdf/C2-effet-de-serre-et-climat-3e.pdf",
+      carte: "interactif/C2-carte-mentale-effet-de-serre-et-climat-3e.html",
+      activite: "interactif/C2-activite-effet-de-serre-et-climat-3e.html",
+      quiz: "interactif/C2-quiz-effet-de-serre-et-climat-3e.html"
+    }
   }
 
 ];

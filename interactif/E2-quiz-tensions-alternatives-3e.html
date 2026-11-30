@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Les tensions alternatives | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre E2 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Les tensions alternatives</h1>
+  <p>12 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {"q": "Qu'est-ce qu'une tension continue ?", "options": ["Une tension qui ne varie pas dans le temps", "Une tension qui change de signe", "Une tension de 230 V", "Une tension en forme de vague"], "correct": 0, "explain": "Une tension continue ne varie pas dans le temps."},
+  {"q": "Qu'est-ce qu'une tension alternative ?", "options": ["Une tension toujours positive", "Une tension variable, successivement positive puis négative", "Une tension nulle", "Une tension fournie uniquement par une pile"], "correct": 1, "explain": "Une tension alternative varie dans le temps et prend successivement des valeurs positives puis négatives."},
+  {"q": "Deux DEL branchées en sens opposés sur un générateur alternatif clignotent à tour de rôle. Qu'en déduit-on ?", "options": ["Le générateur est en panne", "Le courant change de sens", "Les DEL sont grillées", "Le courant est continu"], "correct": 1, "explain": "Chaque DEL ne laisse passer le courant que dans un sens : si elles s'allument à tour de rôle, c'est que le courant change de sens."},
+  {"q": "Pourquoi un générateur de tension alternative n'a-t-il pas de bornes + et − ?", "options": ["Parce que le courant y circule dans un sens puis dans l'autre", "Parce qu'il est trop puissant", "Parce qu'il ne produit pas de courant", "Parce que c'est interdit"], "correct": 0, "explain": "Le courant change de sens : aucune borne n'est toujours le + ou toujours le −."},
+  {"q": "Quelle forme de tension délivre un GBF dans le cours ?", "options": ["Continue", "Sinusoïdale (en forme de vague)", "Toujours carrée", "Nulle"], "correct": 1, "explain": "Un GBF (Générateur Basse Fréquence) délivre ici une tension alternative sinusoïdale ; il existe aussi des formes triangulaire, carrée…"},
+  {"q": "Que signifie « tension périodique » ?", "options": ["Elle ne dure qu'une période de l'année", "Le même motif se répète à intervalles de temps réguliers", "Elle est toujours positive", "Elle augmente sans cesse"], "correct": 1, "explain": "Une tension périodique a toujours la même forme qui se répète à intervalles de temps réguliers."},
+  {"q": "Avec quel appareil lit-on la tension efficace ?", "options": ["Un ampèremètre", "Un voltmètre en position alternative", "Un thermomètre", "Une balance"], "correct": 1, "explain": "La tension efficace Ueff se lit avec un voltmètre réglé en position alternative."},
+  {"q": "Une tension sinusoïdale a Umax = 7 V. Que vaut Ueff ?", "options": ["9,8 V", "5 V", "7 V", "1,4 V"], "correct": 1, "explain": "Ueff = Umax / 1,4 = 7 / 1,4 = 5 V."},
+  {"q": "Qu'est-ce que la période T d'une tension ?", "options": ["Le nombre de motifs par seconde", "La durée d'un motif élémentaire", "La tension maximale", "La tension efficace"], "correct": 1, "explain": "La période est la durée d'un motif élémentaire (une alternance positive puis une négative)."},
+  {"q": "Dans quelle unité s'exprime la fréquence ?", "options": ["En volts (V)", "En secondes (s)", "En hertz (Hz)", "En ampères (A)"], "correct": 2, "explain": "La fréquence s'exprime en hertz (Hz) : c'est le nombre de motifs élémentaires par seconde."},
+  {"q": "Une tension a une période T = 0,02 s. Quelle est sa fréquence ?", "options": ["0,02 Hz", "20 Hz", "50 Hz", "200 Hz"], "correct": 2, "explain": "f = 1 / T = 1 / 0,02 = 50 Hz."},
+  {"q": "Quelles sont les caractéristiques de la tension du secteur en France ?", "options": ["12 V et 50 Hz", "230 V efficaces, 325 V maximum, 50 Hz", "230 V continus", "325 V efficaces et 60 Hz"], "correct": 1, "explain": "Tension du secteur : tension maximale 325 V, tension efficace 230 V, fréquence 50 Hz."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

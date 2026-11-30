@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activité — Les tensions alternatives | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.order-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.order-list li{display:flex;gap:8px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.93rem}
+.order-list li span{flex:1}
+.order-list li.ok{background:var(--good-bg);border-color:var(--good)}
+.order-list li.ko{background:var(--bad-bg);border-color:var(--bad)}
+.mini{font:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;font-size:.93rem}
+.chain .conv{background:var(--box-bg);border-radius:8px;padding:8px 12px;font-weight:600;font-family:'Space Grotesk',sans-serif}
+.chain select{font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+.chain select.ok{border-color:var(--good);background:var(--good-bg)}
+.chain select.ko{border-color:var(--bad);background:var(--bad-bg)}
+.chain .arr{color:var(--muted);font-weight:700}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.calc input{font:inherit;width:140px;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+.qtext{font-weight:600;margin:6px 0}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;font-size:.9rem}
+.bar .track{background:var(--paper);border-radius:6px;height:22px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px;background:var(--bc,var(--teal))}
+.bar b{text-align:right;font-family:'Space Grotesk',sans-serif}
+.sliders{display:grid;gap:10px;margin:10px 0}
+.sliders label{font-weight:600;font-size:.93rem}
+.sliders input{width:100%;accent-color:var(--sel-bd)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--teal-bg);border-radius:8px;padding:10px 12px;font-size:.9rem}
+.readout strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.15rem}
+@media(max-width:560px){.bar{grid-template-columns:96px 1fr 46px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre E2 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Activité interactive</p>
+  <h1>Les tensions alternatives</h1>
+  <p>Distingue tension continue et alternative, règle un GBF virtuel et entraîne-toi aux calculs de tension efficace et de fréquence.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="bench">
+    <h2>1. Continue ou alternative ?</h2>
+    <p class="instructions">Clique sur une étiquette, puis sur la bonne colonne.</p>
+    <div id="tri1"></div>
+  </section>
+
+  <section class="bench">
+    <h2>2. Un GBF virtuel</h2>
+    <p class="instructions">Fais varier la tension maximale et la période. Observe la courbe et les valeurs calculées.</p>
+    <svg id="osc" viewBox="0 0 600 260" style="width:100%;height:auto;background:var(--paper);border-radius:10px" role="img" aria-label="Courbe d'une tension sinusoïdale en fonction du temps, modifiée par les curseurs"></svg>
+    <div class="sliders">
+      <label for="um">Tension maximale U<sub>MAX</sub> : <span id="umv"></span></label><input id="um" type="range" min="1" max="10" step="0.5" value="5">
+      <label for="tp">Période T : <span id="tpv"></span></label><input id="tp" type="range" min="20" max="200" step="5" value="80">
+    </div>
+    <div class="readout"><div>Tension efficace<br><strong id="ueff"></strong>U<sub>EFF</sub> = U<sub>MAX</sub> / 1,4</div><div>Fréquence<br><strong id="freq"></strong>f = 1 / T (T en s)</div><div>Motifs affichés<br><strong id="nmot"></strong>sur 400 ms</div></div>
+  </section>
+
+  <section class="bench">
+    <h2>3. Calculs d'entraînement</h2>
+    <p class="instructions">Une nouvelle question est tirée au hasard. Arrondis comme demandé.</p>
+    <div id="calc1"></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — activité d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+/* ---------- outils communs de la page ---------- */
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);}
+function fb(el,ok,txt){el.textContent=txt;el.className='feedback-msg show '+(ok?'good':'bad');}
+/* tri : cliquer une étiquette puis la zone */
+function tri(root,items,zones){
+  root.innerHTML='<div class="chip-bank"></div><div class="zones">'+zones.map(z=>'<div class="zone" data-zone="'+z.id+'" style="--zone-c:'+z.c+';--zone-bg:'+z.bg+'"><h4>'+z.label+'</h4><div class="placed-list"></div></div>').join('')+'</div><div class="score-row"><span class="score"></span><button class="btn ghost" type="button">Recommencer</button></div><div class="feedback-msg"></div>';
+  const bank=root.querySelector('.chip-bank'),zoneEls=[...root.querySelectorAll('.zone')],scoreEl=root.querySelector('.score'),fbEl=root.querySelector('.feedback-msg');
+  let list=shuffle(items.map(i=>({...i}))),sel=null,ok=0;
+  function render(){bank.innerHTML='';list.forEach(it=>{if(it.placed)return;const c=document.createElement('button');c.type='button';c.className='chip'+(sel===it?' selected':'');c.textContent=it.label;c.onclick=()=>{sel=sel===it?null:it;render();};bank.appendChild(c);});}
+  function score(){scoreEl.textContent='Score : '+ok+' / '+list.length;if(ok===list.length)fb(fbEl,true,'Bravo, tout est bien classé !');}
+  zoneEls.forEach(z=>z.onclick=()=>{if(!sel)return;const good=sel.zone===z.dataset.zone;z.classList.add(good?'flash-good':'flash-bad');setTimeout(()=>z.classList.remove('flash-good','flash-bad'),500);
+    if(good){sel.placed=true;ok++;const t=document.createElement('span');t.className='placed-chip';t.textContent=sel.label;z.querySelector('.placed-list').appendChild(t);fbEl.className='feedback-msg';if(sel.why)fb(fbEl,true,sel.label+' : '+sel.why);score();}
+    else fb(fbEl,false,'Pas tout à fait : réessaie avec « '+sel.label+' ».'+(sel.hint?' '+sel.hint:''));
+    sel=null;render();});
+  root.querySelector('.score-row .btn').onclick=()=>{list=shuffle(items.map(i=>({...i})));ok=0;sel=null;zoneEls.forEach(z=>z.querySelector('.placed-list').innerHTML='');fbEl.className='feedback-msg';score();render();};
+  score();render();
+}
+/* remettre dans l'ordre */
+function ordre(root,steps){
+  root.innerHTML='<ul class="order-list"></ul><div class="score-row"><button class="btn" type="button">Vérifier</button><button class="btn ghost" type="button">Mélanger</button></div><div class="feedback-msg"></div>';
+  const ul=root.querySelector('ul'),[chk,mix]=root.querySelectorAll('.score-row .btn'),fbEl=root.querySelector('.feedback-msg');let o;
+  function draw(state){ul.innerHTML='';o.forEach((idx,pos)=>{const li=document.createElement('li');if(state)li.className=idx===pos?'ok':'ko';const s=document.createElement('span');s.textContent=steps[idx];li.appendChild(s);
+    [['↑',-1,'Monter'],['↓',1,'Descendre']].forEach(([t,d,l])=>{const b=document.createElement('button');b.type='button';b.className='mini';b.textContent=t;b.setAttribute('aria-label',l);b.disabled=pos+d<0||pos+d>=o.length;b.onclick=()=>{[o[pos],o[pos+d]]=[o[pos+d],o[pos]];fbEl.className='feedback-msg';draw();};li.appendChild(b);});ul.appendChild(li);});}
+  function melange(){do{o=shuffle(steps.map((_,i)=>i));}while(o.every((v,i)=>v===i));fbEl.className='feedback-msg';draw();}
+  chk.onclick=()=>{const n=o.filter((v,i)=>v===i).length;draw(true);if(n===steps.length)fb(fbEl,true,'Bravo, tout est dans le bon ordre !');else fb(fbEl,false,n+' étape(s) bien placée(s) sur '+steps.length+'. Corrige les lignes en rouge.');};
+  mix.onclick=melange;melange();
+}
+/* chaîne énergétique à compléter : parts = texte fixe ou {ans, opts} */
+function chaine(root,chains){
+  root.innerHTML=chains.map((c,ci)=>'<p class="qtext">'+c.titre+'</p><div class="chain">'+c.parts.map((p,pi)=>typeof p==='string'?((p==='→'||p==='+')?'<span class="arr">'+p+'</span>':p.startsWith('<em>')?'<span>'+p+'</span>':'<span class="conv">'+p+'</span>'):'<select data-c="'+ci+'" data-p="'+pi+'" aria-label="Choisir une énergie"><option value="">— choisir —</option>'+p.opts.map(x=>'<option>'+x+'</option>').join('')+'</select>').join('')+'</div>').join('')+'<div class="score-row"><button class="btn" type="button">Vérifier</button></div><div class="feedback-msg"></div>';
+  const fbEl=root.querySelector('.feedback-msg');
+  root.querySelector('.score-row .btn').onclick=()=>{let ok=0,n=0;root.querySelectorAll('select').forEach(s=>{n++;const good=s.value===chains[s.dataset.c].parts[s.dataset.p].ans;if(good)ok++;s.className=good?'ok':'ko';});
+    if(ok===n)fb(fbEl,true,'Bravo, les chaînes énergétiques sont correctes !');else fb(fbEl,false,ok+' bonne(s) réponse(s) sur '+n+'. Corrige les cases en rouge.');};
+}
+/* barres horizontales */
+function barres(root,data,unit){root.innerHTML='<div class="bars">'+data.map(d=>'<div class="bar"><span>'+d[0]+'</span><div class="track"><div class="fill" style="width:'+d[1]+'%;--bc:'+d[2]+'"></div></div><b>'+d[1]+' '+unit+'</b></div>').join('')+'</div>';}
+/* générateur de calculs */
+function calculs(root,gen,tol){
+  root.innerHTML='<p class="qtext"></p><div class="calc"><input inputmode="decimal" autocomplete="off" aria-label="Ta réponse" placeholder="ta réponse"><span class="u"></span><button class="btn" type="button">Vérifier</button><button class="btn ghost" type="button">Autre calcul</button></div><p class="score"></p><div class="feedback-msg"></div>';
+  const q=root.querySelector('.qtext'),inp=root.querySelector('input'),u=root.querySelector('.u'),[chk,nx]=root.querySelectorAll('.calc .btn'),sc=root.querySelector('.score'),fbEl=root.querySelector('.feedback-msg');let cur,n=0,g=0;
+  function next(){cur=gen();q.textContent=cur.q;u.textContent=cur.u;inp.value='';fbEl.className='feedback-msg';}
+  chk.onclick=()=>{const v=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));if(isNaN(v)){fb(fbEl,false,'Écris un nombre.');return;}n++;
+    const good=Math.abs(v-cur.a)<=Math.max(tol*Math.abs(cur.a),1e-9);if(good)g++;fb(fbEl,good,(good?'Exact ! ':'Pas tout à fait. ')+cur.e);sc.textContent='Score : '+g+' / '+n;};
+  nx.onclick=next;inp.onkeydown=e=>{if(e.key==='Enter')chk.click();};next();
+}
+const fr=(x,d=2)=>(+(+x).toFixed(d)).toLocaleString('fr-FR',{maximumFractionDigits:d});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+tri(document.getElementById('tri1'),[{"label": "Pile", "zone": "0"}, {"label": "Batterie", "zone": "0"}, {"label": "La lampe brille sans clignoter", "zone": "0"}, {"label": "Toujours positive", "zone": "0"}, {"label": "Prise de courant (secteur)", "zone": "1"}, {"label": "GBF", "zone": "1"}, {"label": "Alternateur", "zone": "1"}, {"label": "Deux DEL tête-bêche clignotent à tour de rôle", "zone": "1"}, {"label": "Pas de bornes + et −", "zone": "1"}],[{"id": "0", "label": "Tension continue", "c": "#2f8f7a", "bg": "#e3f1ee"}, {"id": "1", "label": "Tension alternative", "c": "#c75146", "bg": "#fbe8e5"}]);
+(function(){const svg=document.getElementById('osc'),um=document.getElementById('um'),tp=document.getElementById('tp');
+ const x0=50,y0=130,w=530,h=105,tmax=400,umax=10;
+ function draw(){const U=+um.value,T=+tp.value;let s='';
+  for(let v=-10;v<=10;v+=5)s+='<line x1="'+x0+'" y1="'+(y0-v/umax*h)+'" x2="'+(x0+w)+'" y2="'+(y0-v/umax*h)+'" stroke="#dbe7ea"/><text x="'+(x0-8)+'" y="'+(y0-v/umax*h+4)+'" text-anchor="end" font-size="12" fill="#26435a">'+v+'</text>';
+  for(let t=0;t<=tmax;t+=50)s+='<line x1="'+(x0+t/tmax*w)+'" y1="'+(y0-h)+'" x2="'+(x0+t/tmax*w)+'" y2="'+(y0+h)+'" stroke="#dbe7ea"/><text x="'+(x0+t/tmax*w)+'" y="'+(y0+h+18)+'" text-anchor="middle" font-size="12" fill="#26435a">'+t+'</text>';
+  s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(x0+w)+'" y2="'+y0+'" stroke="#26435a" stroke-width="1.5"/><line x1="'+x0+'" y1="'+(y0-h-8)+'" x2="'+x0+'" y2="'+(y0+h)+'" stroke="#26435a" stroke-width="1.5"/>';
+  s+='<text x="'+(x0+4)+'" y="16" font-size="12" font-weight="700" fill="#26435a">U (V)</text><text x="'+(x0+w)+'" y="'+(y0-6)+'" text-anchor="end" font-size="12" font-weight="700" fill="#26435a">t (ms)</text>';
+  let d='';for(let i=0;i<=600;i++){const t=i/600*tmax;d+=(i?'L':'M')+(x0+t/tmax*w).toFixed(1)+' '+(y0-U*Math.sin(2*Math.PI*t/T)/umax*h).toFixed(1);}
+  s+='<path d="'+d+'" fill="none" stroke="#c75146" stroke-width="2.5"/>';
+  s+='<path d="M'+x0+' '+(y0+h-14)+' H'+(x0+T/tmax*w)+'" stroke="#1d727c" stroke-width="2.5" marker-end="url(#ar)" marker-start="url(#ar)"/><text x="'+(x0+T/tmax*w/2)+'" y="'+(y0+h-20)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#1d727c">T</text>';
+  s='<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d727c"/></marker></defs>'+s;
+  svg.innerHTML=s;
+  document.getElementById('umv').textContent=fr(U,1)+' V';document.getElementById('tpv').textContent=T+' ms = '+fr(T/1000,3)+' s';
+  document.getElementById('ueff').textContent=fr(U/1.4,2)+' V';document.getElementById('freq').textContent=fr(1000/T,1)+' Hz';document.getElementById('nmot').textContent=fr(tmax/T,1);}
+ um.oninput=draw;tp.oninput=draw;draw();})();
+calculs(document.getElementById('calc1'),()=>{const k=Math.floor(Math.random()*3);
+ if(k===0){const ue=pick([3,5,6,8,10,12,15,20]);const um=+(ue*1.4).toFixed(2);return {q:"Une tension sinusoïdale a une tension maximale de "+fr(um)+" V. Quelle est sa tension efficace (en V) ?",a:ue,u:"V",e:"Ueff = Umax / 1,4 = "+fr(um)+" / 1,4 = "+fr(ue)+" V."};}
+ if(k===1){const ue=pick([2,4,5,7.5,9,12,24]);return {q:"Un voltmètre en position alternative indique "+fr(ue)+" V pour une tension sinusoïdale. Quelle est sa tension maximale (en V) ?",a:+(ue*1.4).toFixed(2),u:"V",e:"Umax = 1,4 × Ueff = 1,4 × "+fr(ue)+" = "+fr(ue*1.4)+" V."};}
+ const T=pick([0.01,0.02,0.04,0.05,0.1,0.2,0.25,0.5]);return {q:"Une tension a une période T = "+fr(T,3)+" s. Quelle est sa fréquence (en Hz) ?",a:+(1/T).toFixed(2),u:"Hz",e:"f = 1 / T = 1 / "+fr(T,3)+" = "+fr(1/T)+" Hz."};},0.01);
+</script>
+</body>
+</html>

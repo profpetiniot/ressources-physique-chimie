@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Le dioxyde de carbone (CO₂) | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre C1 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Le dioxyde de carbone (CO₂)</h1>
+  <p>10 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {"q": "Quel est le gaz à effet de serre le plus abondant ?", "options": ["Le dioxyde de carbone", "La vapeur d'eau", "Le méthane", "Le dioxygène"], "correct": 1, "explain": "La vapeur d'eau est le gaz à effet de serre le plus abondant ; le CO₂ est le deuxième."},
+  {"q": "Quels sont les deux phénomènes principaux qui produisent du CO₂ ?", "options": ["La photosynthèse et la fusion", "La respiration et les combustions", "L'évaporation et la condensation", "Le vent et les marées"], "correct": 1, "explain": "Le CO₂ est produit principalement par la respiration des êtres vivants et par les combustions."},
+  {"q": "Lors de la respiration, que deviennent le dioxygène et le glucose ?", "options": ["Du dioxyde de carbone, de l'eau et d'autres déchets", "Du méthane et de l'azote", "Uniquement de l'eau", "De l'ozone"], "correct": 0, "explain": "La respiration transforme le dioxygène et le glucose en dioxyde de carbone, eau et autres déchets."},
+  {"q": "Une combustion de substance carbonée transforme de l'énergie…", "options": ["électrique en énergie mécanique", "chimique en chaleur", "nucléaire en lumière", "thermique en énergie chimique"], "correct": 1, "explain": "Les combustions (charbon, butane, bois, plastique…) transforment de l'énergie chimique en chaleur, et produisent beaucoup de CO₂."},
+  {"q": "Laquelle de ces activités n'est PAS citée dans le cours comme accentuant la présence de CO₂ ?", "options": ["La déforestation", "Les transports", "L'agriculture", "La photosynthèse des plantes"], "correct": 3, "explain": "Le cours cite l'industrie, la déforestation, les transports, l'agriculture et la production d'électricité et de chaleur. La photosynthèse, elle, consomme du CO₂."},
+  {"q": "Que montre le cycle du carbone ?", "options": ["Un équilibre naturel que l'activité humaine déstabilise", "Que le CO₂ disparaît seul de l'atmosphère", "Que l'Homme n'a aucune influence", "Que le CO₂ n'est pas un GES"], "correct": 0, "explain": "Le cycle naturel du carbone est un équilibre que l'activité humaine déstabilise : il y a de plus en plus de GES dans l'atmosphère."},
+  {"q": "Qu'est-ce que l'empreinte carbone ?", "options": ["La masse de charbon consommée par un pays", "La quantité totale d'émissions de GES d'une personne, d'un pays ou d'un produit", "La trace laissée par un pneu", "La quantité d'oxygène respirée"], "correct": 1, "explain": "L'empreinte carbone est la quantité totale des émissions de GES d'une personne, d'un pays ou d'un produit manufacturé."},
+  {"q": "Dans quelle unité exprime-t-on l'empreinte carbone ?", "options": ["En joules", "En équivalent CO₂ (ou kg de CO₂)", "En degrés Celsius", "En ppm"], "correct": 1, "explain": "Elle s'exprime en équivalent CO₂ (eq CO₂) ou en kg de CO₂."},
+  {"q": "Selon le cours, qu'est-ce qui représente la moitié de notre empreinte carbone ?", "options": ["L'alimentation", "Les infrastructures (bâtiments, routes, construction…)", "Les téléphones", "La respiration"], "correct": 1, "explain": "Les infrastructures représentent la moitié de notre empreinte carbone."},
+  {"q": "Laquelle de ces actions permet de réduire notre consommation d'énergie ?", "options": ["Prendre l'avion plus souvent", "Augmenter le chauffage", "Favoriser le covoiturage ou le télétravail", "Laisser les appareils allumés"], "correct": 2, "explain": "Le cours cite : se déplacer en bus ou en train, le covoiturage, le télétravail, diminuer eau, électricité et chauffage, et voter pour des élus sensibles au sujet."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

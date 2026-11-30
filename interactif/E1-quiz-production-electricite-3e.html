@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Comment produit-on l'électricité ? | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre E1 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Comment produit-on l'électricité ?</h1>
+  <p>12 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {"q": "Que se passe-t-il quand on déplace un aimant près d'une bobine ?", "options": ["Rien", "Un courant apparaît dans la bobine", "La bobine devient un aimant permanent", "L'aimant fond"], "correct": 1, "explain": "Le mouvement de l'aimant fait apparaître dans la bobine un courant alternativement positif puis négatif."},
+  {"q": "Comment s'appelle ce phénomène ?", "options": ["La combustion", "L'induction", "L'effet de serre", "La fission"], "correct": 1, "explain": "L'apparition d'une tension aux bornes d'une bobine grâce au mouvement relatif d'un aimant s'appelle l'induction."},
+  {"q": "Quelle conversion réalise un alternateur ?", "options": ["Énergie électrique → énergie mécanique", "Énergie mécanique → énergie électrique", "Énergie chimique → énergie thermique", "Énergie rayonnante → énergie chimique"], "correct": 1, "explain": "L'alternateur convertit de l'énergie mécanique en énergie électrique."},
+  {"q": "Quel type de tension un alternateur produit-il ?", "options": ["Une tension continue", "Une tension alternative", "Aucune tension", "Une tension toujours positive"], "correct": 1, "explain": "Le mouvement relatif aimant-bobine provoque l'apparition d'une tension alternative."},
+  {"q": "Qu'est-ce que le courant électrique dans un métal ?", "options": ["Une circulation d'électrons libres", "Une circulation d'eau", "Un déplacement d'atomes entiers", "Un rayonnement lumineux"], "correct": 0, "explain": "Le courant électrique est une circulation d'électrons libres dans le métal."},
+  {"q": "Dans une centrale hydroélectrique, quelle énergie entre dans la turbine ?", "options": ["L'énergie chimique du charbon", "L'énergie mécanique de l'eau", "L'énergie nucléaire", "L'énergie rayonnante"], "correct": 1, "explain": "Chaîne : E mécanique de l'eau → turbine → E mécanique de rotation → alternateur → E électrique."},
+  {"q": "Dans une centrale thermique, d'où vient l'énergie au départ ?", "options": ["De l'énergie chimique du combustible", "Du vent", "Du Soleil", "De la marée"], "correct": 0, "explain": "La combustion dans la chaudière transforme l'énergie chimique en énergie thermique (vapeur)."},
+  {"q": "Sous quelle forme une partie de l'énergie est-elle « perdue » dans une centrale ?", "options": ["En énergie thermique (frottements, effet Joule)", "En énergie nucléaire", "En énergie chimique", "Elle n'est jamais perdue"], "correct": 0, "explain": "Les chaînes énergétiques montrent des pertes en énergie thermique : frottements et effet Joule."},
+  {"q": "En 2024, quel mode de production a fourni la plus grande part de l'électricité en France (source RTE) ?", "options": ["L'hydroélectricité", "L'éolien", "Le nucléaire", "Le solaire"], "correct": 2, "explain": "En 2024 : environ 67 % nucléaire, 14 % hydroélectrique, 9 % éolien, 6 % thermique et 4 % solaire."},
+  {"q": "Quel est un inconvénient majeur d'une centrale nucléaire ?", "options": ["Elle produit beaucoup de CO₂", "Elle produit des déchets radioactifs dangereux", "Elle ne produit pas la nuit", "Elle dépend du vent"], "correct": 1, "explain": "La centrale nucléaire ne produit pas de CO₂, mais génère des déchets radioactifs dangereux."},
+  {"q": "Quel est un inconvénient d'une centrale thermique à combustibles fossiles ?", "options": ["Une forte production de gaz à effet de serre (CO₂)", "Elle ne fonctionne que la nuit", "Elle modifie les marées", "Elle est silencieuse"], "correct": 0, "explain": "Les centrales thermiques produisent beaucoup de CO₂ et utilisent des énergies fossiles épuisables."},
+  {"q": "Pourquoi dit-on que l'énergie éolienne est intermittente ?", "options": ["Parce qu'elle produit du CO₂", "Parce qu'elle ne produit que lorsqu'il y a du vent", "Parce qu'elle utilise de l'uranium", "Parce qu'elle fonctionne au charbon"], "correct": 1, "explain": "Une éolienne ne produit que s'il y a du vent : sa production n'est pas continue."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

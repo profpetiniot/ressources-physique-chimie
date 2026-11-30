@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Effet de serre et climat | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre C2 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Effet de serre et climat</h1>
+  <p>11 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {"q": "Dans l'expérience du cours, de combien la température augmente-t-elle dans l'enceinte ?", "options": ["+ 1,5 °C", "+ 3,1 °C", "+ 23 °C", "Elle ne change pas"], "correct": 1, "explain": "Dans l'enceinte, la température passe de 23,0 °C à 26,1 °C, soit + 3,1 °C (contre + 1,5 °C à l'extérieur)."},
+  {"q": "Qu'est-ce que l'effet de serre ?", "options": ["Un phénomène uniquement causé par l'Homme", "Un processus naturel de réchauffement de l'atmosphère dû aux GES", "Un trou dans la couche d'ozone", "Le refroidissement de la Terre la nuit"], "correct": 1, "explain": "L'effet de serre est un processus naturel de réchauffement de l'atmosphère dû aux gaz à effet de serre qu'elle contient."},
+  {"q": "Selon le cours, quelle serait la température sur Terre sans effet de serre ?", "options": ["Environ + 15 °C", "Environ − 20 °C", "Environ + 40 °C", "0 °C exactement"], "correct": 1, "explain": "Sans effet de serre, la température serait d'environ − 20 °C ; avec, elle est de + 15 °C."},
+  {"q": "Quel rayonnement la surface de la Terre émet-elle vers l'atmosphère ?", "options": ["Un rayonnement ultraviolet", "Un rayonnement infrarouge", "Des rayons X", "Aucun rayonnement"], "correct": 1, "explain": "La surface réchauffée par le Soleil émet un rayonnement infrarouge, capté ensuite par les GES."},
+  {"q": "Que font les gaz à effet de serre de l'énergie émise par la Terre ?", "options": ["Ils la renvoient vers l'espace en totalité", "Ils la captent puis la renvoient vers la surface sous forme de chaleur", "Ils la transforment en électricité", "Ils la détruisent"], "correct": 1, "explain": "Les GES captent cette énergie avant de la renvoyer vers la surface de la Terre sous forme de chaleur."},
+  {"q": "L'effet de serre naturel est-il utile ?", "options": ["Non, il faut le supprimer", "Oui, il est indispensable à la vie sur Terre", "Il n'a aucun effet", "Seulement la nuit"], "correct": 1, "explain": "Sans lui, la Terre serait glaciale : l'effet de serre est indispensable à la vie. C'est son accentuation qui pose problème."},
+  {"q": "Quel gaz contribue le plus à l'effet de serre (≈ 55 %) ?", "options": ["Le méthane", "Le dioxyde de carbone", "La vapeur d'eau", "L'ozone"], "correct": 2, "explain": "La vapeur d'eau contribue à environ 55 %, le CO₂ à environ 39 %."},
+  {"q": "Pourquoi la vapeur d'eau ne peut-elle pas s'accumuler indéfiniment dans l'atmosphère ?", "options": ["Elle est détruite par le Soleil", "L'excédent est éliminé par les précipitations", "Elle se transforme en CO₂", "Elle part dans l'espace"], "correct": 1, "explain": "En raison des équilibres physiques, l'excédent de vapeur d'eau est rapidement éliminé par précipitation (pluie, neige…)."},
+  {"q": "Lequel de ces gaz est un gaz à effet de serre cité dans le cours ?", "options": ["Le dioxygène (O₂)", "Le méthane (CH₄)", "L'hélium (He)", "Le dihydrogène (H₂)"], "correct": 1, "explain": "Les principaux GES sont H₂O, CO₂, CH₄, N₂O et O₃."},
+  {"q": "Depuis quand l'activité humaine produit-elle une quantité toujours croissante de CO₂ ?", "options": ["Depuis l'Antiquité", "Depuis 1850 et la révolution industrielle", "Depuis 2019", "Depuis l'an 1000"], "correct": 1, "explain": "Depuis 1850 et la révolution industrielle, l'activité humaine produit toujours plus de CO₂."},
+  {"q": "Qu'est-ce que le réchauffement climatique ?", "options": ["La hausse de température moyenne de la Terre due à l'accentuation de l'effet de serre", "Le réchauffement normal en été", "L'effet de serre naturel", "Le refroidissement des océans"], "correct": 0, "explain": "La hausse des GES modifie l'équilibre énergétique de la Terre et sa température moyenne : c'est le réchauffement climatique."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>
