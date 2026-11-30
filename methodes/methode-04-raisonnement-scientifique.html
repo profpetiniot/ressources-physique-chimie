@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode 4 — Construire un raisonnement scientifique</title>
+<link rel="stylesheet" href="../interactif/style-interactif.css">
+<link rel="stylesheet" href="methodes.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#methodes">← Retour aux méthodes</a>
+  <span class="tag">Méthode 04 · cycle 4</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Fiche méthode</p>
+  <h1>Construire un raisonnement scientifique</h1>
+  <p>La démarche scientifique permet de répondre à une question en s'appuyant sur des expériences et des observations, et non sur des opinions.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="card">
+    <h2><span class="num">1</span>Les étapes de la démarche</h2>
+    <ol class="steps">
+      <li><strong>Problème :</strong> la question que l'on se pose.</li>
+      <li><strong>Hypothèse :</strong> une réponse possible, que l'on va tester. Elle peut être fausse !</li>
+      <li><strong>Expérience :</strong> le protocole pour tester l'hypothèse. On ne fait varier <strong>qu'un seul paramètre</strong> à la fois.</li>
+      <li><strong>Observations / résultats :</strong> ce que l'on voit ou mesure, sans l'interpréter.</li>
+      <li><strong>Interprétation :</strong> ce que les résultats signifient. L'hypothèse est-elle validée ou rejetée ?</li>
+      <li><strong>Conclusion :</strong> la réponse au problème de départ.</li>
+    </ol>
+    <div class="tip"><strong>Pour rédiger :</strong> « Je vois que… (observation) donc… (interprétation) ». Une hypothèse rejetée n'est pas un échec : elle fait aussi avancer le raisonnement.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>Exemple (chapitre A2)</h2>
+    <div class="example">
+      <p><strong>Problème :</strong> les métaux sont-ils tous attirés par un aimant ?</p>
+      <p><strong>Hypothèse :</strong> tous les métaux sont attirés par un aimant.</p>
+      <p><strong>Expérience :</strong> on approche le même aimant d'un clou en fer, d'une canette en aluminium et d'un fil de cuivre.</p>
+      <p><strong>Observations :</strong> seul le clou en fer est attiré.</p>
+      <p><strong>Interprétation :</strong> l'aluminium et le cuivre sont des métaux mais ne sont pas attirés : l'hypothèse est rejetée.</p>
+      <p><strong>Conclusion :</strong> tous les métaux ne sont pas attirés par un aimant. Le fer l'est (comme le nickel et le cobalt), ce qui permet de le trier.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Entraînement : à quelle étape appartient chaque phrase ?</h2>
+    <p class="explain">Situation : on se demande si l'eau salée gèle à la même température que l'eau pure. Pour chaque phrase, choisis l'étape puis clique sur « Vérifier ».</p>
+    <div id="classify"></div>
+    <div class="ex-row"><button class="btn" type="button" id="clsCheck">Vérifier</button></div>
+    <p class="msg" id="clsMsg" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>Une expérience bien conçue ?</h2>
+    <p><em>Léa veut savoir si la masse d'eau influence la durée nécessaire pour la faire bouillir. Quelle expérience est correcte ?</em></p>
+    <div class="choices" id="choices"></div>
+    <p class="explain" id="choiceExplain" aria-live="polite"></p>
+  </section>
+
+  <nav class="nav-methodes" aria-label="Autres méthodes">
+    <a href="methode-03-exploiter-graphique.html">← Méthode 3 : exploiter un graphique</a>
+    <a href="methode-01-calcul-redaction.html">Méthode 1 : calcul et rédaction →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — fiche méthode, utilisable dans tous les chapitres.</footer>
+
+<script>
+const ETAPES=["Problème","Hypothèse","Expérience","Observation","Interprétation","Conclusion"];
+const PHRASES=[
+  ["L'eau salée gèle-t-elle à la même température que l'eau pure ?",0],
+  ["Je pense que l'eau salée gèle à une température plus basse que l'eau pure.",1],
+  ["On place deux tubes identiques au congélateur, l'un avec de l'eau pure, l'autre avec de l'eau salée, et on relève leur température toutes les minutes.",2],
+  ["L'eau pure commence à geler à 0 °C ; l'eau salée est encore liquide à 0 °C et commence à geler en dessous.",3],
+  ["Les résultats montrent que l'eau salée gèle à une température plus basse : l'hypothèse est validée.",4],
+  ["L'eau salée ne gèle pas à la même température que l'eau pure : elle gèle à une température plus basse.",5]
+];
+const box=document.getElementById("classify");
+const ordre=PHRASES.map((_,i)=>i).sort(()=>Math.random()-.5);
+ordre.forEach(i=>{
+  const d=document.createElement("div");d.className="ex-row";d.style.borderBottom="1px solid var(--line)";d.style.paddingBottom="10px";
+  const s=document.createElement("select");s.id="sel"+i;s.setAttribute("aria-label","Étape de la phrase");
+  s.innerHTML='<option value="">— choisir —</option>'+ETAPES.map((e,k)=>'<option value="'+k+'">'+e+'</option>').join("");
+  const p=document.createElement("span");p.style.flex="1 1 260px";p.textContent=PHRASES[i][0];
+  d.appendChild(s);d.appendChild(p);box.appendChild(d);
+});
+document.getElementById("clsCheck").onclick=()=>{
+  let ok=0;
+  PHRASES.forEach((ph,i)=>{const s=document.getElementById("sel"+i);const bon=s.value!==""&&+s.value===ph[1];if(bon)ok++;
+    s.style.borderColor=bon?"var(--good)":"var(--bad)";s.style.background=bon?"var(--good-bg)":"var(--bad-bg)"});
+  const m=document.getElementById("clsMsg");
+  if(ok===PHRASES.length){m.textContent="Bravo, toutes les phrases sont bien classées !";m.className="msg ok"}
+  else{m.textContent=ok+" bonne(s) réponse(s) sur "+PHRASES.length+". Corrige les cases en rouge.";m.className="msg ko"}
+};
+
+const CHOIX=[
+  ["Chauffer 200 mL d'eau sur une plaque électrique et 500 mL d'eau sur un réchaud à gaz.",false,"Deux paramètres changent (la quantité d'eau ET le mode de chauffage) : on ne peut pas savoir lequel est responsable de la différence."],
+  ["Chauffer 200 mL puis 500 mL d'eau avec la même plaque, la même casserole et une eau de départ à la même température.",true,"Un seul paramètre varie (la quantité d'eau), tout le reste est identique : la comparaison est valable."],
+  ["Chauffer 500 mL d'eau froide puis 500 mL d'eau tiède avec la même plaque.",false,"Ici c'est la température de départ qui varie, pas la quantité d'eau : l'expérience ne répond pas à la question."]
+];
+const ch=document.getElementById("choices");const ce=document.getElementById("choiceExplain");
+CHOIX.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.textContent=c[0];
+  b.onclick=()=>{ch.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(CHOIX[k][1])x.classList.add("ok")});
+    if(!c[1])b.classList.add("ko");ce.textContent=(c[1]?"Exact ! ":"Non. ")+c[2]};
+  ch.appendChild(b)});
+</script>
+</body>
+</html>

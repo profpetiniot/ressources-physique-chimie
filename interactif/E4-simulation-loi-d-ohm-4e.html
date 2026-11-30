@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E4 · Simulation : la loi d'Ohm</title>
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--wire:#26435a;--ac:#1d727c;--acbg:#c9ebe7;--cur:#c76a00;--lcdbg:#d6e8c8;--lcdfg:#15301a;--grid:#dbe7ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:980px;margin:auto;padding:16px}
+a.back{color:var(--fg);font-size:.9rem}
+h1{font-size:1.4rem;margin:.4em 0 .2em}
+.lead{color:var(--mut);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-width:3.5;fill:none;stroke-linejoin:round}
+.comp{fill:var(--card);stroke:var(--wire);stroke-width:3.5}
+.sym{fill:var(--fg);font-weight:700;font-size:24px}
+.lbl{fill:var(--fg);font-size:18px}
+.lcdbg{fill:var(--lcdbg);stroke:var(--wire);stroke-width:2}
+.lcdt{fill:var(--lcdfg);font:700 20px ui-monospace,Consolas,monospace}
+.dot{fill:var(--cur)}
+.ctl{display:grid;gap:10px;margin-top:8px}
+label{font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ac)}
+select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.pri{background:var(--acbg);border-color:var(--ac);font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin-top:8px}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
+th{background:var(--acbg)}
+.ax{stroke:var(--fg);stroke-width:2}
+.gl{stroke:var(--grid);stroke-width:1}
+.gt{fill:var(--fg);font-size:12px}
+.note{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:14px}
+.qz{margin-top:14px}
+.qz input{font:inherit;width:110px;padding:7px;border:1px solid var(--bd);border-radius:8px}
+.msg{min-height:1.4em;font-weight:600}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+<h1>E4 · Simulation : la loi d'Ohm</h1>
+<p class="lead">Fais varier la tension du générateur et la résistance du résistor. Relève les mesures de l'ampèremètre et du voltmètre, puis trace la caractéristique U<sub>R</sub> = f(I).</p>
+
+<div class="grid2">
+ <div class="card">
+  <h2>Le montage</h2>
+  <svg viewBox="0 0 440 330" role="img" aria-label="Circuit en série : générateur réglable, ampèremètre et résistor. Un voltmètre est branché en dérivation aux bornes du résistor.">
+   <path class="wire" d="M60 70 H380 V250 H60 Z"/>
+   <g id="dots"></g>
+   <g transform="translate(60,160)"><circle r="28" class="comp"/><text class="sym" text-anchor="middle" y="8">G</text></g>
+   <text class="lbl" x="20" y="125" text-anchor="middle" style="font-weight:700">+</text>
+   <text class="lbl" x="20" y="205" text-anchor="middle" style="font-weight:700">−</text>
+   <g transform="translate(220,70)"><circle r="24" class="comp"/><text class="sym" text-anchor="middle" y="8">A</text></g>
+   <g transform="translate(220,250)"><rect x="-34" y="-13" width="68" height="26" class="comp"/></g>
+   <text class="lbl" x="220" y="290" text-anchor="middle" id="rlabel">R</text>
+   <path class="wire" d="M186 250 V200 H200 M254 250 V200 H240" style="stroke-width:2.5"/>
+   <g transform="translate(220,200)"><circle r="20" class="comp" style="stroke-width:2.5"/><text class="sym" text-anchor="middle" y="8" style="font-size:20px">V</text></g>
+   <g><rect x="160" y="8" width="120" height="34" rx="6" class="lcdbg"/><text id="lcdA" x="220" y="32" text-anchor="middle" class="lcdt"></text></g>
+   <g><rect x="160" y="140" width="120" height="34" rx="6" class="lcdbg"/><text id="lcdV" x="220" y="164" text-anchor="middle" class="lcdt"></text></g>
+  </svg>
+  <div class="ctl">
+   <label for="u">Tension du générateur : <span id="uval"></span></label>
+   <input id="u" type="range" min="0" max="12" step="0.5" value="6">
+   <div class="row">
+    <label for="r">Résistor :</label>
+    <select id="r">
+     <option value="47">47 Ω</option>
+     <option value="100" selected>100 Ω</option>
+     <option value="220">220 Ω</option>
+     <option value="470">470 Ω</option>
+    </select>
+   </div>
+   <div class="row">
+    <button class="pri" type="button" id="add">Ajouter la mesure au tableau</button>
+    <button type="button" id="clear">Effacer les mesures</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Caractéristique U<sub>R</sub> = f(I)</h2>
+  <svg id="graph" viewBox="0 0 440 320" role="img" aria-label="Graphique de la tension UR en volts en fonction de l'intensité I en milliampères, avec les mesures ajoutées."></svg>
+  <table><thead><tr><th>I (mA)</th><th>U<sub>R</sub> (V)</th><th>U<sub>R</sub> / I (Ω)</th></tr></thead><tbody id="tb"><tr><td colspan="3">Aucune mesure pour l'instant.</td></tr></tbody></table>
+ </div>
+</div>
+
+<div class="note"><strong>Ce qu'il faut observer :</strong> pour un même résistor, les points sont alignés sur une droite qui passe par l'origine : U<sub>R</sub> et I sont proportionnelles. Le coefficient de proportionnalité est la résistance R : c'est la loi d'Ohm, <strong>U<sub>R</sub> = R × I</strong> (U en V, R en Ω, I en A). Pense à convertir I en ampères pour calculer U<sub>R</sub> / I.</div>
+
+<div class="card qz">
+ <h2>Défi</h2>
+ <p id="qtxt"></p>
+ <div class="row"><input id="qin" inputmode="decimal" aria-label="Ta réponse" placeholder="ta réponse"><span id="qunit"></span><button class="pri" type="button" id="qok">Vérifier</button><button type="button" id="qnext">Autre défi</button></div>
+ <p class="msg" id="qmsg" aria-live="polite"></p>
+ <p class="lead">Tu peux vérifier ta réponse en réglant le montage ci-dessus.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fr=(x,d)=>(+x.toFixed(d)).toString().replace(".",",");
+const NS="http://www.w3.org/2000/svg";
+const PATH=[[60,70],[380,70],[380,250],[60,250],[60,70]];
+const LEN=2*(320+180);
+function pt(s){s=((s%LEN)+LEN)%LEN;for(let i=0;i<4;i++){const a=PATH[i],b=PATH[i+1],d=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);if(s<=d){const k=s/d;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}s-=d}return PATH[0]}
+const ND=14,dots=[];for(let i=0;i<ND;i++){const c=document.createElementNS(NS,"circle");c.setAttribute("r","5");c.setAttribute("class","dot");$("dots").appendChild(c);dots.push(c)}
+let mesures=[];
+function etat(){const U=+$("u").value,R=+$("r").value;return{U,R,I:U/R*1000}}
+function maj(){
+ const {U,R,I}=etat();
+ $("uval").textContent=fr(U,1)+" V";
+ $("rlabel").textContent="R = "+R+" Ω";
+ $("lcdA").textContent=fr(I,1)+" mA";
+ $("lcdV").textContent=fr(U,2)+" V";
+}
+/* animation des porteurs : vitesse proportionnelle à I */
+let pos=0,last=performance.now();
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function frame(now){
+ const dt=Math.min((now-last)/1000,.1);last=now;
+ const {I}=etat();
+ if(!reduce)pos+=dt*I*1.2;
+ dots.forEach((c,i)=>{const p=pt(i*LEN/ND+pos);c.setAttribute("cx",p[0].toFixed(1));c.setAttribute("cy",p[1].toFixed(1))});
+ $("dots").style.opacity=I>0?1:0;
+ requestAnimationFrame(frame);
+}
+/* graphique */
+const G=$("graph");
+function graphe(){
+ G.innerHTML="";
+ const maxI=Math.max(150,...mesures.map(m=>m.I)),stepI=maxI>300?100:maxI>150?50:25;
+ const xmax=Math.ceil(maxI/stepI)*stepI,ymax=12;
+ const x0=50,y0=280,w=370,h=250,X=v=>x0+v/xmax*w,Y=v=>y0-v/ymax*h;
+ const add=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;G.appendChild(e);return e};
+ for(let v=0;v<=xmax;v+=stepI){add("line",{x1:X(v),y1:y0,x2:X(v),y2:y0-h,class:"gl"});add("text",{x:X(v),y:y0+16,"text-anchor":"middle",class:"gt"},v)}
+ for(let v=0;v<=ymax;v+=2){add("line",{x1:x0,y1:Y(v),x2:x0+w,y2:Y(v),class:"gl"});add("text",{x:x0-6,y:Y(v)+4,"text-anchor":"end",class:"gt"},v)}
+ add("line",{x1:x0,y1:y0,x2:x0+w+8,y2:y0,class:"ax"});add("line",{x1:x0,y1:y0,x2:x0,y2:y0-h-8,class:"ax"});
+ add("text",{x:x0+w,y:y0+34,"text-anchor":"end",class:"gt",style:"font-weight:700"},"I (mA)");
+ add("text",{x:x0+4,y:y0-h-12,class:"gt",style:"font-weight:700"},"UR (V)");
+ const couleurs={47:"#c75146",100:"#1d727c",220:"#7a68c8",470:"#c76a00"};
+ [...new Set(mesures.map(m=>m.R))].forEach(R=>{
+  const Imax=Math.min(xmax,ymax/R*1000);
+  add("line",{x1:X(0),y1:Y(0),x2:X(Imax),y2:Y(R*Imax/1000),stroke:couleurs[R],"stroke-width":1.5,"stroke-dasharray":"5 4"});
+ });
+ mesures.forEach(m=>add("circle",{cx:X(m.I),cy:Y(m.U),r:5,fill:couleurs[m.R]}));
+}
+function tableau(){
+ const tb=$("tb");
+ if(!mesures.length){tb.innerHTML='<tr><td colspan="3">Aucune mesure pour l\'instant.</td></tr>';return}
+ tb.innerHTML=mesures.map(m=>"<tr><td>"+fr(m.I,1)+"</td><td>"+fr(m.U,2)+"</td><td>"+(m.I>0?fr(m.U/(m.I/1000),0):"—")+"</td></tr>").join("");
+}
+$("u").oninput=maj;$("r").onchange=maj;
+$("add").onclick=()=>{const e=etat();if(!mesures.some(m=>m.U===e.U&&m.R===e.R))mesures.push(e);mesures.sort((a,b)=>a.R-b.R||a.I-b.I);graphe();tableau()};
+$("clear").onclick=()=>{mesures=[];graphe();tableau()};
+/* défis */
+const RS=[47,100,220,470];let q;
+function defi(){
+ const R=RS[Math.floor(Math.random()*4)],U=Math.round(Math.random()*22+2)/2,k=Math.floor(Math.random()*2);
+ const I=U/R*1000;
+ q=k===0?{t:"Un résistor de "+R+" Ω est soumis à une tension de "+fr(U,1)+" V. Quelle intensité (en mA) affiche l'ampèremètre ? (arrondis au dixième)",a:+I.toFixed(1),u:"mA",tol:0.15}
+         :{t:"Un résistor de "+R+" Ω est traversé par un courant de "+fr(I,1)+" mA. Quelle tension (en V) affiche le voltmètre ? (arrondis au dixième)",a:+U.toFixed(1),u:"V",tol:0.06};
+ $("qtxt").textContent=q.t;$("qunit").textContent=q.u;$("qin").value="";$("qmsg").textContent="";
+}
+$("qok").onclick=()=>{const v=parseFloat($("qin").value.replace(",","."));const m=$("qmsg");
+ if(isNaN(v)){m.textContent="Écris un nombre.";m.style.color="#a8301f";return}
+ if(Math.abs(v-q.a)<=q.tol){m.textContent="Exact ! Réponse : "+fr(q.a,1)+" "+q.u+".";m.style.color="#1d6b3d"}
+ else{m.textContent="Faux. Réponse attendue : "+fr(q.a,1)+" "+q.u+(q.u==="mA"?" (I = U / R, en A, puis × 1000).":" (U = R × I, avec I en A).");m.style.color="#a8301f"}};
+$("qnext").onclick=defi;$("qin").onkeydown=e=>{if(e.key==="Enter")$("qok").click()};
+maj();graphe();defi();requestAnimationFrame(frame);
+</script>
+</main></body></html>

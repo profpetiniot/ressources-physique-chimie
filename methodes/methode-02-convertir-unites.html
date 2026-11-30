@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode 2 — Convertir des unités</title>
+<link rel="stylesheet" href="../interactif/style-interactif.css">
+<link rel="stylesheet" href="methodes.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#methodes">← Retour aux méthodes</a>
+  <span class="tag">Méthode 02 · cycle 4</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Fiche méthode</p>
+  <h1>Convertir des unités</h1>
+  <p>Avant de calculer, toutes les grandeurs doivent être dans les unités attendues par la formule. Le tableau de conversion évite les erreurs.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="card">
+    <h2><span class="num">1</span>Les préfixes à connaître</h2>
+    <div class="scroll">
+      <table class="conv">
+        <thead><tr><th>kilo (k)</th><th>hecto (h)</th><th>déca (da)</th><th>unité</th><th>déci (d)</th><th>centi (c)</th><th>milli (m)</th></tr></thead>
+        <tbody>
+          <tr><td>× 1 000</td><td>× 100</td><td>× 10</td><td>1</td><td>÷ 10</td><td>÷ 100</td><td>÷ 1 000</td></tr>
+          <tr><td>km</td><td>hm</td><td>dam</td><td>m</td><td>dm</td><td>cm</td><td>mm</td></tr>
+          <tr><td>kg</td><td>hg</td><td>dag</td><td>g</td><td>dg</td><td>cg</td><td>mg</td></tr>
+          <tr><td></td><td>hL</td><td>daL</td><td>L</td><td>dL</td><td>cL</td><td>mL</td></tr>
+          <tr><td>kΩ</td><td></td><td></td><td>Ω, V, A</td><td></td><td></td><td>mΩ, mV, mA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>Astuce :</strong> chaque colonne correspond à un seul chiffre. On place le chiffre des unités dans la colonne de l'unité de départ, puis on lit le nombre dans la colonne de l'unité d'arrivée (en ajoutant des zéros si besoin).</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>La méthode en 3 étapes</h2>
+    <ol class="steps">
+      <li>Repérer l'unité de départ et l'unité d'arrivée.</li>
+      <li>Se demander : l'unité d'arrivée est-elle <strong>plus grande</strong> (le nombre diminue) ou <strong>plus petite</strong> (le nombre augmente) ?</li>
+      <li>Compter le nombre de colonnes entre les deux unités : chaque colonne = un facteur 10.</li>
+    </ol>
+    <div class="example">
+      <p><strong>65 mA en A :</strong> de « milli » à « unité » il y a 3 colonnes vers la gauche, l'unité est plus grande, donc on divise par 1 000 : 65 mA = 0,065 A.</p>
+      <p><strong>2,2 kΩ en Ω :</strong> 3 colonnes vers la droite, on multiplie par 1 000 : 2,2 kΩ = 2 200 Ω.</p>
+      <p><strong>250 g en kg :</strong> 250 g = 0,250 kg = 0,25 kg.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Cas particuliers</h2>
+    <ul>
+      <li><strong>Volumes :</strong> 1 L = 1 dm³ et 1 mL = 1 cm³.</li>
+      <li><strong>Durées :</strong> le temps n'est pas décimal ! 1 h = 60 min = 3 600 s. Donc 1,5 h = 1 h 30 min (et non 1 h 50 min).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>Entraînement</h2>
+    <p class="explain">Une nouvelle conversion est tirée au hasard à chaque fois. Tu peux écrire les décimaux avec une virgule.</p>
+    <p class="formula" id="convQ"></p>
+    <div class="ex-row">
+      <label for="convIn" class="sr-only">Ta réponse</label>
+      <input id="convIn" inputmode="decimal" autocomplete="off" placeholder="ta réponse">
+      <span id="convUnit"></span>
+      <button class="btn" type="button" id="convCheck">Vérifier</button>
+      <button class="btn ghost" type="button" id="convNext">Autre conversion</button>
+    </div>
+    <p class="msg" id="convMsg" aria-live="polite"></p>
+    <p class="score" id="convScore"></p>
+  </section>
+
+  <nav class="nav-methodes" aria-label="Autres méthodes">
+    <a href="methode-01-calcul-redaction.html">← Méthode 1 : calcul et rédaction</a>
+    <a href="methode-03-exploiter-graphique.html">Méthode 3 : exploiter un graphique →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — fiche méthode, utilisable dans tous les chapitres.</footer>
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}</style>
+<script>
+/* préfixes : puissance de 10 */
+const PREF={k:3,h:2,da:1,"":0,d:-1,c:-2,m:-3};
+/* familles d'unités et préfixes utilisés en classe */
+const GRAND=[1,2,4.5,5,8,12,15,25,33,47,65,75,120,150,220,250,330,470,500,750,1200,2500];
+const FAM=[
+  {u:"m",p:["k","h","da","","d","c","m"],v:GRAND},
+  {u:"g",p:["k","","m"],v:GRAND},
+  {u:"L",p:["","d","c","m"],v:[0.5,1,1.5,2,5,25,33,75,150,250,330,500,750]},
+  {u:"A",p:["","m"],v:[0.02,0.065,0.15,0.5,1.2,2,25,65,120,150,250,500]},
+  {u:"V",p:["","m"],v:[0.5,1.5,3,4.5,6,9,12,25,120,350,500,750]},
+  {u:"Ω",p:["k",""],v:[0.1,1,2.2,4.7,10,12,33,47,100,220,470,1500,2200]}
+];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fr=x=>(+x.toPrecision(10)).toLocaleString("fr-FR",{maximumFractionDigits:10});
+let cur,n=0,g=0;
+const $=id=>document.getElementById(id);
+function nouvelle(){
+  const f=pick(FAM);let a,b;
+  do{a=pick(f.p);b=pick(f.p)}while(a===b);
+  const v=pick(f.v);
+  cur={v,a:a+f.u,b:b+f.u,rep:+(v*Math.pow(10,PREF[a]-PREF[b])).toPrecision(10)};
+  $("convQ").textContent=fr(v)+" "+cur.a+" = ? "+cur.b;
+  $("convUnit").textContent=cur.b;$("convIn").value="";$("convMsg").textContent="";$("convMsg").className="msg";
+}
+$("convCheck").onclick=()=>{
+  const v=parseFloat($("convIn").value.replace(/\s/g,"").replace(",","."));
+  if(isNaN(v)){$("convMsg").textContent="Écris un nombre.";$("convMsg").className="msg ko";return}
+  n++;
+  if(Math.abs(v-cur.rep)<=Math.abs(cur.rep)*1e-9){g++;$("convMsg").textContent="Exact ! "+fr(cur.v)+" "+cur.a+" = "+fr(cur.rep)+" "+cur.b+".";$("convMsg").className="msg ok"}
+  else{
+    const d=PREF[cur.a.slice(0,-1)]-PREF[cur.b.slice(0,-1)];
+    const op=d>0?"multiplier par "+fr(Math.pow(10,d)):"diviser par "+fr(Math.pow(10,-d));
+    $("convMsg").textContent="Faux : il fallait "+op+". "+fr(cur.v)+" "+cur.a+" = "+fr(cur.rep)+" "+cur.b+".";$("convMsg").className="msg ko"}
+  $("convScore").textContent="Score : "+g+" / "+n;
+};
+$("convNext").onclick=nouvelle;
+$("convIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("convCheck").click()});
+nouvelle();
+</script>
+</body>
+</html>

@@ -20,4 +20,8 @@ Tous les fichiers d'un chapitre commencent par la référence du chapitre (A1, A
 - `interactif/E2-quiz-intensite-du-courant-4e.html` : le quiz
 - `interactif/E2-animation-ampermetre-serie-4e.html` : l'animation
 
-Format : `RÉFÉRENCE-type-sujet-classe.html`, avec type = `carte-mentale`, `activite`, `quiz` ou `animation`. Les fichiers `quiz-engine.js` et `style-interactif.css` sont communs à toutes les pages et gardent leur nom.
+Format : `RÉFÉRENCE-type-sujet-classe.html`, avec type = `carte-mentale`, `activite`, `quiz`, `animation` ou `simulation`. Les fichiers `quiz-engine.js` et `style-interactif.css` sont communs à toutes les pages et gardent leur nom.
+
+## Fiches méthodes
+
+Les fiches de la section « Méthodes » de l'accueil sont dans `methodes/` (`methode-01-…html` à `methode-04-…html`). Elles utilisent `interactif/style-interactif.css` et `methodes/methodes.css`. Les liens sont écrits directement dans `index.html` (section `id="methodes"`).

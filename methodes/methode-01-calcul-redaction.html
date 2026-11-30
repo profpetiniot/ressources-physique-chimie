@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode 1 — Réaliser un calcul et rédiger une réponse</title>
+<link rel="stylesheet" href="../interactif/style-interactif.css">
+<link rel="stylesheet" href="methodes.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#methodes">← Retour aux méthodes</a>
+  <span class="tag">Méthode 01 · cycle 4</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Fiche méthode</p>
+  <h1>Réaliser un calcul et rédiger une réponse</h1>
+  <p>En physique-chimie, un résultat sans formule, sans unité ou sans phrase n'est pas une réponse complète. Voici les étapes à suivre à chaque fois.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="card">
+    <h2><span class="num">1</span>Les 6 étapes d'un calcul bien rédigé</h2>
+    <ol class="steps">
+      <li><strong>Relever les données</strong> de l'énoncé avec leur unité.</li>
+      <li><strong>Écrire la formule littérale</strong> (avec des lettres) adaptée à ce qu'on cherche.</li>
+      <li><strong>Convertir</strong> les données dans les unités de la formule si besoin.</li>
+      <li><strong>Remplacer</strong> les lettres par les valeurs numériques.</li>
+      <li><strong>Calculer</strong> et écrire le résultat <strong>avec son unité</strong>.</li>
+      <li><strong>Rédiger une phrase réponse</strong> qui répond à la question posée.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>Exemple corrigé (chapitre E4)</h2>
+    <p><em>Un résistor de résistance R = 220 Ω est traversé par un courant d'intensité I = 25 mA. Calcule la tension U<sub>R</sub> à ses bornes.</em></p>
+    <div class="example">
+      <p><strong>Données :</strong> R = 220 Ω ; I = 25 mA</p>
+      <p><strong>Formule (loi d'Ohm) :</strong> U<sub>R</sub> = R × I</p>
+      <p><strong>Conversion :</strong> I = 25 mA = 0,025 A (dans la loi d'Ohm, I est en ampères)</p>
+      <p><strong>Application numérique :</strong> U<sub>R</sub> = 220 × 0,025</p>
+      <p><strong>Résultat :</strong> U<sub>R</sub> = 5,5 V</p>
+      <p><strong>Phrase réponse :</strong> La tension aux bornes du résistor est de 5,5 V.</p>
+    </div>
+    <div class="warn"><strong>Piège classique :</strong> calculer 220 × 25 = 5 500 sans convertir. On trouverait 5 500 V, une valeur absurde pour un circuit de collège : un résultat bizarre doit toujours te faire vérifier les unités.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Entraînement : remets les étapes dans l'ordre</h2>
+    <p class="explain">Utilise les flèches ↑ et ↓ pour ranger la rédaction, puis clique sur « Vérifier ».</p>
+    <p><em>Énoncé : une lampe est traversée par un courant de 0,15 A et la tension à ses bornes vaut 3,6 V. On cherche la résistance R = U / I.</em></p>
+    <ul class="order-list" id="orderList"></ul>
+    <div class="ex-row">
+      <button class="btn" type="button" id="orderCheck">Vérifier</button>
+      <button class="btn ghost" type="button" id="orderShuffle">Mélanger à nouveau</button>
+    </div>
+    <p class="msg" id="orderMsg" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>Quelle réponse est complète ?</h2>
+    <p><em>Énoncé : calcule la tension U<sub>R</sub> aux bornes d'un résistor de 100 Ω traversé par un courant de 40 mA.</em></p>
+    <div class="choices" id="choices"></div>
+    <p class="explain" id="choiceExplain" aria-live="polite"></p>
+  </section>
+
+  <nav class="nav-methodes" aria-label="Autres méthodes">
+    <span></span>
+    <a href="methode-02-convertir-unites.html">Méthode 2 : convertir des unités →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — fiche méthode, utilisable dans tous les chapitres.</footer>
+
+<script>
+/* ---- Exercice 3 : remettre dans l'ordre ---- */
+const ETAPES=[
+  "Données : U = 3,6 V ; I = 0,15 A",
+  "Formule : R = U / I",
+  "Application numérique : R = 3,6 / 0,15",
+  "Résultat : R = 24 Ω",
+  "Phrase réponse : la résistance de la lampe est de 24 Ω."
+];
+let ordre=[];
+const list=document.getElementById('orderList');
+const omsg=document.getElementById('orderMsg');
+function melanger(){
+  do{ordre=ETAPES.map((_,i)=>i).sort(()=>Math.random()-.5)}while(ordre.every((v,i)=>v===i));
+  dessiner();omsg.textContent='';omsg.className='msg';
+}
+function dessiner(etat){
+  list.innerHTML='';
+  ordre.forEach((idx,pos)=>{
+    const li=document.createElement('li');
+    if(etat) li.className=(idx===pos)?'ok':'ko';
+    const s=document.createElement('span');s.textContent=ETAPES[idx];li.appendChild(s);
+    const up=document.createElement('button');up.className='mini';up.type='button';up.textContent='↑';up.setAttribute('aria-label','Monter');up.disabled=pos===0;
+    up.onclick=()=>{[ordre[pos-1],ordre[pos]]=[ordre[pos],ordre[pos-1]];dessiner();omsg.textContent=''};
+    const dn=document.createElement('button');dn.className='mini';dn.type='button';dn.textContent='↓';dn.setAttribute('aria-label','Descendre');dn.disabled=pos===ordre.length-1;
+    dn.onclick=()=>{[ordre[pos+1],ordre[pos]]=[ordre[pos],ordre[pos+1]];dessiner();omsg.textContent=''};
+    li.appendChild(up);li.appendChild(dn);list.appendChild(li);
+  });
+}
+document.getElementById('orderCheck').onclick=()=>{
+  const bons=ordre.filter((v,i)=>v===i).length;
+  dessiner(true);
+  if(bons===ETAPES.length){omsg.textContent='Bravo, la rédaction est dans le bon ordre !';omsg.className='msg ok'}
+  else{omsg.textContent=bons+' étape(s) bien placée(s) sur '+ETAPES.length+'. Les lignes en rouge sont mal placées.';omsg.className='msg ko'}
+};
+document.getElementById('orderShuffle').onclick=melanger;
+melanger();
+
+/* ---- Exercice 4 : réponse complète ---- */
+const CHOIX=[
+  ["U = 4 V",false,"Il manque les données, la formule, le calcul et la phrase réponse : on ne peut pas vérifier le raisonnement."],
+  ["U = R × I = 100 × 40 = 4 000 V. La tension vaut 4 000 V.",false,"L'intensité n'a pas été convertie en ampères : 40 mA = 0,040 A. Le résultat est absurde."],
+  ["U = R × I = 100 × 0,040 = 4 V. La tension aux bornes du résistor vaut 4 V.",true,"Formule, conversion, application numérique, résultat avec unité et phrase : tout y est."],
+  ["U = 100 × 0,040 = 4",false,"Le calcul est juste mais il manque l'unité (V), la formule littérale et la phrase réponse."]
+];
+const ch=document.getElementById('choices');const ce=document.getElementById('choiceExplain');
+CHOIX.map((c,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).forEach(([_,i])=>{
+  const b=document.createElement('button');b.type='button';b.textContent=CHOIX[i][0];
+  b.onclick=()=>{
+    ch.querySelectorAll('button').forEach(x=>x.disabled=true);
+    b.classList.add(CHOIX[i][1]?'ok':'ko');
+    ch.querySelectorAll('button').forEach(x=>{if(CHOIX.find(c=>c[0]===x.textContent)[1])x.classList.add('ok')});
+    ce.textContent=(CHOIX[i][1]?'Exact ! ':'Pas tout à fait. ')+CHOIX[i][2];
+  };
+  ch.appendChild(b);
+});
+</script>
+</body>
+</html>
