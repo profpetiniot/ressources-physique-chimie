@@ -28,3 +28,17 @@
 }
 @media(max-width:800px){.hero-decor{object-position:center top;opacity:.6}}
 .hero-decor-wrap{position:absolute;inset:0;z-index:-2;pointer-events:none}
+
+/* ---- Code couleur par niveau (mêmes teintes que les cartes « Choisis ta classe ») ---- */
+/* --n1 / --n2 : dégradé clair des cartes de niveau ; --nb : bordure ; --nd : couleur foncée lisible pour les textes */
+.resource-card[data-level="6e"],.filter[data-filter="6e"]{--n1:#e0f5f0;--n2:#bfe6df;--nb:#8fd0c3;--nd:#1b6b5f}
+.resource-card[data-level="4e"],.filter[data-filter="4e"]{--n1:#e2eefb;--n2:#c3dbf4;--nb:#94bde8;--nd:#245a9c}
+.resource-card[data-level="3e"],.filter[data-filter="3e"]{--n1:#ece6fb;--n2:#d3c8f1;--nb:#b3a3e3;--nd:#5a43a3}
+.resource-card[data-level]{background:linear-gradient(160deg,var(--n1) 0%,#fff 62%);border:1px solid var(--nb);border-top:5px solid var(--nb)}
+.resource-card[data-level]:hover{box-shadow:0 12px 25px color-mix(in srgb,var(--nd) 18%,transparent)}
+.resource-card[data-level] .resource-meta{color:var(--nd)}
+.resource-card[data-level] .resource-icon{background:var(--n2);color:var(--nd)}
+.resource-card[data-level] .card-link{color:var(--nd)}
+.resource-card[data-level] .card-link:hover{text-decoration:underline;text-underline-offset:3px}
+.filter[data-filter="6e"],.filter[data-filter="4e"],.filter[data-filter="3e"]{border-color:var(--nb);color:var(--nd)}
+.filter[data-filter="6e"].active,.filter[data-filter="6e"]:hover,.filter[data-filter="4e"].active,.filter[data-filter="4e"]:hover,.filter[data-filter="3e"].active,.filter[data-filter="3e"]:hover{background:var(--n2);border-color:var(--nd);color:var(--nd)}
