@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices résolus — Comment trier les matériaux ? | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.exo{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 24px;overflow:hidden;border-left:6px solid var(--nc)}
+.exo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px 0}
+.exo-head h2{font-size:1.15rem;margin:0}
+.badge{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--nc);background:var(--nbg);border-radius:999px;padding:4px 12px}
+.exo-body{padding:10px 22px 20px}
+.enonce{background:var(--paper);border-radius:8px;padding:10px 14px;margin:6px 0 12px;color:var(--ink)}
+.questions{margin:0;padding-left:22px}
+.questions li{margin:8px 0}
+.reveal{margin-top:14px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;background:var(--nbg);color:var(--nc);border:2px solid var(--nc);border-radius:8px;padding:9px 16px;cursor:pointer}
+.reveal:hover{filter:brightness(.97)}
+.reveal:focus-visible{outline:3px solid var(--ink-soft);outline-offset:2px}
+.correction{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.correction[hidden]{display:none}
+.correction h3{font-size:1rem;margin:0 0 6px;color:var(--nc)}
+.correction ol{margin:0;padding-left:22px}
+.correction li{margin:8px 0}
+.correction ul,.correction ol ol{margin:4px 0;padding-left:20px}
+.astuce{color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 20px}
+@media print{.reveal{display:none}.correction[hidden]{display:block}}
+</style>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre A2 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Exercices résolus</p>
+  <h1>Comment trier les matériaux ?</h1>
+  <p>Trois exercices de difficulté croissante. Cherche d'abord seul, puis vérifie avec la correction.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <p class="astuce">Conseil : écris tes réponses sur ton cahier avant de cliquer sur « Révéler la correction ».</p>
+
+  <article class="exo" style="--nc:#1d6b3d;--nbg:#e1f5e8" aria-labelledby="t1">
+    <div class="exo-head"><span class="badge">Facile</span><h2 id="t1">Exercice 1 · Les propriétés des matériaux</h2></div>
+    <div class="exo-body">
+      
+      <ol class="questions"><li>Quels matériaux sont attirés par un aimant ?</li><li>Qu'est-ce qu'un matériau conducteur ? Qu'est-ce qu'un matériau isolant ?</li><li>Quelle famille de matériaux contient les conducteurs électriques ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c1">Révéler la correction</button>
+      <div class="correction" id="c1" hidden>
+        <h3>Correction</h3>
+        <ol><li>Seuls le <strong>fer</strong> et les métaux qui contiennent du fer (les métaux <strong>ferreux</strong>) sont attirés par un aimant.</li><li>Un matériau est <strong>conducteur</strong> s'il laisse passer le courant électrique. Dans le cas contraire, c'est un <strong>isolant</strong>.</li><li>Les matériaux conducteurs sont les <strong>métaux</strong> (certains, comme l'or, l'argent ou le cuivre, sont de très bons conducteurs).</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#8a5a00;--nbg:#f8ecd2" aria-labelledby="t2">
+    <div class="exo-head"><span class="badge">Medium</span><h2 id="t2">Exercice 2 · Le tri de Léo</h2></div>
+    <div class="exo-body">
+      <div class="enonce">Léo dispose d'un trombone en acier, d'une canette en aluminium, d'un morceau de bois, d'une règle en plastique et d'un fil de cuivre.</div>
+      <ol class="questions"><li>Lesquels de ces objets seront attirés par un aimant ? Justifie.</li><li>Léo place chaque objet dans un circuit en série avec une pile et une lampe. Avec quels objets la lampe brillera-t-elle ?</li><li>Dans un centre de tri, comment séparer facilement les canettes en acier des canettes en aluminium ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c2">Révéler la correction</button>
+      <div class="correction" id="c2" hidden>
+        <h3>Correction</h3>
+        <ol><li>Seul le <strong>trombone en acier</strong> sera attiré, car l'acier contient du fer. L'aluminium et le cuivre sont des métaux, mais ils ne contiennent pas de fer : ils ne sont pas attirés. Le bois et le plastique non plus.</li><li>La lampe brillera avec le <strong>trombone en acier</strong>, la <strong>canette en aluminium</strong> et le <strong>fil de cuivre</strong> : ce sont des métaux, donc des conducteurs. Elle ne brillera pas avec le bois et le plastique, qui sont des isolants.</li><li>On utilise un <strong>aimant</strong> (ou un électroaimant) : il attire les canettes en acier, qui contiennent du fer, mais pas celles en aluminium.</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#a8301f;--nbg:#fde9e6" aria-labelledby="t3">
+    <div class="exo-head"><span class="badge">Costaud</span><h2 id="t3">Exercice 3 · Les deux élastiques</h2></div>
+    <div class="exo-body">
+      <div class="enonce">On suspend des masses à deux élastiques de mêmes dimensions. Pour l'élastique 1, la longueur à vide est 10,5 cm ; avec une masse de 300 g, sa longueur devient 21,3 cm. Avec 200 g, l'élastique 1 s'allonge de 6,0 cm et l'élastique 2 de 7,9 cm.</div>
+      <ol class="questions"><li>Comment calcule-t-on l'allongement d'un élastique ? Calcule l'allongement de l'élastique 1 avec 300 g.</li><li>Les deux élastiques sont-ils faits du même matériau ? Justifie.</li><li>On teste ensuite la conductivité de l'eau pure, puis de l'eau salée. Qu'observe-t-on ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c3">Révéler la correction</button>
+      <div class="correction" id="c3" hidden>
+        <h3>Correction</h3>
+        <ol><li>Allongement = longueur en extension − longueur à vide.<br>Pour l'élastique 1 : 21,3 − 10,5 = <strong>10,8 cm</strong>.</li><li><strong>Non.</strong> Deux élastiques identiques (mêmes dimensions, même matériau) doivent avoir les mêmes résultats. Ici, avec la même masse de 200 g, ils ne s'allongent pas de la même façon (6,0 cm et 7,9 cm) : ils ne sont donc pas faits du même matériau.</li><li>L'eau pure est <strong>isolante</strong> : le courant ne passe pas. L'eau salée est <strong>conductrice</strong> : le courant passe.</li></ol>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — exercices d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+document.querySelectorAll('.reveal').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var box=document.getElementById(btn.getAttribute('aria-controls'));
+    var open=btn.getAttribute('aria-expanded')==='true';
+    box.hidden=open;
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.textContent=open?'Révéler la correction':'Masquer la correction';
+  });
+});
+</script>
+</body>
+</html>

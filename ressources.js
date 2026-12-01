@@ -18,7 +18,7 @@
    - description : une ou deux phrases
    - motsCles    : mots que la barre de recherche doit reconnaître (séparés par des espaces)
    - liens       : les boutons de la carte. Clés possibles :
-                   pdf, carte, activite, quiz, video, simulation, animation
+                   pdf, carte, activite, quiz, exercices, video, simulation, animation
                    Le texte du bouton est créé automatiquement.
                    Pour mettre PLUSIEURS boutons du même type (ex. deux
                    simulations), remplace l'adresse par une liste :
@@ -49,7 +49,8 @@ const RESSOURCES = [
       pdf: "pdf/A1-materiaux-et-leurs-utilisations-6e.pdf",
       carte: "interactif/A1-carte-mentale-materiaux-6e.html",
       activite: "interactif/A1-activite-tri-materiaux-6e.html",
-      quiz: "interactif/A1-quiz-materiaux-6e.html"
+      quiz: "interactif/A1-quiz-materiaux-6e.html",
+      exercices: "interactif/A1-exercices-materiaux-6e.html"
     }
   },
 
@@ -64,7 +65,8 @@ const RESSOURCES = [
       pdf: "pdf/A2-comment-trier-les-materiaux-6e.pdf",
       carte: "interactif/A2-carte-mentale-trier-materiaux-6e.html",
       activite: "interactif/A2-activite-proprietes-materiaux-6e.html",
-      quiz: "interactif/A2-quiz-trier-materiaux-6e.html"
+      quiz: "interactif/A2-quiz-trier-materiaux-6e.html",
+      exercices: "interactif/A2-exercices-trier-materiaux-6e.html"
     }
   },
 
@@ -80,6 +82,7 @@ const RESSOURCES = [
       carte: "interactif/A3-carte-mentale-etats-physiques-6e.html",
       activite: "interactif/A3-activite-changements-etat-6e.html",
       quiz: "interactif/A3-quiz-etats-physiques-6e.html",
+      exercices: "interactif/A3-exercices-etats-physiques-6e.html",
       simulation: "interactif/A3-simulation-solidification-6e.html"
     }
   },
@@ -95,7 +98,8 @@ const RESSOURCES = [
       pdf: "pdf/E1-rappels-electricite-4e.pdf",
       carte: "interactif/E1-carte-mentale-rappels-electricite-4e.html",
       activite: "interactif/E1-activite-rappels-electricite-4e.html",
-      quiz: "interactif/E1-quiz-rappels-electricite-4e.html"
+      quiz: "interactif/E1-quiz-rappels-electricite-4e.html",
+      exercices: "interactif/E1-exercices-rappels-electricite-4e.html"
     }
   },
 
@@ -111,6 +115,7 @@ const RESSOURCES = [
       carte: "interactif/E2-carte-mentale-intensite-du-courant-4e.html",
       activite: "interactif/E2-activite-intensite-du-courant-4e.html",
       quiz: "interactif/E2-quiz-intensite-du-courant-4e.html",
+      exercices: "interactif/E2-exercices-intensite-du-courant-4e.html",
       animation: "interactif/E2-animation-ampermetre-serie-4e.html"
     }
   },
@@ -127,6 +132,7 @@ const RESSOURCES = [
       carte: "interactif/E3-carte-mentale-tension-electrique-4e.html",
       activite: "interactif/E3-activite-tension-electrique-4e.html",
       quiz: "interactif/E3-quiz-tension-electrique-4e.html",
+      exercices: "interactif/E3-exercices-tension-electrique-4e.html",
       animation: "interactif/E3-animation-voltmetre-derivation-4e.html"
     }
   },
@@ -143,6 +149,7 @@ const RESSOURCES = [
       carte: "interactif/E4-carte-mentale-la-resistance-4e.html",
       activite: "interactif/E4-activite-la-resistance-4e.html",
       quiz: "interactif/E4-quiz-la-resistance-4e.html",
+      exercices: "interactif/E4-exercices-la-resistance-4e.html",
       simulation: "interactif/E4-simulation-loi-d-ohm-4e.html"
     }
   },
@@ -157,7 +164,8 @@ const RESSOURCES = [
       pdf: "pdf/En1-notion-d-energie-3e.pdf",
       carte: "interactif/En1-carte-mentale-notion-d-energie-3e.html",
       activite: "interactif/En1-activite-notion-d-energie-3e.html",
-      quiz: "interactif/En1-quiz-notion-d-energie-3e.html"
+      quiz: "interactif/En1-quiz-notion-d-energie-3e.html",
+      exercices: "interactif/En1-exercices-notion-d-energie-3e.html"
     }
   },
 
@@ -172,7 +180,8 @@ const RESSOURCES = [
       pdf: "pdf/E1-production-electricite-3e.pdf",
       carte: "interactif/E1-carte-mentale-production-electricite-3e.html",
       activite: "interactif/E1-activite-production-electricite-3e.html",
-      quiz: "interactif/E1-quiz-production-electricite-3e.html"
+      quiz: "interactif/E1-quiz-production-electricite-3e.html",
+      exercices: "interactif/E1-exercices-production-electricite-3e.html"
     }
   },
 
@@ -188,6 +197,7 @@ const RESSOURCES = [
       carte: "interactif/E2-carte-mentale-tensions-alternatives-3e.html",
       activite: "interactif/E2-activite-tensions-alternatives-3e.html",
       quiz: "interactif/E2-quiz-tensions-alternatives-3e.html",
+      exercices: "interactif/E2-exercices-tensions-alternatives-3e.html",
       simulation: "interactif/E2-simulation-tension-alternative-3e.html"
     }
   },
@@ -204,6 +214,7 @@ const RESSOURCES = [
       carte: "interactif/C1-carte-mentale-dioxyde-de-carbone-3e.html",
       activite: "interactif/C1-activite-dioxyde-de-carbone-3e.html",
       quiz: "interactif/C1-quiz-dioxyde-de-carbone-3e.html",
+      exercices: "interactif/C1-exercices-dioxyde-de-carbone-3e.html",
       simulation: [
         { texte: "Simulation : le cycle du carbone", url: "interactif/C1-simulation-cycle-du-carbone-3e.html" },
         { texte: "Simulation : mon empreinte carbone", url: "interactif/C1-simulation-empreinte-carbone-3e.html" }
@@ -223,6 +234,7 @@ const RESSOURCES = [
       carte: "interactif/C2-carte-mentale-effet-de-serre-et-climat-3e.html",
       activite: "interactif/C2-activite-effet-de-serre-et-climat-3e.html",
       quiz: "interactif/C2-quiz-effet-de-serre-et-climat-3e.html",
+      exercices: "interactif/C2-exercices-effet-de-serre-et-climat-3e.html",
       animation: "interactif/C2-animation-effet-de-serre-3e.html"
     }
   }

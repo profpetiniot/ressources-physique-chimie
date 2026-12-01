@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices résolus — Les tensions alternatives | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.exo{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 24px;overflow:hidden;border-left:6px solid var(--nc)}
+.exo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px 0}
+.exo-head h2{font-size:1.15rem;margin:0}
+.badge{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--nc);background:var(--nbg);border-radius:999px;padding:4px 12px}
+.exo-body{padding:10px 22px 20px}
+.enonce{background:var(--paper);border-radius:8px;padding:10px 14px;margin:6px 0 12px;color:var(--ink)}
+.questions{margin:0;padding-left:22px}
+.questions li{margin:8px 0}
+.reveal{margin-top:14px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;background:var(--nbg);color:var(--nc);border:2px solid var(--nc);border-radius:8px;padding:9px 16px;cursor:pointer}
+.reveal:hover{filter:brightness(.97)}
+.reveal:focus-visible{outline:3px solid var(--ink-soft);outline-offset:2px}
+.correction{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.correction[hidden]{display:none}
+.correction h3{font-size:1rem;margin:0 0 6px;color:var(--nc)}
+.correction ol{margin:0;padding-left:22px}
+.correction li{margin:8px 0}
+.correction ul,.correction ol ol{margin:4px 0;padding-left:20px}
+.astuce{color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 20px}
+@media print{.reveal{display:none}.correction[hidden]{display:block}}
+</style>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre E2 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Exercices résolus</p>
+  <h1>Les tensions alternatives</h1>
+  <p>Trois exercices de difficulté croissante. Cherche d'abord seul, puis vérifie avec la correction.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <p class="astuce">Conseil : écris tes réponses sur ton cahier avant de cliquer sur « Révéler la correction ».</p>
+
+  <article class="exo" style="--nc:#1d6b3d;--nbg:#e1f5e8" aria-labelledby="t1">
+    <div class="exo-head"><span class="badge">Facile</span><h2 id="t1">Exercice 1 · Continue ou alternative ?</h2></div>
+    <div class="exo-body">
+      
+      <ol class="questions"><li>Quelle est la différence entre une tension continue et une tension alternative ?</li><li>Que signifie GBF ? Quelle forme de tension délivre-t-il dans le cours ?</li><li>Donne les caractéristiques de la tension du secteur.</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c1">Révéler la correction</button>
+      <div class="correction" id="c1" hidden>
+        <h3>Correction</h3>
+        <ol><li>Une tension <strong>continue</strong> ne varie pas dans le temps. Une tension <strong>alternative</strong> varie dans le temps et prend successivement des valeurs positives puis négatives.</li><li>GBF signifie <strong>Générateur Basse Fréquence</strong>. Il délivre une tension alternative <strong>sinusoïdale</strong> (en forme de vague).</li><li>Tension alternative sinusoïdale : tension maximale <strong>325 V</strong>, tension efficace <strong>230 V</strong>, fréquence <strong>50 Hz</strong>.</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#8a5a00;--nbg:#f8ecd2" aria-labelledby="t2">
+    <div class="exo-head"><span class="badge">Medium</span><h2 id="t2">Exercice 2 · Calculs sur une tension sinusoïdale</h2></div>
+    <div class="exo-body">
+      
+      <ol class="questions"><li>Une tension sinusoïdale a une tension maximale de 8,4 V. Calcule sa tension efficace.</li><li>Un voltmètre en position alternative indique 12 V. Quelle est la tension maximale ?</li><li>La période d'une tension est T = 0,04 s. Calcule sa fréquence.</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c2">Révéler la correction</button>
+      <div class="correction" id="c2" hidden>
+        <h3>Correction</h3>
+        <ol><li>U<sub>EFF</sub> = U<sub>MAX</sub> / 1,4 = 8,4 / 1,4 = <strong>6 V</strong>.</li><li>Le voltmètre indique la tension efficace : U<sub>MAX</sub> = 1,4 × U<sub>EFF</sub> = 1,4 × 12 = <strong>16,8 V</strong>.</li><li>f = 1 / T = 1 / 0,04 = <strong>25 Hz</strong>.</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#a8301f;--nbg:#fde9e6" aria-labelledby="t3">
+    <div class="exo-head"><span class="badge">Costaud</span><h2 id="t3">Exercice 3 · Un oscillogramme mystère</h2></div>
+    <div class="exo-body">
+      <div class="enonce">Sur l'écran d'un oscilloscope, une tension sinusoïdale atteint une valeur maximale de 325 V, et un motif élémentaire dure 20 ms.</div>
+      <ol class="questions"><li>Que représente la durée de 20 ms ? Convertis-la en secondes.</li><li>Calcule la fréquence de cette tension.</li><li>Calcule sa tension efficace. De quelle tension s'agit-il probablement ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c3">Révéler la correction</button>
+      <div class="correction" id="c3" hidden>
+        <h3>Correction</h3>
+        <ol><li>C'est la <strong>période T</strong> : la durée d'un motif élémentaire (une alternance positive puis une négative).<br>T = 20 ms = <strong>0,020 s</strong>.</li><li>f = 1 / T = 1 / 0,020 = <strong>50 Hz</strong>.</li><li>U<sub>EFF</sub> = 325 / 1,4 ≈ <strong>232 V</strong>, soit environ 230 V. Avec 50 Hz, il s'agit de la <strong>tension du secteur</strong> (une prise de courant).</li></ol>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — exercices d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+document.querySelectorAll('.reveal').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var box=document.getElementById(btn.getAttribute('aria-controls'));
+    var open=btn.getAttribute('aria-expanded')==='true';
+    box.hidden=open;
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.textContent=open?'Révéler la correction':'Masquer la correction';
+  });
+});
+</script>
+</body>
+</html>

@@ -31,6 +31,7 @@ const LIENS = {
   carte:      'Carte mentale',
   activite:   'Activité interactive',
   quiz:       'Quiz de révision',
+  exercices:  'Exercices résolus',
   video:      'Voir la vidéo',
   simulation: 'Lancer la simulation',
   animation:  'Voir l’animation'

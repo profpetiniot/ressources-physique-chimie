@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices résolus — La tension électrique | 4e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.exo{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 24px;overflow:hidden;border-left:6px solid var(--nc)}
+.exo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px 0}
+.exo-head h2{font-size:1.15rem;margin:0}
+.badge{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--nc);background:var(--nbg);border-radius:999px;padding:4px 12px}
+.exo-body{padding:10px 22px 20px}
+.enonce{background:var(--paper);border-radius:8px;padding:10px 14px;margin:6px 0 12px;color:var(--ink)}
+.questions{margin:0;padding-left:22px}
+.questions li{margin:8px 0}
+.reveal{margin-top:14px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;background:var(--nbg);color:var(--nc);border:2px solid var(--nc);border-radius:8px;padding:9px 16px;cursor:pointer}
+.reveal:hover{filter:brightness(.97)}
+.reveal:focus-visible{outline:3px solid var(--ink-soft);outline-offset:2px}
+.correction{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.correction[hidden]{display:none}
+.correction h3{font-size:1rem;margin:0 0 6px;color:var(--nc)}
+.correction ol{margin:0;padding-left:22px}
+.correction li{margin:8px 0}
+.correction ul,.correction ol ol{margin:4px 0;padding-left:20px}
+.astuce{color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 20px}
+@media print{.reveal{display:none}.correction[hidden]{display:block}}
+</style>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre E3 · 4e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Exercices résolus</p>
+  <h1>La tension électrique</h1>
+  <p>Trois exercices de difficulté croissante. Cherche d'abord seul, puis vérifie avec la correction.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <p class="astuce">Conseil : écris tes réponses sur ton cahier avant de cliquer sur « Révéler la correction ».</p>
+
+  <article class="exo" style="--nc:#1d6b3d;--nbg:#e1f5e8" aria-labelledby="t1">
+    <div class="exo-head"><span class="badge">Facile</span><h2 id="t1">Exercice 1 · Mesurer une tension</h2></div>
+    <div class="exo-body">
+      
+      <ol class="questions"><li>Quel est le symbole de la tension électrique ? Son unité ?</li><li>Comment branche-t-on un voltmètre ? Quelles bornes utilise-t-on ?</li><li>Convertis : 4 500 mV en V, et 0,23 kV en V.</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c1">Révéler la correction</button>
+      <div class="correction" id="c1" hidden>
+        <h3>Correction</h3>
+        <ol><li>La tension se note <strong>U</strong> et s'exprime en <strong>volts (V)</strong>.</li><li>Le voltmètre se branche <strong>en dérivation</strong> aux bornes du dipôle dont on veut connaître la tension. On utilise les bornes <strong>« VΩ » et « COM »</strong>.</li><li>4 500 mV = <strong>4,5 V</strong> (1 V = 1 000 mV).<br>0,23 kV = <strong>230 V</strong> (1 kV = 1 000 V).</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#8a5a00;--nbg:#f8ecd2" aria-labelledby="t2">
+    <div class="exo-head"><span class="badge">Medium</span><h2 id="t2">Exercice 2 · Un circuit en série</h2></div>
+    <div class="exo-body">
+      <div class="enonce">Un circuit en série comporte un générateur de tension 9,0 V, un interrupteur et deux lampes L1 et L2. Interrupteur fermé, on mesure U<sub>L1</sub> = 5,5 V.</div>
+      <ol class="questions"><li>Calcule la tension aux bornes de la lampe L2. Quelle loi utilises-tu ?</li><li>Quelle est la tension aux bornes de l'interrupteur fermé ? Aux bornes d'un fil ?</li><li>On ouvre l'interrupteur. Que deviennent les tensions aux bornes des lampes et de l'interrupteur ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c2">Révéler la correction</button>
+      <div class="correction" id="c2" hidden>
+        <h3>Correction</h3>
+        <ol><li><strong>Loi d'additivité des tensions</strong> en série : U<sub>géné</sub> = U<sub>L1</sub> + U<sub>L2</sub>.<br>Donc U<sub>L2</sub> = 9,0 − 5,5 = <strong>3,5 V</strong>.</li><li><strong>0 V</strong> dans les deux cas : un interrupteur fermé se comporte comme un fil, et la tension d'un fil est considérée comme nulle.</li><li>En circuit ouvert, la tension aux bornes des lampes est <strong>nulle (0 V)</strong>, et on retrouve la tension du générateur aux bornes de l'interrupteur : <strong>9,0 V</strong>.</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#a8301f;--nbg:#fde9e6" aria-labelledby="t3">
+    <div class="exo-head"><span class="badge">Costaud</span><h2 id="t3">Exercice 3 · Un circuit à deux boucles</h2></div>
+    <div class="exo-body">
+      <div class="enonce">Un générateur de 12 V alimente deux branches en dérivation. Boucle 1 : deux lampes L1 et L2 en série. Boucle 2 : un résistor R et une DEL en série. On mesure U<sub>L1</sub> = 7,5 V et U<sub>R</sub> = 9,8 V.</div>
+      <ol class="questions"><li>Calcule la tension aux bornes de L2.</li><li>Calcule la tension aux bornes de la DEL. Quelle loi as-tu utilisée ?</li><li>On branche deux lampes identiques « 6 V ; 100 mA » en série sur un générateur de 6 V. Quelle est la tension aux bornes de chaque lampe ? Comment brillent-elles ? Que faire pour qu'elles brillent normalement ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c3">Révéler la correction</button>
+      <div class="correction" id="c3" hidden>
+        <h3>Correction</h3>
+        <ol><li>Dans la boucle 1 : U<sub>géné</sub> = U<sub>L1</sub> + U<sub>L2</sub>, donc U<sub>L2</sub> = 12 − 7,5 = <strong>4,5 V</strong>.</li><li>Dans la boucle 2 : U<sub>géné</sub> = U<sub>R</sub> + U<sub>DEL</sub>, donc U<sub>DEL</sub> = 12 − 9,8 = <strong>2,2 V</strong>.<br>Loi d'additivité en dérivation : la tension du générateur est égale à la somme des tensions des récepteurs <strong>d'une même boucle</strong>.</li><li>Les lampes étant identiques, la tension se partage : 6 / 2 = <strong>3 V</strong> chacune, soit moins que leur tension nominale (6 V). Elles <strong>brillent peu</strong>.<br>Pour les adapter : régler le générateur sur <strong>12 V</strong>, ou brancher les lampes <strong>en dérivation</strong> (chacune aurait alors 6 V).</li></ol>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — exercices d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+document.querySelectorAll('.reveal').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var box=document.getElementById(btn.getAttribute('aria-controls'));
+    var open=btn.getAttribute('aria-expanded')==='true';
+    box.hidden=open;
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.textContent=open?'Révéler la correction':'Masquer la correction';
+  });
+});
+</script>
+</body>
+</html>

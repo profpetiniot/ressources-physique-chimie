@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices résolus — L&#x27;intensité du courant | 4e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.exo{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 24px;overflow:hidden;border-left:6px solid var(--nc)}
+.exo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px 0}
+.exo-head h2{font-size:1.15rem;margin:0}
+.badge{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--nc);background:var(--nbg);border-radius:999px;padding:4px 12px}
+.exo-body{padding:10px 22px 20px}
+.enonce{background:var(--paper);border-radius:8px;padding:10px 14px;margin:6px 0 12px;color:var(--ink)}
+.questions{margin:0;padding-left:22px}
+.questions li{margin:8px 0}
+.reveal{margin-top:14px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;background:var(--nbg);color:var(--nc);border:2px solid var(--nc);border-radius:8px;padding:9px 16px;cursor:pointer}
+.reveal:hover{filter:brightness(.97)}
+.reveal:focus-visible{outline:3px solid var(--ink-soft);outline-offset:2px}
+.correction{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.correction[hidden]{display:none}
+.correction h3{font-size:1rem;margin:0 0 6px;color:var(--nc)}
+.correction ol{margin:0;padding-left:22px}
+.correction li{margin:8px 0}
+.correction ul,.correction ol ol{margin:4px 0;padding-left:20px}
+.astuce{color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 20px}
+@media print{.reveal{display:none}.correction[hidden]{display:block}}
+</style>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+  <span class="tag">Chapitre E2 · 4e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Exercices résolus</p>
+  <h1>L'intensité du courant</h1>
+  <p>Trois exercices de difficulté croissante. Cherche d'abord seul, puis vérifie avec la correction.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <p class="astuce">Conseil : écris tes réponses sur ton cahier avant de cliquer sur « Révéler la correction ».</p>
+
+  <article class="exo" style="--nc:#1d6b3d;--nbg:#e1f5e8" aria-labelledby="t1">
+    <div class="exo-head"><span class="badge">Facile</span><h2 id="t1">Exercice 1 · Mesurer une intensité</h2></div>
+    <div class="exo-body">
+      
+      <ol class="questions"><li>Quel est le symbole de l'intensité du courant ? Dans quelle unité s'exprime-t-elle ?</li><li>Avec quel appareil mesure-t-on une intensité ? Comment le branche-t-on ?</li><li>Pour mesurer une intensité en milliampères, quelles bornes de l'ampèremètre utilise-t-on ? Par où le courant doit-il entrer ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c1">Révéler la correction</button>
+      <div class="correction" id="c1" hidden>
+        <h3>Correction</h3>
+        <ol><li>L'intensité se note <strong>I</strong> et s'exprime en <strong>ampères (A)</strong>.</li><li>Avec un <strong>ampèremètre</strong>. Il se branche toujours <strong>en série</strong>, à l'endroit où l'on veut mesurer l'intensité.</li><li>On utilise les bornes <strong>« mA » et « COM »</strong>. Le courant doit <strong>entrer par la borne « mA »</strong> et sortir par « COM », pour que l'intensité affichée soit positive.</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#8a5a00;--nbg:#f8ecd2" aria-labelledby="t2">
+    <div class="exo-head"><span class="badge">Medium</span><h2 id="t2">Exercice 2 · Un circuit en série</h2></div>
+    <div class="exo-body">
+      <div class="enonce">Un circuit comporte, en série, une pile, un ampèremètre, un moteur, un résistor et une lampe. L'ampèremètre indique 85 mA.</div>
+      <ol class="questions"><li>Quelle intensité mesurerait-on entre le résistor et la lampe ? Justifie.</li><li>L'ampèremètre possède les calibres 2 mA, 20 mA, 200 mA et 10 A. Lequel est le mieux adapté ?</li><li>L'ampèremètre affiche −85 mA. Que faut-il faire ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c2">Révéler la correction</button>
+      <div class="correction" id="c2" hidden>
+        <h3>Correction</h3>
+        <ol><li>On mesurerait <strong>85 mA</strong>. D'après la <strong>loi d'unicité</strong>, dans un circuit en série, l'intensité est la même partout.</li><li>Le calibre <strong>200 mA</strong> : c'est le plus petit calibre supérieur à 85 mA. Le calibre 10 A fonctionnerait aussi, mais il est moins précis ; les calibres 2 mA et 20 mA sont trop petits.</li><li>Il faut <strong>inverser ses branchements</strong> : le courant doit entrer par la borne « mA » et sortir par « COM ». Une intensité négative n'a pas de sens.</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#a8301f;--nbg:#fde9e6" aria-labelledby="t3">
+    <div class="exo-head"><span class="badge">Costaud</span><h2 id="t3">Exercice 3 · Un circuit en dérivation</h2></div>
+    <div class="exo-body">
+      <div class="enonce">Un générateur et un ampèremètre A sont dans la branche principale. La première branche dérivée contient un moteur, la seconde contient un résistor et une lampe en série. L'ampèremètre A indique 250 mA ; le moteur est traversé par un courant de 160 mA.</div>
+      <ol class="questions"><li>Quelle est l'intensité du courant dans la seconde branche dérivée ? Justifie.</li><li>Quelle intensité mesurerait-on entre le résistor et la lampe ?</li><li>On ajoute une DEL dans une troisième branche dérivée ; elle est traversée par 30 mA. Les intensités des autres branches ne changent pas. Que vaut maintenant l'intensité dans la branche principale ? Exprime-la en ampères.</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c3">Révéler la correction</button>
+      <div class="correction" id="c3" hidden>
+        <h3>Correction</h3>
+        <ol><li>D'après la <strong>loi d'additivité</strong> des intensités : I<sub>principale</sub> = I<sub>moteur</sub> + I<sub>branche 2</sub>.<br>Donc I<sub>branche 2</sub> = 250 − 160 = <strong>90 mA</strong>.</li><li><strong>90 mA</strong> : le résistor et la lampe sont en série dans la seconde branche, où l'intensité est la même partout.</li><li>I = 160 + 90 + 30 = <strong>280 mA</strong>, soit <strong>0,28 A</strong>. L'intensité de la branche principale a augmenté.</li></ol>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — exercices d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+document.querySelectorAll('.reveal').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var box=document.getElementById(btn.getAttribute('aria-controls'));
+    var open=btn.getAttribute('aria-expanded')==='true';
+    box.hidden=open;
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.textContent=open?'Révéler la correction':'Masquer la correction';
+  });
+});
+</script>
+</body>
+</html>
