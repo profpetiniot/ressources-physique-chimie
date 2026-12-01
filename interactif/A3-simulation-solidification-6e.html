@@ -86,7 +86,7 @@ td.new{background:#fff3c4}
 <div class="note">
  <p><strong>À retenir :</strong> pendant le changement d'état d'un <strong>corps pur</strong>, la température reste constante : c'est le <strong>palier de température</strong>. Le liquide et le solide sont alors présents en même temps.</p>
  <p>Un <strong>mélange</strong> n'a pas de palier : il change d'état entre deux températures, et sa température continue de baisser pendant la solidification.</p>
- <p style="color:var(--mut);font-size:.9rem"><em>Simulation simplifiée : les durées sont raccourcies pour tenir en 300 s. Les températures de changement d'état sont, elles, les valeurs réelles.</em></p>
+ <p style="color:var(--mut);font-size:.9rem"><em>Simulation simplifiée : les durées sont raccourcies pour tenir en 300 s. Les températures de changement d'état des corps purs et de début de solidification des mélanges sont des valeurs réelles ; la température de fin de solidification des mélanges est illustrative.</em></p>
 </div>
 
 <script>
@@ -98,10 +98,11 @@ const SUB={
  eau:{nom:"l'eau pure",pur:true,tf:0,pal:140,ks:2,col:"#8fd3f0"},
  acetique:{nom:"l'acide acétique",pur:true,tf:16.6,pal:86,ks:1.5,col:"#e9e2b8",t0:28}, /* départ plus chaud : 16,6 °C est proche de la température ambiante */
  ethanol:{nom:"l'éthanol",pur:true,tf:-114,pal:0,ks:1,col:"#dfe9f2"},
- sale:{nom:"l'eau salée",pur:false,tf:-1.8,col:"#a9d9e8"},
- sucre:{nom:"l'eau sucrée",pur:false,tf:-1.1,col:"#d9ecd0"}
+ /* mélanges : tf = début de solidification (abaissement du point de congélation),
+    tfin = fin de solidification (valeur ILLUSTRATIVE du modèle), pal = durée du changement d'état */
+ sale:{nom:"l'eau salée",pur:false,tf:-1.8,tfin:-6,pal:110,ks:2,col:"#a9d9e8"},
+ sucre:{nom:"l'eau sucrée",pur:false,tf:-1.1,tfin:-4.5,pal:100,ks:2,col:"#d9ecd0"}
 };
-const G_MEL=5; /* pendant la solidification d'un mélange, la température baisse plus lentement */
 let sub,t=0,running=false,last=0,mesures=[];
 function choix(){return document.querySelector('input[name=sub]:checked').value}
 /* instants de début et de fin du changement d'état */
@@ -110,10 +111,11 @@ function t1(){return sub.tf>TENV?Math.log((t0()-TENV)/(sub.tf-TENV))/K:Infinity}
 function temp(tt){
  const a=t1();
  if(tt<=a)return TENV+(t0()-TENV)*Math.exp(-K*tt);
- if(sub.pur){const b=a+sub.pal;if(tt<=b)return sub.tf;return TENV+(sub.tf-TENV)*Math.exp(-K*sub.ks*(tt-b))}
- return TENV+(sub.tf-TENV)*Math.exp(-K*(tt-a)/(1+G_MEL));
+ const b=a+sub.pal,tfin=sub.pur?sub.tf:sub.tfin;
+ if(tt<=b)return sub.pur?sub.tf:sub.tf+(sub.tfin-sub.tf)*(tt-a)/sub.pal;
+ return TENV+(tfin-TENV)*Math.exp(-K*sub.ks*(tt-b));
 }
-function fracSolide(tt){const a=t1();if(tt<=a)return 0;if(sub.pur){return Math.min(1,(tt-a)/sub.pal)}return Math.min(.6,(tt-a)/350)}
+function fracSolide(tt){const a=t1();if(tt<=a)return 0;return Math.min(1,(tt-a)/sub.pal)}
 
 /* ---------- schéma ---------- */
 const S=$("sch");
@@ -149,7 +151,7 @@ function schema(tt){
  mk("text",{x:303,y:152,"text-anchor":"middle","font-size":"12",fill:"#26435a"},"thermomètre");
  mk("text",{x:303,y:166,"text-anchor":"middle","font-size":"12",fill:"#26435a"},"numérique");
  /* état */
- const etat=f===0?"liquide":(sub.pur&&f>=1)?"solide":"solide + liquide";
+ const etat=f===0?"liquide":f>=1?"solide":"solide + liquide";
  mk("text",{x:303,y:220,"text-anchor":"middle","font-size":"13",fill:"#53697c"},"État :");
  mk("text",{x:303,y:240,"text-anchor":"middle","font-size":"15","font-weight":"700",fill:f===0?"#2f8f7a":etat==="solide"?"#607d8b":"#b8860b"},etat);
 }
@@ -206,13 +208,17 @@ function terminer(){
   B.className="bilan rien";
   B.innerHTML="<p><strong>L'éthanol est resté liquide !</strong></p><p>L'éthanol est un corps pur, mais il ne se solidifie qu'à <strong>−114 °C</strong>. Le congélateur ne descend qu'à −18 °C : la température de l'éthanol se rapproche de −18 °C sans jamais atteindre sa température de solidification. Il n'y a donc ni changement d'état, ni palier.</p>";
  }else{
-  zone(0,a,"#2f8f7a","liquide");zone(a,DUREE,"#b8860b","solide + liquide");
-  el("line",{x1:X(0),y1:Y(sub.tf),x2:X(DUREE),y2:Y(sub.tf),stroke:"#b8860b","stroke-width":2,"stroke-dasharray":"7 5"},undefined,layer);
-  el("circle",{cx:X(a),cy:Y(sub.tf),r:7,fill:"none",stroke:"#d1342b","stroke-width":3},undefined,layer);
-  el("text",{x:X(a)+12,y:Y(sub.tf)-12,style:"fill:#d1342b;font-weight:700;font-size:14px"},"début de la solidification ≈ "+fr1(sub.tf)+" °C",layer);
-  const fin=temp(DUREE);
+  const b=a+sub.pal;
+  zone(0,a,"#2f8f7a","liquide");zone(a,b,"#b8860b","solide + liquide");zone(b,DUREE,"#607d8b","solide");
+  /* début et fin de la solidification */
+  [[sub.tf,a,"début de la solidification ≈ "+fr1(sub.tf)+" °C",X(a)+12,-14,"start"],[sub.tfin,b,"fin de la solidification ≈ "+fr1(sub.tfin)+" °C",X(b)-14,26,"end"]].forEach(([v,tt,lab,lx,dy,anc])=>{
+   el("line",{x1:X(0),y1:Y(v),x2:X(DUREE),y2:Y(v),stroke:"#b8860b","stroke-width":1.5,"stroke-dasharray":"7 5"},undefined,layer);
+   el("circle",{cx:X(tt),cy:Y(v),r:7,fill:"none",stroke:"#d1342b","stroke-width":3},undefined,layer);
+   const tx=el("text",{x:lx,y:Y(v)+dy,"text-anchor":anc,style:"fill:#d1342b;font-weight:700;font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:4px"},lab,layer)});
+  /* la portion de solidification, en gras : elle descend (pas de palier) */
+  el("line",{x1:X(a),y1:Y(sub.tf),x2:X(b),y2:Y(sub.tfin),stroke:"#d1342b","stroke-width":6,"stroke-linecap":"round"},undefined,layer);
   B.className="bilan mel";
-  B.innerHTML="<p><strong>Mélange : la courbe ne présente pas de palier.</strong></p><p>Le changement d'état de "+sub.nom+" se fait <strong>entre deux températures</strong> : il commence vers "+fr1(sub.tf)+" °C, puis la température <strong>continue de baisser</strong> pendant la solidification (elle vaut "+fr1(fin)+" °C à la fin des mesures). La solidification se termine à une température encore plus basse.</p><p>C'est ce qui permet de reconnaître un mélange d'un corps pur.</p>";
+  B.innerHTML="<p><strong>Mélange : la courbe ne présente pas de palier.</strong></p><p>Le changement d'état de "+sub.nom+" se fait <strong>entre deux températures</strong> : il commence vers "+fr1(sub.tf)+" °C et se termine vers "+fr1(sub.tfin)+" °C. Pendant la solidification, la température <strong>continue de baisser</strong>. Une fois tout le liquide solidifié, la glace formée se refroidit plus vite.</p><p>C'est ce qui permet de reconnaître un mélange d'un corps pur.</p>";
  }
  B.hidden=false;
 }
