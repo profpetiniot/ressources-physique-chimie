@@ -91,9 +91,9 @@ td.new{background:#fff3c4}
   </svg>
   <div class="ctl">
    <label for="amp">Amplitude (tension maximale) : <span id="ampV"></span></label>
-   <input id="amp" type="range" min="1" max="6" step="0.5" value="4">
+   <input id="amp" type="range" min="2" max="6" step="0.5" value="4">
    <label for="freq">Fréquence : <span id="freqV"></span></label>
-   <input id="freq" type="range" min="0.03" max="0.10" step="0.01" value="0.06">
+   <input id="freq" type="range" min="0.034" max="0.100" step="0.002" value="0.060">
    <div class="row">
     <button class="pri" type="button" id="start">▶ Lancer les relevés</button>
     <button type="button" id="pause" disabled>Pause</button>
@@ -137,6 +137,8 @@ const fr=(x,d=2)=>(+(+x).toFixed(d)).toLocaleString("fr-FR",{minimumFractionDigi
 const SEUIL=1.8,DUREE=30;
 let A,F,t=0,running=false,last=0,mesures=[];
 const U=tt=>A*Math.sin(2*Math.PI*F*tt);
+/* fréquence : 2 décimales, ou 3 si nécessaire (0,034 Hz) */
+const ff=x=>{let s=x.toFixed(3);if(s.endsWith("0"))s=s.slice(0,-1);return s.replace(".",",")};
 
 /* ---------- graphique ---------- */
 const G=$("graph"),x0=60,y0=195,w=610,sx=w/DUREE,sy=160/6;
@@ -190,7 +192,7 @@ function terminer(){
  $("rUmax").textContent=fr(A,1)+" V";
  $("rUeff").textContent=fr(A/1.4,2)+" V";
  $("rT").textContent=fr(T,1)+" s";
- $("rF").textContent=F.toFixed(2).replace(".",",")+" Hz";
+ $("rF").textContent=ff(F)+" Hz";
  $("results").hidden=false;
 }
 
@@ -217,7 +219,7 @@ function circuit(tt){
 const clamp=x=>Math.min(1,Math.max(0,x));
 
 /* ---------- déroulement ---------- */
-function lireReglages(){A=+$("amp").value;F=+$("freq").value;$("ampV").textContent=fr(A,1)+" V";$("freqV").textContent=F.toFixed(2).replace(".",",")+" Hz (période "+fr(1/F,1)+" s)"}
+function lireReglages(){A=+$("amp").value;F=+$("freq").value;$("ampV").textContent=fr(A,1)+" V";$("freqV").textContent=ff(F)+" Hz (période "+fr(1/F,1)+" s)"}
 function reinit(){running=false;t=0;mesures=[];lireReglages();fond();tableau();circuit(0);
  $("chrono").textContent="t = 0 s";$("results").hidden=true;$("msg").textContent="";
  $("start").disabled=false;$("start").textContent="▶ Lancer les relevés";$("pause").disabled=true;$("amp").disabled=false;$("freq").disabled=false}
