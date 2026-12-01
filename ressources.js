@@ -74,12 +74,13 @@ const RESSOURCES = [
     code: "A3",
     titre: "États physiques et changement d’état",
     description: "Chapitre A3 : les trois états de la matière, les changements d’état et l’évolution de la température lors d’un changement d’état d’un corps pur.",
-    motsCles: "cours états physiques changement d'état solide liquide gaz fusion vaporisation solidification palier température corps pur mélange",
+    motsCles: "cours états physiques changement d'état solide liquide gaz fusion vaporisation solidification palier température corps pur mélange simulation solidification congélateur eau salée eau sucrée éthanol acide acétique",
     liens: {
       pdf: "pdf/A3-etats-physiques-et-changement-d-etat-6e.pdf",
       carte: "interactif/A3-carte-mentale-etats-physiques-6e.html",
       activite: "interactif/A3-activite-changements-etat-6e.html",
-      quiz: "interactif/A3-quiz-etats-physiques-6e.html"
+      quiz: "interactif/A3-quiz-etats-physiques-6e.html",
+      simulation: "interactif/A3-simulation-solidification-6e.html"
     }
   },
 
