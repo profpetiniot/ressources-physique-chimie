@@ -9,6 +9,29 @@
 .diagram-row{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;}
 .diagram-col{display:flex;flex-direction:column;align-items:center;gap:4px;}
 .chart-wrap{background:var(--paper);border-radius:10px;padding:14px;}
+/* glisser-déposer des noms sur les flèches */
+.name-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:46px;margin:4px 0 18px;padding:10px;border:2px dashed var(--line);border-radius:var(--radius)}
+.name-chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.name-chip:active{cursor:grabbing}
+.slot{display:flex;align-items:center;gap:6px;min-width:150px;justify-content:center;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;color:var(--ink-soft);background:#fff;border:2px dashed var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;transition:background .15s,border-color .15s}
+.slot .arr{font-size:1.1rem;color:var(--ink)}
+.slot .lab{min-width:60px;text-align:center;color:var(--muted)}
+.slot.over{border-color:var(--sel-bd);background:var(--sel-bg)}
+.slot.ok{border-style:solid;border-color:var(--good);background:var(--good-bg);cursor:default}
+.slot.ok .lab{color:var(--good)}
+.slot.bad{border-color:var(--bad);background:var(--bad-bg)}
+.slot .arr.txt{font-size:.85rem;color:var(--ink-soft)}
+.slot .av{display:none}
+@media(max-width:560px){
+ #diag{flex-direction:column;gap:6px}
+ #diag .diagram-col{flex-direction:row;gap:6px;width:100%;align-self:stretch}
+ #diag .slot{min-width:0;flex:1;padding:7px 5px;gap:4px;font-size:.8rem}
+ #diag .slot .lab{min-width:0}
+ .slot .ah{display:none}.slot .av{display:inline}
+ .state-box{min-width:140px;padding:10px 16px}
+}
+.drag-ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 8px 20px rgba(38,67,90,.25)}
+.name-chip.dragging{opacity:.35}
 </style>
 </head>
 <body>
@@ -21,32 +44,37 @@
 <header class="hero">
   <p class="kicker">Activité interactive</p>
   <h1>Les changements d'état en action</h1>
-  <p>Clique sur les flèches pour découvrir le nom de chaque changement d'état, puis entraîne-toi à reconnaître les états.</p>
+  <p>Place le nom de chaque changement d'état sur la bonne flèche, puis entraîne-toi à reconnaître les états.</p>
 </header>
 
 <main id="contenu" class="wrap">
 
   <section class="bench">
     <h2>1. Le diagramme des changements d'état</h2>
-    <p class="instructions">Clique sur une flèche entre deux états pour afficher son nom.</p>
-    <div class="diagram-row">
+    <p class="instructions">Fais glisser chaque nom sur la bonne flèche. Tu peux aussi toucher un nom, puis toucher la flèche.</p>
+    <div class="name-bank" id="nameBank" aria-label="Noms des changements d'état"></div>
+    <div class="diagram-row" id="diag">
       <div class="state-box">Solide</div>
       <div class="diagram-col">
-        <button class="arrow-btn" data-from="Solide" data-to="Liquide" data-name="Fusion" data-dir="chauffe">Fusion →</button>
-        <button class="arrow-btn" data-from="Liquide" data-to="Solide" data-name="Solidification" data-dir="refroidit">← Solidification</button>
+        <button type="button" class="slot" data-from="Solide" data-to="Liquide" data-name="Fusion" data-dir="chauffe" aria-label="Flèche solide vers liquide : vide"><span class="lab">?</span><span class="arr"><span class="ah">→</span><span class="av">↓</span></span></button>
+        <button type="button" class="slot" data-from="Liquide" data-to="Solide" data-name="Solidification" data-dir="refroidit" aria-label="Flèche liquide vers solide : vide"><span class="arr"><span class="ah">←</span><span class="av">↑</span></span><span class="lab">?</span></button>
       </div>
       <div class="state-box">Liquide</div>
       <div class="diagram-col">
-        <button class="arrow-btn" data-from="Liquide" data-to="Gaz" data-name="Vaporisation" data-dir="chauffe">Vaporisation →</button>
-        <button class="arrow-btn" data-from="Gaz" data-to="Liquide" data-name="Liquéfaction" data-dir="refroidit">← Liquéfaction</button>
+        <button type="button" class="slot" data-from="Liquide" data-to="Gaz" data-name="Vaporisation" data-dir="chauffe" aria-label="Flèche liquide vers gaz : vide"><span class="lab">?</span><span class="arr"><span class="ah">→</span><span class="av">↓</span></span></button>
+        <button type="button" class="slot" data-from="Gaz" data-to="Liquide" data-name="Liquéfaction" data-dir="refroidit" aria-label="Flèche gaz vers liquide : vide"><span class="arr"><span class="ah">←</span><span class="av">↑</span></span><span class="lab">?</span></button>
       </div>
       <div class="state-box">Gaz</div>
     </div>
-    <div class="diagram-row" style="margin-top:4px;">
-      <button class="arrow-btn" data-from="Solide" data-to="Gaz" data-name="Sublimation" data-dir="chauffe">Solide → Gaz : Sublimation</button>
-      <button class="arrow-btn" data-from="Gaz" data-to="Solide" data-name="Condensation en solide" data-dir="refroidit">Gaz → Solide : Condensation en solide</button>
+    <div class="diagram-row" style="margin-top:8px;gap:10px">
+      <button type="button" class="slot" data-from="Solide" data-to="Gaz" data-name="Sublimation" data-dir="chauffe" aria-label="Flèche solide vers gaz : vide"><span class="arr txt">Solide → Gaz :</span><span class="lab">?</span></button>
+      <button type="button" class="slot" data-from="Gaz" data-to="Solide" data-name="Condensation en solide" data-dir="refroidit" aria-label="Flèche gaz vers solide : vide"><span class="arr txt">Gaz → Solide :</span><span class="lab">?</span></button>
     </div>
-    <div class="arrow-caption" id="caption">Clique sur une flèche pour voir le nom du changement d'état.</div>
+    <div class="score-row">
+      <span class="score" id="score1">Score : 0 / 6</span>
+      <button class="btn ghost" type="button" id="reset1">Recommencer</button>
+    </div>
+    <div class="arrow-caption" id="caption" aria-live="polite">Place les 6 noms sur les flèches.</div>
   </section>
 
   <section class="bench">
@@ -79,16 +107,73 @@
 <footer class="site-foot">Physique-chimie · espace pédagogique — activité d'entraînement, pas un contrôle noté.</footer>
 
 <script>
-/* diagramme des flèches */
-const caption=document.getElementById('caption');
-document.querySelectorAll('.arrow-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.arrow-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const dirText=btn.dataset.dir==='chauffe'?'on chauffe':'on refroidit';
-    caption.innerHTML='<strong>'+btn.dataset.name+'</strong> : passage de '+btn.dataset.from.toLowerCase()+' à '+btn.dataset.to.toLowerCase()+' (' +dirText+ ').';
-  });
-});
+/* diagramme : glisser-déposer les noms sur les flèches */
+(function(){
+  const bank=document.getElementById('nameBank');
+  const slots=[...document.querySelectorAll('.slot')];
+  const caption=document.getElementById('caption');
+  const scoreEl=document.getElementById('score1');
+  const NAMES=slots.map(s=>s.dataset.name);
+  let selected=null,ok=0;
+  const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  function explain(sl){return '<strong>'+sl.dataset.name+'</strong> : passage de l\'état '+sl.dataset.from.toLowerCase()+' à l\'état '+sl.dataset.to.toLowerCase()+' ('+(sl.dataset.dir==='chauffe'?'on chauffe':'on refroidit')+').'}
+  function score(){scoreEl.textContent='Score : '+ok+' / '+NAMES.length;
+    if(ok===NAMES.length)caption.innerHTML='<strong>Bravo !</strong> Tous les changements d\'état sont bien placés. Remarque : pour aller du solide vers le liquide puis vers le gaz, on chauffe ; dans l\'autre sens, on refroidit.'}
+  /* tentative de placer le nom "name" (puce chip) sur la flèche sl */
+  function drop(chip,sl){
+    if(!sl||sl.classList.contains('ok'))return;
+    if(sl.dataset.name===chip.dataset.name){
+      sl.classList.add('ok');sl.querySelector('.lab').textContent=sl.dataset.name;sl.disabled=true;
+      sl.setAttribute('aria-label','Flèche '+sl.dataset.from.toLowerCase()+' vers '+sl.dataset.to.toLowerCase()+' : '+sl.dataset.name);
+      chip.remove();ok++;caption.innerHTML=explain(sl);score();
+    }else{
+      sl.classList.add('bad');setTimeout(()=>sl.classList.remove('bad'),600);
+      caption.innerHTML='« '+chip.dataset.name+' » ne correspond pas au passage de l\'état '+sl.dataset.from.toLowerCase()+' à l\'état '+sl.dataset.to.toLowerCase()+'. Réessaie !';
+    }
+    select(null);
+  }
+  function select(chip){
+    bank.querySelectorAll('.name-chip').forEach(c=>{c.classList.toggle('selected',c===chip);c.setAttribute('aria-pressed',c===chip)});
+    selected=chip;
+  }
+  function slotAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest('.slot')}
+  function makeChip(name){
+    const c=document.createElement('button');c.type='button';c.className='chip name-chip';c.textContent=name;c.dataset.name=name;c.setAttribute('aria-pressed','false');
+    let start=null,ghost=null,over=null;
+    c.addEventListener('pointerdown',e=>{if(e.button!==0)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};c.setPointerCapture(e.pointerId)});
+    c.addEventListener('pointermove',e=>{
+      if(!start||e.pointerId!==start.id)return;
+      if(!ghost&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>6){ghost=c.cloneNode(true);ghost.classList.add('drag-ghost');document.body.appendChild(ghost);c.classList.add('dragging')}
+      if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+        const sl=slotAt(e.clientX,e.clientY);if(over&&over!==sl)over.classList.remove('over');over=sl&&!sl.classList.contains('ok')?sl:null;if(over)over.classList.add('over')}
+    });
+    const end=e=>{
+      if(!start)return;
+      if(ghost){ghost.remove();ghost=null;c.classList.remove('dragging');if(over)over.classList.remove('over');
+        if(e.type==='pointerup')drop(c,slotAt(e.clientX,e.clientY));over=null}
+      else if(e.type==='pointerup'){select(selected===c?null:c)}
+      start=null;
+    };
+    c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+    /* clavier : Entrée / Espace sélectionne */
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(selected===c?null:c)}});
+    return c;
+  }
+  slots.forEach(sl=>sl.addEventListener('click',()=>{
+    if(sl.classList.contains('ok'))return;
+    if(selected)drop(selected,sl);
+    else caption.innerHTML='Choisis d\'abord un nom (fais-le glisser ou touche-le), puis place-le sur cette flèche.';
+  }));
+  function init(){
+    bank.innerHTML='';ok=0;selected=null;
+    shuffle(NAMES).forEach(n=>bank.appendChild(makeChip(n)));
+    slots.forEach(sl=>{sl.classList.remove('ok','bad','over');sl.disabled=false;sl.querySelector('.lab').textContent='?';
+      sl.setAttribute('aria-label','Flèche '+sl.dataset.from.toLowerCase()+' vers '+sl.dataset.to.toLowerCase()+' : vide')});
+    caption.textContent='Place les 6 noms sur les flèches.';score();
+  }
+  document.getElementById('reset1').addEventListener('click',init);
+  init();
+})();
 
 /* tri des états */
 (function(){
