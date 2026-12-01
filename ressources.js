@@ -175,12 +175,13 @@ const RESSOURCES = [
     code: "E2",
     titre: "Les tensions alternatives",
     description: "Chapitre E2 : tension continue ou alternative, GBF, tension maximale et efficace, période, fréquence et tension du secteur.",
-    motsCles: "cours tension alternative continue GBF sinusoïdale période fréquence hertz efficace maximale secteur 230 V 50 Hz oscilloscope",
+    motsCles: "cours tension alternative continue GBF sinusoïdale période fréquence hertz efficace maximale secteur 230 V 50 Hz oscilloscope simulation DEL graphique",
     liens: {
       pdf: "pdf/E2-tensions-alternatives-3e.pdf",
       carte: "interactif/E2-carte-mentale-tensions-alternatives-3e.html",
       activite: "interactif/E2-activite-tensions-alternatives-3e.html",
-      quiz: "interactif/E2-quiz-tensions-alternatives-3e.html"
+      quiz: "interactif/E2-quiz-tensions-alternatives-3e.html",
+      simulation: "interactif/E2-simulation-tension-alternative-3e.html"
     }
   },
 

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E2 · Simulation : tracer une tension alternative</title>
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--wire:#26435a;--ac:#1d727c;--acbg:#c9ebe7;--grid:#dbe7ea;--red:#d1342b;--green:#1f9d55;--lcdbg:#d6e8c8;--lcdfg:#15301a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:1000px;margin:auto;padding:16px}
+a.back{color:var(--fg);font-size:.9rem}
+h1{font-size:1.4rem;margin:.4em 0 .2em}
+h2{font-size:1.05rem;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;min-width:0}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-width:3;fill:none;stroke-linejoin:round}
+.comp{fill:var(--card);stroke:var(--wire);stroke-width:3}
+.lbl{fill:var(--fg);font-size:15px}
+.lcdbg{fill:var(--lcdbg);stroke:var(--wire);stroke-width:2}
+.lcdt{fill:var(--lcdfg);font:700 19px ui-monospace,Consolas,monospace}
+.ctl{display:grid;gap:8px;margin-top:10px}
+label{font-weight:600;font-size:.95rem}
+input[type=range]{width:100%;accent-color:var(--ac)}
+input[type=range]:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.pri{background:var(--acbg);border-color:var(--ac);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.chrono{font:700 1.05rem ui-monospace,Consolas,monospace;background:var(--acbg);border-radius:8px;padding:6px 10px}
+.hint{color:var(--mut);font-size:.88rem;margin:4px 0 0}
+.ax{stroke:var(--fg);stroke-width:2}
+.gl{stroke:var(--grid);stroke-width:1}
+.gt{fill:var(--fg);font-size:13px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.results div{background:var(--acbg);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.results strong{display:block;font-size:1.3rem}
+.results small{color:var(--mut)}
+.results[hidden]{display:none}
+.msg{min-height:1.4em;margin:8px 0 0;font-weight:600}
+.tbl{margin-top:12px}
+.tblscroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.85rem;white-space:nowrap}
+th,td{border:1px solid var(--bd);padding:3px 6px;text-align:center;min-width:42px}
+th{background:var(--acbg);position:sticky;left:0}
+td.new{background:#fff3c4}
+.note{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:14px}
+.note p{margin:.25em 0}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+<h1>E2 · Simulation : tracer une tension alternative sinusoïdale</h1>
+<p class="lead">Un GBF alimente deux DEL branchées en dérivation, chacune dans un sens. Règle l'amplitude et la fréquence, puis lance les relevés : la tension est mesurée toutes les secondes pendant 30 s et le graphique se construit point par point.</p>
+
+<div class="grid2">
+ <div class="card">
+  <h2>Le montage</h2>
+  <svg viewBox="0 0 400 300" role="img" aria-label="Circuit : un GBF relié à un résistor de protection et à deux DEL en dérivation, la verte et la rouge branchées en sens opposés. Un voltmètre affiche la tension du GBF.">
+   <!-- fils -->
+   <path class="wire" d="M70 150 V60 H330 V240 H70 V150"/>
+   <path class="wire" d="M250 60 V240"/>
+   <!-- GBF -->
+   <g transform="translate(70,150)"><circle r="30" class="comp"/><path d="M-16 0 q8 -14 16 0 t16 0" fill="none" stroke="#26435a" stroke-width="3"/></g>
+   <text class="lbl" x="22" y="155" text-anchor="middle" style="font-weight:700">GBF</text>
+   <!-- résistor de protection -->
+   <rect x="135" y="49" width="56" height="22" class="comp"/>
+   <text class="lbl" x="163" y="40" text-anchor="middle">R (protection)</text>
+   <!-- DEL verte : passante de haut en bas (U > 0) -->
+   <g transform="translate(250,150)">
+    <circle id="glowG" r="34" fill="#38d47a" opacity="0"/>
+    <polygon id="ledG" points="-16,-12 16,-12 0,12" fill="#ffffff" stroke="#26435a" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="-16" y1="12" x2="16" y2="12" stroke="#26435a" stroke-width="3"/>
+    <path d="M20 -4 l12 -12 m-6 0 h6 v6 M24 6 l12 -12 m-6 0 h6 v6" fill="none" stroke="#26435a" stroke-width="2"/>
+   </g>
+   <text class="lbl" x="208" y="155" text-anchor="end" style="font-weight:700;fill:#1f9d55">verte</text>
+   <!-- DEL rouge : passante de bas en haut (U < 0) -->
+   <g transform="translate(330,150)">
+    <circle id="glowR" r="34" fill="#ff5a4e" opacity="0"/>
+    <polygon id="ledR" points="-16,12 16,12 0,-12" fill="#ffffff" stroke="#26435a" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="-16" y1="-12" x2="16" y2="-12" stroke="#26435a" stroke-width="3"/>
+    <path d="M20 -4 l12 -12 m-6 0 h6 v6 M24 6 l12 -12 m-6 0 h6 v6" fill="none" stroke="#26435a" stroke-width="2"/>
+   </g>
+   <text class="lbl" x="372" y="200" text-anchor="middle" style="font-weight:700;fill:#d1342b">rouge</text>
+   <!-- voltmètre -->
+   <g><rect x="110" y="200" width="110" height="34" rx="6" class="lcdbg"/><text id="lcd" x="165" y="224" text-anchor="middle" class="lcdt">0,00 V</text></g>
+   <text class="lbl" x="165" y="262" text-anchor="middle" style="font-size:13px">Voltmètre : tension du GBF</text>
+   <!-- sens du courant -->
+   <g id="flecheI" opacity="0"><path id="flecheP" d="" fill="none" stroke="#c76a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text id="flecheT" x="104" y="40" class="lbl" style="fill:#c76a00;font-weight:700">I</text></g>
+  </svg>
+  <div class="ctl">
+   <label for="amp">Amplitude (tension maximale) : <span id="ampV"></span></label>
+   <input id="amp" type="range" min="1" max="6" step="0.5" value="4">
+   <label for="freq">Fréquence : <span id="freqV"></span></label>
+   <input id="freq" type="range" min="0.03" max="0.10" step="0.01" value="0.06">
+   <div class="row">
+    <button class="pri" type="button" id="start">▶ Lancer les relevés</button>
+    <button type="button" id="pause" disabled>Pause</button>
+    <button type="button" id="reset">Réinitialiser</button>
+   </div>
+   <div class="row">
+    <label for="speed">Vitesse :</label>
+    <select id="speed"><option value="1">temps réel (30 s)</option><option value="3">× 3 (10 s)</option><option value="10">× 10 (3 s)</option></select>
+    <span class="chrono" id="chrono">t = 0 s</span>
+   </div>
+   <p class="hint">Les réglages sont bloqués pendant les relevés. En dessous d'environ 1,8 V (valeur approximative), une DEL ne s'allume pas.</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Graphique U = f(t)</h2>
+  <svg id="graph" viewBox="0 0 700 440" role="img" aria-label="Graphique de la tension U en volts en fonction du temps t en secondes, de 0 à 30 s, construit à partir des relevés."></svg>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="results" id="results" hidden>
+   <div>Tension maximale<strong id="rUmax"></strong><small>lue sur le graphique</small></div>
+   <div>Tension efficace<strong id="rUeff"></strong><small>U<sub>EFF</sub> = U<sub>MAX</sub> / 1,4</small></div>
+   <div>Période<strong id="rT"></strong><small>durée d'un motif élémentaire</small></div>
+   <div>Fréquence<strong id="rF"></strong><small>f = 1 / T</small></div>
+  </div>
+ </div>
+</div>
+
+<div class="card tbl">
+ <h2>Tableau des relevés</h2>
+ <div class="tblscroll"><table><tbody><tr id="rowT"><th>t (s)</th></tr><tr id="rowU"><th>U (V)</th></tr></tbody></table></div>
+</div>
+
+<div class="note">
+ <p><strong>Ce qu'il faut observer :</strong> quand U est positive, la DEL verte s'allume ; quand U est négative, c'est la rouge : le courant change de sens. Le GBF n'a donc pas de borne + et − fixe.</p>
+ <p>La courbe répète toujours le même <strong>motif élémentaire</strong> (une alternance positive puis une négative) : la tension est <strong>périodique</strong>. La durée de ce motif est la <strong>période T</strong> (en s) ; la <strong>fréquence</strong> est f = 1 / T (en Hz).</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const fr=(x,d=2)=>(+(+x).toFixed(d)).toLocaleString("fr-FR",{minimumFractionDigits:0,maximumFractionDigits:d});
+const SEUIL=1.8,DUREE=30;
+let A,F,t=0,running=false,last=0,mesures=[];
+const U=tt=>A*Math.sin(2*Math.PI*F*tt);
+
+/* ---------- graphique ---------- */
+const G=$("graph"),x0=60,y0=195,w=610,sx=w/DUREE,sy=160/6;
+const X=tt=>x0+tt*sx,Y=u=>y0-u*sy;
+function el(tag,a,txt,parent=G){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;parent.appendChild(e);return e}
+let layer;
+function fond(){
+ G.innerHTML="";
+ for(let s=0;s<=DUREE;s++){const major=s%5===0;el("line",{x1:X(s),y1:Y(6),x2:X(s),y2:Y(-6),class:"gl",style:major?"stroke:#c5d6db":""});if(major)el("text",{x:X(s),y:Y(-6)+18,"text-anchor":"middle",class:"gt"},s)}
+ for(let v=-6;v<=6;v++){el("line",{x1:X(0),y1:Y(v),x2:X(DUREE),y2:Y(v),class:"gl",style:v%2===0?"stroke:#c5d6db":""});if(v%2===0)el("text",{x:X(0)-8,y:Y(v)+4,"text-anchor":"end",class:"gt"},v)}
+ el("line",{x1:X(0),y1:Y(0),x2:X(DUREE)+12,y2:Y(0),class:"ax"});
+ el("line",{x1:X(0),y1:Y(-6)-4,x2:X(0),y2:Y(6)-14,class:"ax"});
+ el("text",{x:X(DUREE)+10,y:Y(0)-8,"text-anchor":"end",class:"gt",style:"font-weight:700"},"t (s)");
+ el("text",{x:X(0)+6,y:Y(6)-6,class:"gt",style:"font-weight:700"},"U (V)");
+ layer=el("g",{});
+}
+function points(){
+ layer.innerHTML="";
+ if(mesures.length>1)el("polyline",{points:mesures.map(m=>X(m[0])+","+Y(m[1])).join(" "),fill:"none",stroke:"#1d727c","stroke-width":1.5,"stroke-dasharray":"4 4"},undefined,layer);
+ mesures.forEach(m=>el("circle",{cx:X(m[0]),cy:Y(m[1]),r:4.5,fill:"#1d727c"},undefined,layer));
+}
+function terminer(){
+ const T=1/F;
+ /* courbe complète, tracée à partir de la loi sinusoïdale qui passe par les points */
+ let d="";for(let i=0;i<=600;i++){const tt=i/600*DUREE;d+=(i?"L":"M")+X(tt).toFixed(1)+" "+Y(U(tt)).toFixed(1)}
+ layer.innerHTML="";
+ el("path",{d,fill:"none",stroke:"#1d727c","stroke-width":2.5},undefined,layer);
+ mesures.forEach(m=>el("circle",{cx:X(m[0]),cy:Y(m[1]),r:3.5,fill:"#1d727c"},undefined,layer));
+ /* Umax : pointillés */
+ el("line",{x1:X(0),y1:Y(A),x2:X(DUREE),y2:Y(A),stroke:"#c76a00","stroke-width":1.5,"stroke-dasharray":"6 5"},undefined,layer);
+ el("text",{x:X(DUREE)-4,y:Y(A)-6,"text-anchor":"end",class:"gt",style:"fill:#c76a00;font-weight:700"},"Umax = "+fr(A,1)+" V",layer);
+ if(T<=DUREE+1e-9){
+  /* motif élémentaire en rouge gras */
+  let m="";for(let i=0;i<=300;i++){const tt=i/300*T;m+=(i?"L":"M")+X(tt).toFixed(1)+" "+Y(U(tt)).toFixed(1)}
+  el("path",{d:m,fill:"none",stroke:"#d1342b","stroke-width":6,"stroke-linecap":"round"},undefined,layer);
+  /* repères verticaux et double flèche */
+  const ya=Y(-6)+46;
+  [0,T].forEach(tt=>el("line",{x1:X(tt),y1:Y(0),x2:X(tt),y2:ya+6,stroke:"#d1342b","stroke-width":1.5,"stroke-dasharray":"4 4"},undefined,layer));
+  el("line",{x1:X(0)+3,y1:ya,x2:X(T)-3,y2:ya,stroke:"#d1342b","stroke-width":2.5},undefined,layer);
+  el("path",{d:`M${X(0)+12} ${ya-7} L${X(0)+2} ${ya} L${X(0)+12} ${ya+7}`,fill:"none",stroke:"#d1342b","stroke-width":2.5,"stroke-linejoin":"round"},undefined,layer);
+  el("path",{d:`M${X(T)-12} ${ya-7} L${X(T)-2} ${ya} L${X(T)-12} ${ya+7}`,fill:"none",stroke:"#d1342b","stroke-width":2.5,"stroke-linejoin":"round"},undefined,layer);
+  const lab="T = "+fr(T,1)+" s",lx=(X(0)+X(T))/2;
+  el("rect",{x:lx-50,y:ya-12,width:100,height:24,rx:6,fill:"#ffffff",stroke:"#d1342b","stroke-width":1.5},undefined,layer);
+  el("text",{x:lx,y:ya+5,"text-anchor":"middle",class:"gt",style:"fill:#d1342b;font-weight:700;font-size:15px"},lab,layer);
+  $("msg").textContent="En rouge : un motif élémentaire (une alternance positive puis une négative).";
+  $("msg").style.color="#d1342b";
+ }else{
+  $("msg").textContent="Avec cette fréquence, la période ("+fr(T,1)+" s) dépasse la durée des relevés (30 s) : le motif élémentaire n'est pas complet sur le graphique. Augmente la fréquence pour le voir en entier.";
+  $("msg").style.color="#a8301f";
+ }
+ $("rUmax").textContent=fr(A,1)+" V";
+ $("rUeff").textContent=fr(A/1.4,2)+" V";
+ $("rT").textContent=fr(T,1)+" s";
+ $("rF").textContent=F.toFixed(2).replace(".",",")+" Hz";
+ $("results").hidden=false;
+}
+
+/* ---------- tableau ---------- */
+function tableau(){
+ const rt=$("rowT"),ru=$("rowU");
+ rt.innerHTML="<th>t (s)</th>"+mesures.map(m=>"<td>"+m[0]+"</td>").join("");
+ ru.innerHTML="<th>U (V)</th>"+mesures.map((m,i)=>"<td"+(i===mesures.length-1&&running?' class="new"':"")+">"+fr(m[1],2)+"</td>").join("");
+ const box=rt.closest(".tblscroll");box.scrollLeft=box.scrollWidth;
+}
+
+/* ---------- circuit ---------- */
+function circuit(tt){
+ const u=(mesures.length||running)?U(tt):0;
+ $("lcd").textContent=(Math.abs(u)<0.005?"":u<0?"−":"+")+Math.abs(u).toFixed(2).replace(".",",")+" V";
+ const g=clamp((u-SEUIL)/1.5),r=clamp((-u-SEUIL)/1.5);
+ $("glowG").setAttribute("opacity",(0.75*g).toFixed(2));$("ledG").setAttribute("fill",g>0?"#38d47a":"#ffffff");
+ $("glowR").setAttribute("opacity",(0.75*r).toFixed(2));$("ledR").setAttribute("fill",r>0?"#ff5a4e":"#ffffff");
+ /* sens conventionnel du courant sur le fil du haut */
+ const on=Math.abs(u)>SEUIL;
+ $("flecheI").setAttribute("opacity",on?1:0);
+ $("flecheP").setAttribute("d",u>0?"M92 47 H120 M112 40 L120 47 L112 54":"M120 47 H92 M100 40 L92 47 L100 54");
+}
+const clamp=x=>Math.min(1,Math.max(0,x));
+
+/* ---------- déroulement ---------- */
+function lireReglages(){A=+$("amp").value;F=+$("freq").value;$("ampV").textContent=fr(A,1)+" V";$("freqV").textContent=F.toFixed(2).replace(".",",")+" Hz (période "+fr(1/F,1)+" s)"}
+function reinit(){running=false;t=0;mesures=[];lireReglages();fond();tableau();circuit(0);
+ $("chrono").textContent="t = 0 s";$("results").hidden=true;$("msg").textContent="";
+ $("start").disabled=false;$("start").textContent="▶ Lancer les relevés";$("pause").disabled=true;$("amp").disabled=false;$("freq").disabled=false}
+function releve(){const s=mesures.length;mesures.push([s,+U(s).toFixed(2)]);points();tableau()}
+function frame(now){
+ if(!running)return;
+ const dt=Math.min((now-last)/1000,.1)*+$("speed").value;last=now;
+ t=Math.min(DUREE,t+dt);
+ while(mesures.length<=Math.floor(t+1e-9)&&mesures.length<=DUREE)releve();
+ circuit(t);$("chrono").textContent="t = "+Math.floor(t)+" s";
+ if(t>=DUREE){running=false;$("pause").disabled=true;$("start").disabled=true;$("start").textContent="Relevés terminés";tableau();terminer();return}
+ requestAnimationFrame(frame);
+}
+$("start").onclick=()=>{if(running)return;if(t>=DUREE)reinit();$("amp").disabled=true;$("freq").disabled=true;running=true;last=performance.now();
+ $("start").disabled=true;$("pause").disabled=false;if(!mesures.length)releve();requestAnimationFrame(frame)};
+$("pause").onclick=()=>{running=false;$("pause").disabled=true;$("start").disabled=false;$("start").textContent="▶ Reprendre"};
+$("reset").onclick=reinit;
+$("amp").oninput=$("freq").oninput=()=>{lireReglages()};
+reinit();
+</script>
+</main></body></html>
