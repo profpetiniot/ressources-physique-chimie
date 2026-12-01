@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C1 · Simulation : mon empreinte carbone</title>
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--ac:#1d727c;--acbg:#c9ebe7;--l1:#2f9e5b;--l2:#c9a227;--l3:#d9822b;--l4:#c75146}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:1000px;margin:auto;padding:16px}
+a.back{color:var(--fg);font-size:.9rem}
+h1{font-size:1.4rem;margin:.4em 0 .2em}
+h2{font-size:1.05rem;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;min-width:0}
+.cat{margin-bottom:12px}
+.cat h3{font-size:.98rem;margin:0 0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.opts button{font:inherit;font-size:.9rem;text-align:left;color:var(--fg);background:var(--bg);border:2px solid var(--bd);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.opts button .ic{font-size:1.3rem}
+.opts button.on{border-color:var(--ac);background:var(--acbg);font-weight:600}
+.opts button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.dots{display:inline-flex;gap:2px;margin-left:auto}
+.dots i{width:8px;height:8px;border-radius:50%;background:#d6e2e5}
+.sticky{position:sticky;top:10px}
+.gauge{height:26px;border-radius:13px;background:linear-gradient(90deg,var(--l1),var(--l2),var(--l3),var(--l4));position:relative;margin:28px 0 6px}
+.cursor{position:absolute;top:-9px;width:6px;height:44px;border-radius:3px;background:var(--fg);transform:translateX(-50%);transition:left .4s}
+.glab{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut)}
+.verdict{font-size:1.15rem;font-weight:700;margin:12px 0 4px}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;font-size:.88rem}
+.track{background:var(--bg);border-radius:6px;height:16px;overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .4s}
+.conseil{background:#e3f1ee;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.conseil strong{display:block;margin-bottom:2px}
+button.ghost{font:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer;margin-top:10px}
+.note{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:14px}
+.note p{margin:.25em 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.sticky{position:static}}
+</style></head>
+<body><main>
+<a class="back" href="../index.html#ressources">← Retour aux ressources</a>
+<h1>C1 · Simulation : mon empreinte carbone</h1>
+<p class="lead">Choisis tes habitudes dans chaque catégorie. La jauge montre si ton empreinte carbone est plutôt faible ou plutôt forte, et quelles habitudes pèsent le plus.</p>
+<div class="legend"><span>Impact de chaque choix :</span>
+ <span><b class="dots"><i style="background:var(--l1)"></i></b> faible</span>
+ <span><b class="dots"><i style="background:var(--l2)"></i><i style="background:var(--l2)"></i></b> moyen</span>
+ <span><b class="dots"><i style="background:var(--l3)"></i><i style="background:var(--l3)"></i><i style="background:var(--l3)"></i></b> fort</span>
+ <span><b class="dots"><i style="background:var(--l4)"></i><i style="background:var(--l4)"></i><i style="background:var(--l4)"></i><i style="background:var(--l4)"></i></b> très fort</span>
+</div>
+
+<div class="layout">
+ <div class="card" id="cats"></div>
+ <div class="card sticky">
+  <h2>Mon empreinte carbone</h2>
+  <div class="gauge" aria-hidden="true"><div class="cursor" id="cursor"></div></div>
+  <div class="glab"><span>faible</span><span>moyenne</span><span>forte</span></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="bars" id="bars"></div>
+  <div class="conseil" id="conseil"></div>
+  <button class="ghost" type="button" id="reset">Recommencer</button>
+ </div>
+</div>
+
+<div class="note">
+ <p><strong>À retenir (cours C1) :</strong> l'empreinte carbone est la quantité totale de gaz à effet de serre émise par une personne, un pays ou un produit, de sa fabrication à sa fin de vie. Elle s'exprime en équivalent CO<sub>2</sub>.</p>
+ <p>Nos transports (voiture, avion), notre consommation d'énergie (chauffage, électricité) et les objets que nous achetons pèsent lourd. On peut la réduire : bus, train, vélo, covoiturage, baisser le chauffage, limiter l'eau chaude, garder ses objets plus longtemps.</p>
+ <p style="color:var(--mut);font-size:.9rem"><em>Échelle qualitative : chaque choix est classé selon son impact relatif dans sa catégorie (faible à très fort). Ce n'est pas un calcul en kilogrammes de CO<sub>2</sub>.</em></p>
+</div>
+
+<script>
+/* niveau : 1 faible, 2 moyen, 3 fort, 4 très fort (impact relatif dans la catégorie) */
+const CATS=[
+ {id:"college",nom:"Pour aller au collège",ic:"🏫",opts:[["🚶","À pied ou à vélo",1],["🚌","En bus",2],["🚙","En covoiturage",3],["🚗","En voiture, seul avec un parent",4]]},
+ {id:"vacances",nom:"Pour partir en vacances",ic:"🧳",opts:[["🏡","Près de chez moi",1],["🚆","En train",1],["🚗","En voiture",3],["✈️","En avion",4]]},
+ {id:"repas",nom:"Au repas de midi",ic:"🍽️",opts:[["🥗","Repas végétarien",1],["🍗","Repas avec du poulet",2],["🐟","Repas avec du poisson",2],["🥩","Repas avec du bœuf",4]]},
+ {id:"chauffage",nom:"Le chauffage à la maison",ic:"🌡️",opts:[["🧶","Un pull et un degré de moins",1],["🏠","Température raisonnable (19 °C)",2],["🔥","Il fait très chaud à l'intérieur",3],["🪟","Chauffage allumé, fenêtre ouverte",4]]},
+ {id:"eau",nom:"Ma toilette",ic:"🚿",opts:[["⏱️","Douche courte",1],["🚿","Douche longue",2],["🛁","Bain tous les jours",3]]},
+ {id:"electricite",nom:"Mes appareils électriques",ic:"💡",opts:[["🔌","J'éteins tout après usage",1],["💤","Je laisse en veille",2],["📺","Tout reste allumé, même sans personne",3]]},
+ {id:"objets",nom:"Mon téléphone et mes vêtements",ic:"📱",opts:[["🔧","Je garde et je répare",1],["♻️","J'achète d'occasion",1],["🛍️","J'achète neuf de temps en temps",2],["📦","J'achète neuf très souvent",4]]}
+];
+const COL=["","var(--l1)","var(--l2)","var(--l3)","var(--l4)"];
+const CONSEILS={college:"Pour aller au collège, la marche, le vélo ou le bus émettent bien moins qu'une voiture qui ne transporte qu'un élève.",
+ vacances:"L'avion a une très forte empreinte carbone : partir moins loin ou prendre le train la réduit fortement.",
+ repas:"La viande de bœuf a une empreinte bien plus forte que la volaille ou les repas végétariens.",
+ chauffage:"Le chauffage consomme beaucoup d'énergie : baisser d'un degré et fermer les fenêtres quand il est allumé, c'est efficace.",
+ eau:"Chauffer l'eau demande de l'énergie : une douche courte en consomme bien moins qu'un bain.",
+ electricite:"Éteindre les appareils au lieu de les laisser en veille diminue la consommation d'électricité.",
+ objets:"La fabrication et le transport des objets émettent des gaz à effet de serre : garder, réparer ou acheter d'occasion réduit l'empreinte."};
+let choix={};
+const cats=document.getElementById("cats");
+CATS.forEach(c=>{
+ const d=document.createElement("div");d.className="cat";
+ d.innerHTML='<h3>'+c.ic+' '+c.nom+'</h3><div class="opts" role="group" aria-label="'+c.nom+'"></div>';
+ const o=d.querySelector(".opts");
+ c.opts.forEach((op,i)=>{const b=document.createElement("button");b.type="button";b.dataset.cat=c.id;b.dataset.i=i;b.setAttribute("aria-pressed","false");
+  b.innerHTML='<span class="ic">'+op[0]+'</span><span>'+op[1]+'</span><b class="dots">'+[1,2,3,4].slice(0,op[2]).map(()=>'<i style="background:'+COL[op[2]]+'"></i>').join("")+'</b>';
+  b.onclick=()=>{choix[c.id]=i;o.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});maj()};
+  o.appendChild(b)});
+ cats.appendChild(d);
+});
+function maj(){
+ const faits=CATS.filter(c=>choix[c.id]!==undefined);
+ const bars=document.getElementById("bars"),v=document.getElementById("verdict"),cs=document.getElementById("conseil");
+ if(!faits.length){document.getElementById("cursor").style.left="0%";v.textContent="Choisis une habitude dans chaque catégorie.";bars.innerHTML="";cs.innerHTML="";return}
+ let tot=0,max=0;
+ faits.forEach(c=>{const lv=c.opts[choix[c.id]][2];tot+=lv;max+=Math.max(...c.opts.map(o=>o[2]))});
+ const min=faits.length;const r=max>min?(tot-min)/(max-min):0;
+ document.getElementById("cursor").style.left=(r*100).toFixed(0)+"%";
+ v.textContent=(r<0.25?"Empreinte faible 🌱":r<0.6?"Empreinte moyenne":"Empreinte forte ⚠️")+(faits.length<CATS.length?" (encore "+(CATS.length-faits.length)+" catégorie(s) à remplir)":"");
+ v.style.color=r<0.25?"#1d6b3d":r<0.6?"#8a6d00":"#a8301f";
+ bars.innerHTML=faits.map(c=>{const lv=c.opts[choix[c.id]][2],mx=Math.max(...c.opts.map(o=>o[2]));
+  return '<div class="bar"><span>'+c.ic+' '+c.nom.replace(/^(Pour |Au |Le |Ma |Mes |Mon )/,"")+'</span><div class="track"><div class="fill" style="width:'+(lv/4*100)+'%;background:'+COL[lv]+'"></div></div></div>'}).join("");
+ /* conseil : la catégorie où l'on peut gagner le plus */
+ let best=null,gain=0;faits.forEach(c=>{const g=c.opts[choix[c.id]][2]-1;if(g>gain){gain=g;best=c}});
+ cs.innerHTML=best?'<strong>💡 Ton levier principal : '+best.nom.toLowerCase()+'</strong>'+CONSEILS[best.id]:'<strong>🌱 Bravo !</strong>Tous tes choix ont un impact faible.';
+}
+document.getElementById("reset").onclick=()=>{choix={};document.querySelectorAll(".opts button").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")});maj()};
+maj();
+</script>
+</main></body></html>

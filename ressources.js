@@ -196,7 +196,20 @@ const RESSOURCES = [
       pdf: "pdf/C1-dioxyde-de-carbone-3e.pdf",
       carte: "interactif/C1-carte-mentale-dioxyde-de-carbone-3e.html",
       activite: "interactif/C1-activite-dioxyde-de-carbone-3e.html",
-      quiz: "interactif/C1-quiz-dioxyde-de-carbone-3e.html"
+      quiz: "interactif/C1-quiz-dioxyde-de-carbone-3e.html",
+      simulation: "interactif/C1-simulation-cycle-du-carbone-3e.html"
+    }
+  },
+
+  {
+    niveau: "3e",
+    type: "simulation",
+    code: "C1",
+    titre: "Mon empreinte carbone",
+    description: "Simulation : choisis tes habitudes (transports, repas, chauffage, objets…) et découvre celles qui pèsent le plus sur ton empreinte carbone.",
+    motsCles: "simulation empreinte carbone CO2 transport repas chauffage énergie réduire habitudes climat",
+    liens: {
+      simulation: "interactif/C1-simulation-empreinte-carbone-3e.html"
     }
   },
 
