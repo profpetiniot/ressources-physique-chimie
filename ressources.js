@@ -20,6 +20,12 @@
    - liens       : les boutons de la carte. Clés possibles :
                    pdf, carte, activite, quiz, video, simulation, animation
                    Le texte du bouton est créé automatiquement.
+                   Pour mettre PLUSIEURS boutons du même type (ex. deux
+                   simulations), remplace l'adresse par une liste :
+                     simulation: [
+                       { texte: "Simulation : titre 1", url: "interactif/....html" },
+                       { texte: "Simulation : titre 2", url: "interactif/....html" }
+                     ]
 
    RÈGLES À RESPECTER (sinon le site n'affiche plus aucune ressource) :
    - Tous les textes sont entre guillemets droits " ".
@@ -191,25 +197,16 @@ const RESSOURCES = [
     code: "C1",
     titre: "Le dioxyde de carbone (CO2)",
     description: "Chapitre C1 : qui produit le CO2, le cycle du carbone, l'empreinte carbone et comment la réduire.",
-    motsCles: "cours dioxyde de carbone CO2 respiration combustion cycle du carbone empreinte carbone gaz à effet de serre climat développement durable",
+    motsCles: "cours dioxyde de carbone CO2 respiration combustion cycle du carbone empreinte carbone gaz à effet de serre climat développement durable simulation transport repas chauffage habitudes",
     liens: {
       pdf: "pdf/C1-dioxyde-de-carbone-3e.pdf",
       carte: "interactif/C1-carte-mentale-dioxyde-de-carbone-3e.html",
       activite: "interactif/C1-activite-dioxyde-de-carbone-3e.html",
       quiz: "interactif/C1-quiz-dioxyde-de-carbone-3e.html",
-      simulation: "interactif/C1-simulation-cycle-du-carbone-3e.html"
-    }
-  },
-
-  {
-    niveau: "3e",
-    type: "simulation",
-    code: "C1",
-    titre: "Mon empreinte carbone",
-    description: "Simulation : choisis tes habitudes (transports, repas, chauffage, objets…) et découvre celles qui pèsent le plus sur ton empreinte carbone.",
-    motsCles: "simulation empreinte carbone CO2 transport repas chauffage énergie réduire habitudes climat",
-    liens: {
-      simulation: "interactif/C1-simulation-empreinte-carbone-3e.html"
+      simulation: [
+        { texte: "Simulation : le cycle du carbone", url: "interactif/C1-simulation-cycle-du-carbone-3e.html" },
+        { texte: "Simulation : mon empreinte carbone", url: "interactif/C1-simulation-empreinte-carbone-3e.html" }
+      ]
     }
   },
 

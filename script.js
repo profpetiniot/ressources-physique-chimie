@@ -57,13 +57,18 @@ function creerCarte(r) {
   carte.appendChild(el('p', '', r.description));
 
   Object.keys(LIENS).forEach(cle => {
-    const url = r.liens && r.liens[cle];
-    if (!url) return;
-    const a = el('a', 'card-link', LIENS[cle] + ' ↗');
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    carte.appendChild(a);
+    const valeur = r.liens && r.liens[cle];
+    if (!valeur) return;
+    /* une seule adresse (texte automatique) ou une liste de { texte, url } */
+    const liste = Array.isArray(valeur) ? valeur : [{ texte: LIENS[cle], url: valeur }];
+    liste.forEach(lien => {
+      if (!lien || !lien.url) return;
+      const a = el('a', 'card-link', (lien.texte || LIENS[cle]) + ' ↗');
+      a.href = lien.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      carte.appendChild(a);
+    });
   });
   return carte;
 }
