@@ -26,7 +26,10 @@
 
   <main id="contenu">
     <section class="hero">
-      <img class="hero-decor" src="images/hero-decor.svg" alt="" aria-hidden="true">
+      <picture class="hero-decor-wrap" aria-hidden="true">
+        <source media="(max-width: 800px)" srcset="images/hero-decor-mobile.svg">
+        <img class="hero-decor" src="images/hero-decor.svg" alt="">
+      </picture>
       <div class="hero-content">
         <p class="eyebrow"><span class="eyebrow-dot"></span> APPRENDRE · EXPÉRIMENTER · COMPRENDRE</p>
         <h1>Les sciences pour<br><span>comprendre le monde.</span></h1>
