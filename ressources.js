@@ -14,6 +14,8 @@
    - niveau      : "6e", "4e" ou "3e" (exactement, avec les guillemets)
    - type        : "cours", "revisions", "video", "quiz", "simulation" ou "animation"
    - code        : le code du chapitre ("A1", "B2"...) ou "" s'il n'y en a pas
+   - partie      : (facultatif) la grande partie du programme où ranger la carte.
+                   En 4e : "Électricité", "Chimie", "Mécanique" ou "Signaux".
    - titre       : le titre affiché sur la carte
    - description : une ou deux phrases
    - motsCles    : mots que la barre de recherche doit reconnaître (séparés par des espaces)
@@ -108,6 +110,7 @@ const RESSOURCES = [
     niveau: "4e",
     type: "cours",
     code: "E1",
+    partie: "Électricité",
     titre: "Rappels d'électricité",
     description: "Chapitre E1 : Rappels d'électricité de la classe de 5ème.",
     motsCles: "cours dipôle générateur récepteur circuit série dérivation court-circuit",
@@ -124,6 +127,7 @@ const RESSOURCES = [
     niveau: "4e",
     type: "cours",
     code: "E2",
+    partie: "Électricité",
     titre: "L'intensité du courant",
     description: "Chapitre E2 : L'intensité du courant.",
     motsCles: "cours intensité ampère ampèremetre",
@@ -141,6 +145,7 @@ const RESSOURCES = [
     niveau: "4e",
     type: "cours",
     code: "E3",
+    partie: "Électricité",
     titre: "La tension électrique",
     description: "Chapitre E3 : La tension électrique des dipôles.",
     motsCles: "cours tension volt voltmètre adaptation",
@@ -158,6 +163,7 @@ const RESSOURCES = [
     niveau: "4e",
     type: "cours",
     code: "E4",
+    partie: "Électricité",
     titre: "La résistance",
     description: "Chapitre E4 : La résistance électrique.",
     motsCles: "cours résistance résistor loi d'ohm ohmmètre caractéristique simulation",

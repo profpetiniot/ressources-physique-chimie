@@ -76,6 +76,13 @@ function creerCarte(r) {
   return carte;
 }
 
+/* Grandes parties affichées sur une page de niveau, dans cet ordre.
+   Chaque ressource choisit sa partie avec le champ « partie » dans ressources.js.
+   Un niveau absent de cette liste affiche ses cartes sans découpage. */
+const PARTIES = {
+  '4e': ['Électricité', 'Chimie', 'Mécanique', 'Signaux']
+};
+
 /* Niveau de la page : <body data-niveau="6e"> sur classe-6e.html, etc. (absent sur l'accueil) */
 const NIVEAU = document.body.dataset.niveau || null;
 const ressourcesOk = typeof RESSOURCES !== 'undefined';
@@ -92,7 +99,38 @@ if (grid) {
   if (!ressourcesOk) {
     grid.appendChild(el('p', 'empty-state', 'Les ressources ne peuvent pas être affichées pour le moment.'));
   } else {
-    RESSOURCES.filter(r => !NIVEAU || r.niveau === NIVEAU).forEach(r => grid.appendChild(creerCarte(r)));
+    const liste = RESSOURCES.filter(r => !NIVEAU || r.niveau === NIVEAU);
+    const parties = (NIVEAU && PARTIES[NIVEAU]) ? PARTIES[NIVEAU].slice() : null;
+    if (!parties) {
+      liste.forEach(r => grid.appendChild(creerCarte(r)));
+    } else {
+      /* page découpée en grandes parties (ex. 4e : Électricité, Chimie, Mécanique, Signaux) */
+      liste.forEach(r => { if (r.partie && !parties.includes(r.partie)) parties.push(r.partie); });
+      grid.className = 'resource-parts';
+      const sommaire = el('nav', 'parts-nav');
+      sommaire.setAttribute('aria-label', 'Parties du programme');
+      grid.parentNode.insertBefore(sommaire, grid);
+      parties.forEach(nom => {
+        const id = 'partie-' + nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+        const cartes = liste.filter(r => (r.partie || parties[0]) === nom);
+        const lien = el('a', 'parts-pill', nom + ' (' + cartes.length + ')');
+        lien.href = '#' + id;
+        sommaire.appendChild(lien);
+        const bloc = el('section', 'partie');
+        bloc.id = id;
+        const titre = el('h3', 'partie-titre', nom);
+        bloc.appendChild(titre);
+        if (cartes.length) {
+          const g = el('div', 'resource-grid');
+          cartes.forEach(r => g.appendChild(creerCarte(r)));
+          bloc.appendChild(g);
+        } else {
+          bloc.appendChild(el('p', 'partie-vide', 'Bientôt disponible : les chapitres de cette partie arrivent.'));
+          bloc.dataset.vide = '1';
+        }
+        grid.appendChild(bloc);
+      });
+    }
   }
 }
 const levelCount = document.getElementById('levelCount');
@@ -111,6 +149,10 @@ function updateResources() {
     const show = !q || text.includes(q);
     card.hidden = !show;
     if (show) visible++;
+  });
+  document.querySelectorAll('.partie').forEach(bloc => {
+    const visibles = [...bloc.querySelectorAll('.resource-card')].some(c => !c.hidden);
+    bloc.hidden = q ? !visibles : false;
   });
   if (emptyState) {
     emptyState.textContent = cards.length === 0

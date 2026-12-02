@@ -69,3 +69,16 @@
 .sim-item[data-level="6e"] .sim-level{background:#bfe6df;color:#1b6b5f}
 .sim-item[data-level="4e"] .sim-level{background:#c3dbf4;color:#245a9c}
 .sim-item[data-level="3e"] .sim-level{background:#d3c8f1;color:#5a43a3}
+
+/* ---- Pages de niveau découpées en grandes parties ---- */
+.parts-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.parts-pill{border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:700;color:var(--ink)}
+.parts-pill:hover{border-color:var(--teal-dark);color:var(--teal-dark)}
+.resource-parts{display:grid;gap:34px}
+.partie{scroll-margin-top:96px}
+.partie[hidden]{display:none}
+.partie-titre{font:800 clamp(22px,2.4vw,28px)/1.2 Manrope,sans-serif;letter-spacing:-.03em;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px}
+.partie-titre::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal-dark)}
+body[data-niveau="4e"] .partie-titre::before{background:#245a9c}
+body[data-niveau="4e"] .parts-pill{color:#245a9c;border-color:#94bde8}
+.partie-vide{margin:0;color:var(--muted);font-size:13px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:16px 18px}

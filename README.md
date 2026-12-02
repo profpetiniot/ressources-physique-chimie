@@ -26,6 +26,10 @@ Tous les fichiers d'un chapitre commencent par la référence du chapitre (A1, A
 
 Format : `RÉFÉRENCE-type-sujet-classe.html`, avec type = `carte-mentale`, `activite`, `quiz`, `exercices`, `animation` ou `simulation`. Les fichiers `quiz-engine.js` et `style-interactif.css` sont communs à toutes les pages et gardent leur nom.
 
+## Grandes parties (4e)
+
+La page de 4e est découpée en quatre parties : Électricité, Chimie, Mécanique et Signaux. Chaque carte de 4e indique sa partie avec le champ `partie` dans `ressources.js` (par exemple `partie: "Chimie",`). Une partie sans carte affiche « Bientôt disponible ». La liste et l'ordre des parties se règlent au début de `script.js` (constante `PARTIES`), ce qui permet aussi de découper un autre niveau plus tard.
+
 ## Fiches méthodes
 
 Les fiches de la section « Méthodes » de l'accueil sont dans `methodes/` (`methode-01-…html` à `methode-04-…html`). Elles utilisent `interactif/style-interactif.css` et `methodes/methodes.css`. Les liens sont écrits directement dans `index.html` (section `id="methodes"`).
