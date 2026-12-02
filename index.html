@@ -40,7 +40,7 @@
         <h1>Les sciences pour<br><span>comprendre le monde.</span></h1>
         <p class="hero-lead">Un espace pour retrouver les cours, revoir les notions, s'entraîner et explorer la physique-chimie autrement.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#classes">Accéder aux ressources <span>→</span></a>
+          <a class="button button-primary" href="#classes">Choisir ma classe <span>→</span></a>
           <a class="button button-ghost" href="#explorer">Découvrir les outils</a>
         </div>
         <p class="hero-note">Ressources pour les élèves, les familles et les collègues.</p>
@@ -54,40 +54,22 @@
     <section class="section class-section" id="classes">
       <div class="section-heading">
         <div><p class="eyebrow dark-eyebrow">RESSOURCES PAR NIVEAU</p><h2>Choisis ta classe.</h2></div>
-        <p>Les cours et activités sont organisés par niveau pour retrouver rapidement ce dont tu as besoin.</p>
+        <p>Chaque niveau a sa propre page : cours, cartes mentales, activités, quiz, exercices résolus et simulations.</p>
       </div>
       <div class="class-grid">
-        <a class="class-card class-six" href="#ressources" data-level="6e">
+        <a class="class-card class-six" href="classe-6e.html" data-level="6e">
           <span class="class-number">01 / COLLÈGE</span><span class="class-grade">6e</span>
-          <span class="class-description">Matière, mouvement, énergie et information.</span><span class="card-arrow">Explorer le niveau ↗</span>
+          <span class="class-description">Matière, mouvement, énergie et information.</span><span class="class-count"></span><span class="card-arrow">Explorer le niveau ↗</span>
         </a>
-        <a class="class-card class-four" href="#ressources" data-level="4e">
+        <a class="class-card class-four" href="classe-4e.html" data-level="4e">
           <span class="class-number">02 / COLLÈGE</span><span class="class-grade">4e</span>
-          <span class="class-description">Observer, expérimenter et expliquer les phénomènes.</span><span class="card-arrow">Explorer le niveau ↗</span>
+          <span class="class-description">Observer, expérimenter et expliquer les phénomènes.</span><span class="class-count"></span><span class="card-arrow">Explorer le niveau ↗</span>
         </a>
-        <a class="class-card class-three" href="#ressources" data-level="3e">
+        <a class="class-card class-three" href="classe-3e.html" data-level="3e">
           <span class="class-number">03 / COLLÈGE</span><span class="class-grade">3e</span>
-          <span class="class-description">Approfondir les notions et préparer le brevet.</span><span class="card-arrow">Explorer le niveau ↗</span>
+          <span class="class-description">Approfondir les notions et préparer le brevet.</span><span class="class-count"></span><span class="card-arrow">Explorer le niveau ↗</span>
         </a>
       </div>
-    </section>
-
-    <section class="resources-section" id="ressources">
-      <div class="section-heading">
-        <div><p class="eyebrow">BIBLIOTHÈQUE PÉDAGOGIQUE</p><h2 id="resourceTitle">Toutes les ressources.</h2></div>
-        <p>Cours, cartes mentales, activités et quiz, classés par niveau.</p>
-      </div>
-      <div class="resource-tools">
-        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher une ressource…" aria-label="Rechercher une ressource"></label>
-        <div class="filter-group" role="group" aria-label="Filtrer par niveau">
-          <button class="filter active" data-filter="tous">Tout</button>
-          <button class="filter" data-filter="6e">6e</button>
-          <button class="filter" data-filter="4e">4e</button>
-          <button class="filter" data-filter="3e">3e</button>
-        </div>
-      </div>
-      <div class="resource-grid" id="resourceGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>Aucune ressource ne correspond à cette recherche.</p>
     </section>
 
     <section class="split-section" id="methodes">

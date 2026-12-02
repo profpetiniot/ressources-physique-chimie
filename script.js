@@ -7,14 +7,16 @@
 /* ---------- 1. Menu mobile ---------- */
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
-menuToggle.addEventListener('click', () => {
-  const open = mainNav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(open));
-});
-mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  mainNav.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}));
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+}
 
 /* ---------- 2. Construction des cartes à partir de ressources.js ---------- */
 const TYPES = {
@@ -74,17 +76,29 @@ function creerCarte(r) {
   return carte;
 }
 
-const grid = document.getElementById('resourceGrid');
-if (typeof RESSOURCES === 'undefined') {
-  /* ressources.js n'a pas été chargé ou contient une erreur */
-  grid.appendChild(el('p', 'empty-state', 'Les ressources ne peuvent pas être affichées pour le moment.'));
-  console.error('ressources.js est introuvable ou contient une erreur de syntaxe.');
-} else {
-  RESSOURCES.forEach(r => grid.appendChild(creerCarte(r)));
+/* Niveau de la page : <body data-niveau="6e"> sur classe-6e.html, etc. (absent sur l'accueil) */
+const NIVEAU = document.body.dataset.niveau || null;
+const ressourcesOk = typeof RESSOURCES !== 'undefined';
+if (!ressourcesOk) console.error('ressources.js est introuvable ou contient une erreur de syntaxe.');
+
+/* Nombre de chapitres d'un niveau, écrit en toutes lettres */
+function compte(niveau) {
+  const n = ressourcesOk ? RESSOURCES.filter(r => r.niveau === niveau).length : 0;
+  return n === 0 ? 'Bientôt disponible' : n + (n > 1 ? ' chapitres disponibles' : ' chapitre disponible');
 }
 
-/* ---------- 3. Filtre par niveau et recherche ---------- */
-let currentFilter = 'tous';
+const grid = document.getElementById('resourceGrid');
+if (grid) {
+  if (!ressourcesOk) {
+    grid.appendChild(el('p', 'empty-state', 'Les ressources ne peuvent pas être affichées pour le moment.'));
+  } else {
+    RESSOURCES.filter(r => !NIVEAU || r.niveau === NIVEAU).forEach(r => grid.appendChild(creerCarte(r)));
+  }
+}
+const levelCount = document.getElementById('levelCount');
+if (levelCount && NIVEAU) levelCount.textContent = compte(NIVEAU);
+
+/* ---------- 3. Recherche (pages de niveau) ---------- */
 const cards = [...document.querySelectorAll('.resource-card')];
 const searchInput = document.getElementById('searchInput');
 const emptyState = document.getElementById('emptyState');
@@ -93,37 +107,28 @@ function updateResources() {
   const q = searchInput.value.trim().toLocaleLowerCase('fr');
   let visible = 0;
   cards.forEach(card => {
-    const levelOk = currentFilter === 'tous' || card.dataset.level === currentFilter;
     const text = (card.dataset.search + ' ' + card.innerText).toLocaleLowerCase('fr');
-    const searchOk = !q || text.includes(q);
-    const show = levelOk && searchOk;
+    const show = !q || text.includes(q);
     card.hidden = !show;
     if (show) visible++;
   });
-  if (visible === 0) {
-    const niveauVide = !q && currentFilter !== 'tous';
-    emptyState.textContent = niveauVide
-      ? 'Les ressources de ' + currentFilter + ' arrivent bientôt.'
+  if (emptyState) {
+    emptyState.textContent = cards.length === 0
+      ? 'Les ressources de ce niveau arrivent bientôt.'
       : 'Aucune ressource ne correspond à cette recherche.';
+    emptyState.hidden = visible !== 0;
   }
-  emptyState.hidden = visible !== 0;
+}
+if (searchInput) {
+  searchInput.addEventListener('input', updateResources);
+  updateResources();
 }
 
-document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  currentFilter = btn.dataset.filter;
-  updateResources();
-}));
-searchInput.addEventListener('input', updateResources);
-
-/* Clic sur une carte de niveau (6e, 4e, 3e) */
-document.querySelectorAll('.class-card').forEach(card => card.addEventListener('click', () => {
-  document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b.dataset.filter === card.dataset.level));
-  currentFilter = card.dataset.level;
-  document.getElementById('resourceTitle').textContent = 'Ressources de ' + card.dataset.level + '.';
-  updateResources();
-}));
+/* Accueil : nombre de chapitres sur chaque carte « Choisis ta classe » */
+document.querySelectorAll('.class-card').forEach(card => {
+  const c = card.querySelector('.class-count');
+  if (c) c.textContent = compte(card.dataset.level);
+});
 
 /* ---------- 4. Mini-quiz de démonstration (section « Une question pour commencer ») ---------- */
 document.querySelectorAll('.quiz-options button').forEach(btn => btn.addEventListener('click', () => {
@@ -143,4 +148,5 @@ document.querySelectorAll('.quiz-options button').forEach(btn => btn.addEventLis
 }));
 
 /* ---------- 5. Année du pied de page ---------- */
-document.getElementById('year').textContent = new Date().getFullYear();
+const annee = document.getElementById('year');
+if (annee) annee.textContent = new Date().getFullYear();

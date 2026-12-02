@@ -42,3 +42,20 @@
 .resource-card[data-level] .card-link:hover{text-decoration:underline;text-underline-offset:3px}
 .filter[data-filter="6e"],.filter[data-filter="4e"],.filter[data-filter="3e"]{border-color:var(--nb);color:var(--nd)}
 .filter[data-filter="6e"].active,.filter[data-filter="6e"]:hover,.filter[data-filter="4e"].active,.filter[data-filter="4e"]:hover,.filter[data-filter="3e"].active,.filter[data-filter="3e"]:hover{background:var(--n2);border-color:var(--nd);color:var(--nd)}
+
+/* ---- Pages de niveau (classe-6e.html, classe-4e.html, classe-3e.html) ---- */
+.main-nav a[aria-current="page"]{color:var(--teal-dark);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.level-hero{padding:34px max(calc((100% - 1160px)/2),5.5%) 40px;color:var(--ink)}
+.breadcrumb{font-size:12px;color:#3f586d;margin-bottom:18px}
+.breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+.level-hero-inner{display:flex;align-items:center;gap:34px}
+.level-grade{font:800 clamp(80px,11vw,140px)/1 Manrope,sans-serif;letter-spacing:-.04em;opacity:.9}
+.level-hero h1{font:800 clamp(30px,4vw,48px)/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:6px 0 10px}
+.level-lead{font-size:15px;color:#2f4b62;max-width:620px;margin:0}
+.level-count{font-size:13px;font-weight:700;color:#175a63;margin:12px 0 0}
+.level-switch{margin-top:26px;font-size:12px;color:#3f586d;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.level-pill{border-radius:30px;padding:6px 14px;font-weight:700;font-size:12px;background:#ffffffb3;border:1px solid #ffffff}
+.level-pill:hover{background:#fff}
+.level-pill-6e{color:#1b6b5f}.level-pill-4e{color:#245a9c}.level-pill-3e{color:#5a43a3}
+.class-count{font-size:12px;font-weight:700;color:#2f4b62;margin-top:14px}
+@media(max-width:560px){.level-hero-inner{flex-direction:column;align-items:flex-start;gap:6px}.level-grade{font-size:72px}}

@@ -8,7 +8,11 @@ Site pédagogique : https://profpetiniot.github.io/ressources-physique-chimie/
 2. Ouvrir `ressources.js`, copier un bloc `{ ... },` existant, le coller avant le `];` final et modifier les textes.
 3. Enregistrer (« Commit changes »), attendre 1 à 2 minutes, recharger le site avec Ctrl + F5.
 
-Seul `ressources.js` est à modifier au quotidien. `index.html` et `script.js` n'ont pas à être touchés.
+Seul `ressources.js` est à modifier au quotidien. `index.html`, les pages de niveau et `script.js` n'ont pas à être touchés.
+
+## Pages de niveau
+
+Les cartes de ressources s'affichent sur `classe-6e.html`, `classe-4e.html` et `classe-3e.html`, selon le champ `niveau` de chaque ressource dans `ressources.js`. La page d'accueil propose les trois niveaux et indique automatiquement le nombre de chapitres de chacun.
 
 ## Convention de nommage
 
