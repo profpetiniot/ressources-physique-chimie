@@ -12,7 +12,7 @@ Seul `ressources.js` est à modifier au quotidien. `index.html`, les pages de ni
 
 ## Pages de niveau
 
-Les cartes de ressources s'affichent sur `classe-6e.html`, `classe-4e.html` et `classe-3e.html`, selon le champ `niveau` de chaque ressource dans `ressources.js`. La page d'accueil propose les trois niveaux et indique automatiquement le nombre de chapitres de chacun.
+Les cartes de ressources s'affichent sur `classe-6e.html`, `classe-4e.html` et `classe-3e.html`, selon le champ `niveau` de chaque ressource dans `ressources.js`. La page d'accueil propose les trois niveaux et indique automatiquement le nombre de chapitres de chacun. L'encadré « Simulations interactives » de l'accueil liste automatiquement toutes les ressources qui ont un lien `simulation`.
 
 ## Convention de nommage
 

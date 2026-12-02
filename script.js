@@ -130,6 +130,32 @@ document.querySelectorAll('.class-card').forEach(card => {
   if (c) c.textContent = compte(card.dataset.level);
 });
 
+/* Accueil : liste automatique de toutes les simulations (encadré « Simulations interactives ») */
+const simList = document.getElementById('simList');
+if (simList && ressourcesOk) {
+  const ordre = ['6e', '4e', '3e'];
+  const sims = [];
+  RESSOURCES.forEach(r => {
+    const v = r.liens && r.liens.simulation;
+    if (!v) return;
+    /* une adresse seule : on affiche le titre du chapitre ; une liste : le texte de chaque bouton */
+    const liste = Array.isArray(v) ? v.map(l => ({ nom: (l.texte || r.titre).replace(/^Simulation\s*:\s*/i, ''), url: l.url }))
+                                   : [{ nom: r.titre, url: v }];
+    liste.forEach(l => sims.push({ niveau: r.niveau, code: r.code, nom: l.nom, url: l.url }));
+  });
+  sims.sort((a, b) => ordre.indexOf(a.niveau) - ordre.indexOf(b.niveau));
+  sims.forEach(sm => {
+    const li = el('li', 'sim-item');
+    li.dataset.level = sm.niveau;
+    li.appendChild(el('span', 'sim-level', sm.niveau));
+    const a = el('a', '', (sm.code ? sm.code + ' · ' : '') + sm.nom.charAt(0).toUpperCase() + sm.nom.slice(1) + ' ↗');
+    a.href = sm.url; a.target = '_blank'; a.rel = 'noopener';
+    li.appendChild(a);
+    simList.appendChild(li);
+  });
+  if (!sims.length) simList.appendChild(el('li', '', 'Bientôt disponible.'));
+}
+
 /* ---------- 4. Mini-quiz de démonstration (section « Une question pour commencer ») ---------- */
 document.querySelectorAll('.quiz-options button').forEach(btn => btn.addEventListener('click', () => {
   const feedback = document.getElementById('quizFeedback');

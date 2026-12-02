@@ -59,3 +59,13 @@
 .level-pill-6e{color:#1b6b5f}.level-pill-4e{color:#245a9c}.level-pill-3e{color:#5a43a3}
 .class-count{font-size:12px;font-weight:700;color:#2f4b62;margin-top:14px}
 @media(max-width:560px){.level-hero-inner{flex-direction:column;align-items:flex-start;gap:6px}.level-grade{font-size:72px}}
+
+/* ---- Accueil : liste des simulations ---- */
+.explore-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}
+.sim-item{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.35}
+.sim-item a{color:#3f3290;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sim-item a:hover{color:var(--teal-dark)}
+.sim-level{flex:none;font-size:10px;font-weight:800;border-radius:20px;padding:2px 8px}
+.sim-item[data-level="6e"] .sim-level{background:#bfe6df;color:#1b6b5f}
+.sim-item[data-level="4e"] .sim-level{background:#c3dbf4;color:#245a9c}
+.sim-item[data-level="3e"] .sim-level{background:#d3c8f1;color:#5a43a3}
