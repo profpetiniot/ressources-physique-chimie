@@ -136,13 +136,13 @@
 <circle cx="316" cy="384" r="2.2" fill="#3ddc84"/>
 <path d="M324,380 Q335,394 342,378" fill="none" stroke="#5b6777" stroke-width="3.6" stroke-linecap="round"/>
 <defs>
-<linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b5c"/><stop offset=".45" stop-color="#e8302e"/><stop offset="1" stop-color="#a81a1c"/></linearGradient>
+<linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#eef2f5"/><stop offset="1" stop-color="#c3ccd4"/></linearGradient>
 <linearGradient id="carGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7f99"/><stop offset=".5" stop-color="#26394a"/><stop offset="1" stop-color="#121c26"/></linearGradient>
 <linearGradient id="carRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset="1" stop-color="#9aa6b1"/></linearGradient>
 <radialGradient id="carLed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#bff4ff" stop-opacity="0"/></radialGradient>
 </defs>
 <!-- carrosserie -->
-<path d="M343,397 L339,388 L338,371 Q338,362 343,357 L349,352 Q357,348 368,346 L392,340 Q404,337 418,336.5 L436,336.5 Q446,337 452,340.5 L478,356 Q500,359 518,364 Q529,368 530,377 L531,388 Q530,395 524,397 L513,397 A25,25 0 0 0 463,397 L397,397 A25,25 0 0 0 347,397 Z" fill="url(#carBody)" stroke="#7d1214" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M343,397 L339,388 L338,371 Q338,362 343,357 L349,352 Q357,348 368,346 L392,340 Q404,337 418,336.5 L436,336.5 Q446,337 452,340.5 L478,356 Q500,359 518,364 Q529,368 530,377 L531,388 Q530,395 524,397 L513,397 A25,25 0 0 0 463,397 L397,397 A25,25 0 0 0 347,397 Z" fill="url(#carBody)" stroke="#8d99a4" stroke-width="1.2" stroke-linejoin="round"/>
 <!-- toit noir flottant + becquet -->
 <path d="M352,351 Q358,347.5 368,345.5 L392,339.5 Q404,336.5 418,336 L436,336 Q446,336.5 452,340 L455,342.5 L452,344 Q445,340.5 435,340 L418,340 Q405,340.5 394,343.5 L370,349 Q361,351 356,353 Z" fill="#161c22"/>
 <path d="M340,351.5 L360,345.5 L363,348 L345,355 Z" fill="#161c22"/>
@@ -154,9 +154,9 @@
 <!-- rétroviseur -->
 <path d="M452,352 L462,350.5 Q465,352 463,355 L453,356 Z" fill="#161c22"/>
 <!-- ligne de caisse et lignes de portes -->
-<path d="M346,366 Q420,361 516,368" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.5"/>
-<path d="M348,369 Q420,364 516,371" fill="none" stroke="#5a0c0e" stroke-opacity=".35" stroke-width="1"/>
-<path d="M419,359 L417,393 M465,358 Q467,372 466,384" fill="none" stroke="#7d1214" stroke-opacity=".55" stroke-width="1"/>
+<path d="M346,366 Q420,361 516,368" fill="none" stroke="#e3262c" stroke-width="2.4" stroke-linecap="round"/><path d="M346,365.2 Q420,360.2 516,367.2" fill="none" stroke="#ff8a8a" stroke-opacity=".7" stroke-width=".7" stroke-linecap="round"/>
+<path d="M348,369.5 Q420,364.5 516,371.5" fill="none" stroke="#8d99a4" stroke-opacity=".45" stroke-width="1"/>
+<path d="M419,359 L417,393 M465,358 Q467,372 466,384" fill="none" stroke="#8d99a4" stroke-opacity=".7" stroke-width="1"/>
 <rect x="398" y="371" width="11" height="2.4" rx="1.2" fill="#161c22" fill-opacity=".8"/><rect x="443" y="371" width="11" height="2.4" rx="1.2" fill="#161c22" fill-opacity=".8"/>
 <!-- bas de caisse et passages de roues noirs, liseré rouge -->
 <path d="M397,397 L463,397 L462,391 L398,391 Z" fill="#161c22"/>
@@ -177,7 +177,7 @@
 <!-- trappe de recharge (le câble de la borne s'y branche) -->
 <rect x="338" y="375" width="5" height="6" rx="1.5" fill="#3ddc84" stroke="#161c22" stroke-width=".8"/>
 <!-- reflet de carrosserie -->
-<path d="M355,358 Q400,352.5 448,352" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+<path d="M352,361.6 Q405,358.6 468,359.8" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="1.8" stroke-linecap="round"/>
 <!-- roues (les jantes tournent) -->
 <circle cx="372" cy="394" r="21.5" fill="#1b2128"/>
 <circle cx="372" cy="394" r="21.5" fill="none" stroke="#2c343d" stroke-width="2"/>
