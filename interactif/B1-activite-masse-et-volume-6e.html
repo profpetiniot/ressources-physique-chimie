@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activité — Masse et volume | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.order-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.order-list li{display:flex;gap:8px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.93rem}
+.order-list li span{flex:1}
+.order-list li.ok{background:var(--good-bg);border-color:var(--good)}
+.order-list li.ko{background:var(--bad-bg);border-color:var(--bad)}
+.mini{font:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;font-size:.93rem}
+.chain .conv{background:var(--box-bg);border-radius:8px;padding:8px 12px;font-weight:600;font-family:'Space Grotesk',sans-serif}
+.chain select{font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+.chain select.ok{border-color:var(--good);background:var(--good-bg)}
+.chain select.ko{border-color:var(--bad);background:var(--bad-bg)}
+.chain .arr{color:var(--muted);font-weight:700}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.calc input{font:inherit;width:140px;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+.qtext{font-weight:600;margin:6px 0}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;font-size:.9rem}
+.bar .track{background:var(--paper);border-radius:6px;height:22px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px;background:var(--bc,var(--teal))}
+.bar b{text-align:right;font-family:'Space Grotesk',sans-serif}
+.sliders{display:grid;gap:10px;margin:10px 0}
+.sliders label{font-weight:600;font-size:.93rem}
+.sliders input{width:100%;accent-color:var(--sel-bd)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--teal-bg);border-radius:8px;padding:10px 12px;font-size:.9rem}
+.readout strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.15rem}
+@media(max-width:560px){.bar{grid-template-columns:96px 1fr 46px}}
+</style>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../classe-6e.html#ressources">← Retour aux ressources de 6e</a>
+  <span class="tag">Chapitre B1 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Activité interactive</p>
+  <h1>Masse et volume</h1>
+  <p>Trie le vocabulaire, remets les méthodes de mesure dans l'ordre et entraîne-toi aux conversions et à la masse volumique.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="bench">
+    <h2>1. Masse ou volume ?</h2>
+    <p class="instructions">Clique sur une étiquette, puis sur la bonne colonne.</p>
+    <div id="tri1"></div>
+  </section>
+
+  <section class="bench">
+    <h2>2. Mesurer la masse d'un liquide</h2>
+    <p class="instructions">Remets dans l'ordre les étapes pour verser 70 g d'eau dans une éprouvette posée sur une balance.</p>
+    <div id="ordre1"></div>
+  </section>
+
+  <section class="bench">
+    <h2>3. Mesurer le volume d'un petit solide</h2>
+    <p class="instructions">Remets dans l'ordre les étapes de la méthode de l'éprouvette.</p>
+    <div id="ordre2"></div>
+  </section>
+
+  <section class="bench">
+    <h2>4. Conversions</h2>
+    <p class="instructions">Une nouvelle conversion est tirée au hasard. Rappel : 1 kg = 1 000 g ; 1 L = 1 000 mL ; 1 cm³ = 1 mL ; 1 dm³ = 1 L.</p>
+    <div id="calc1"></div>
+  </section>
+
+  <section class="bench">
+    <h2>5. Masse volumique</h2>
+    <p class="instructions">Données : aluminium 2,7 g/cm³ ; zinc 7,1 g/cm³ ; fer 7,8 g/cm³ ; cuivre 8,9 g/cm³ ; argent 10,5 g/cm³ ; or 19,3 g/cm³.</p>
+    <div id="calc2"></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — activité d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+/* ---------- outils communs de la page ---------- */
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);}
+function fb(el,ok,txt){el.textContent=txt;el.className='feedback-msg show '+(ok?'good':'bad');}
+/* tri : cliquer une étiquette puis la zone */
+function tri(root,items,zones){
+  root.innerHTML='<div class="chip-bank"></div><div class="zones">'+zones.map(z=>'<div class="zone" data-zone="'+z.id+'" style="--zone-c:'+z.c+';--zone-bg:'+z.bg+'"><h4>'+z.label+'</h4><div class="placed-list"></div></div>').join('')+'</div><div class="score-row"><span class="score"></span><button class="btn ghost" type="button">Recommencer</button></div><div class="feedback-msg"></div>';
+  const bank=root.querySelector('.chip-bank'),zoneEls=[...root.querySelectorAll('.zone')],scoreEl=root.querySelector('.score'),fbEl=root.querySelector('.feedback-msg');
+  let list=shuffle(items.map(i=>({...i}))),sel=null,ok=0;
+  function render(){bank.innerHTML='';list.forEach(it=>{if(it.placed)return;const c=document.createElement('button');c.type='button';c.className='chip'+(sel===it?' selected':'');c.textContent=it.label;c.onclick=()=>{sel=sel===it?null:it;render();};bank.appendChild(c);});}
+  function score(){scoreEl.textContent='Score : '+ok+' / '+list.length;if(ok===list.length)fb(fbEl,true,'Bravo, tout est bien classé !');}
+  zoneEls.forEach(z=>z.onclick=()=>{if(!sel)return;const good=sel.zone===z.dataset.zone;z.classList.add(good?'flash-good':'flash-bad');setTimeout(()=>z.classList.remove('flash-good','flash-bad'),500);
+    if(good){sel.placed=true;ok++;const t=document.createElement('span');t.className='placed-chip';t.textContent=sel.label;z.querySelector('.placed-list').appendChild(t);fbEl.className='feedback-msg';if(sel.why)fb(fbEl,true,sel.label+' : '+sel.why);score();}
+    else fb(fbEl,false,'Pas tout à fait : réessaie avec « '+sel.label+' ».'+(sel.hint?' '+sel.hint:''));
+    sel=null;render();});
+  root.querySelector('.score-row .btn').onclick=()=>{list=shuffle(items.map(i=>({...i})));ok=0;sel=null;zoneEls.forEach(z=>z.querySelector('.placed-list').innerHTML='');fbEl.className='feedback-msg';score();render();};
+  score();render();
+}
+/* remettre dans l'ordre */
+function ordre(root,steps){
+  root.innerHTML='<ul class="order-list"></ul><div class="score-row"><button class="btn" type="button">Vérifier</button><button class="btn ghost" type="button">Mélanger</button></div><div class="feedback-msg"></div>';
+  const ul=root.querySelector('ul'),[chk,mix]=root.querySelectorAll('.score-row .btn'),fbEl=root.querySelector('.feedback-msg');let o;
+  function draw(state){ul.innerHTML='';o.forEach((idx,pos)=>{const li=document.createElement('li');if(state)li.className=idx===pos?'ok':'ko';const s=document.createElement('span');s.textContent=steps[idx];li.appendChild(s);
+    [['↑',-1,'Monter'],['↓',1,'Descendre']].forEach(([t,d,l])=>{const b=document.createElement('button');b.type='button';b.className='mini';b.textContent=t;b.setAttribute('aria-label',l);b.disabled=pos+d<0||pos+d>=o.length;b.onclick=()=>{[o[pos],o[pos+d]]=[o[pos+d],o[pos]];fbEl.className='feedback-msg';draw();};li.appendChild(b);});ul.appendChild(li);});}
+  function melange(){do{o=shuffle(steps.map((_,i)=>i));}while(o.every((v,i)=>v===i));fbEl.className='feedback-msg';draw();}
+  chk.onclick=()=>{const n=o.filter((v,i)=>v===i).length;draw(true);if(n===steps.length)fb(fbEl,true,'Bravo, tout est dans le bon ordre !');else fb(fbEl,false,n+' étape(s) bien placée(s) sur '+steps.length+'. Corrige les lignes en rouge.');};
+  mix.onclick=melange;melange();
+}
+/* chaîne énergétique à compléter : parts = texte fixe ou {ans, opts} */
+function chaine(root,chains){
+  root.innerHTML=chains.map((c,ci)=>'<p class="qtext">'+c.titre+'</p><div class="chain">'+c.parts.map((p,pi)=>typeof p==='string'?((p==='→'||p==='+')?'<span class="arr">'+p+'</span>':p.startsWith('<em>')?'<span>'+p+'</span>':'<span class="conv">'+p+'</span>'):'<select data-c="'+ci+'" data-p="'+pi+'" aria-label="Choisir une énergie"><option value="">— choisir —</option>'+p.opts.map(x=>'<option>'+x+'</option>').join('')+'</select>').join('')+'</div>').join('')+'<div class="score-row"><button class="btn" type="button">Vérifier</button></div><div class="feedback-msg"></div>';
+  const fbEl=root.querySelector('.feedback-msg');
+  root.querySelector('.score-row .btn').onclick=()=>{let ok=0,n=0;root.querySelectorAll('select').forEach(s=>{n++;const good=s.value===chains[s.dataset.c].parts[s.dataset.p].ans;if(good)ok++;s.className=good?'ok':'ko';});
+    if(ok===n)fb(fbEl,true,'Bravo, les chaînes énergétiques sont correctes !');else fb(fbEl,false,ok+' bonne(s) réponse(s) sur '+n+'. Corrige les cases en rouge.');};
+}
+/* barres horizontales */
+function barres(root,data,unit){root.innerHTML='<div class="bars">'+data.map(d=>'<div class="bar"><span>'+d[0]+'</span><div class="track"><div class="fill" style="width:'+d[1]+'%;--bc:'+d[2]+'"></div></div><b>'+d[1]+' '+unit+'</b></div>').join('')+'</div>';}
+/* générateur de calculs */
+function calculs(root,gen,tol){
+  root.innerHTML='<p class="qtext"></p><div class="calc"><input inputmode="decimal" autocomplete="off" aria-label="Ta réponse" placeholder="ta réponse"><span class="u"></span><button class="btn" type="button">Vérifier</button><button class="btn ghost" type="button">Autre calcul</button></div><p class="score"></p><div class="feedback-msg"></div>';
+  const q=root.querySelector('.qtext'),inp=root.querySelector('input'),u=root.querySelector('.u'),[chk,nx]=root.querySelectorAll('.calc .btn'),sc=root.querySelector('.score'),fbEl=root.querySelector('.feedback-msg');let cur,n=0,g=0;
+  function next(){cur=gen();q.textContent=cur.q;u.textContent=cur.u;inp.value='';fbEl.className='feedback-msg';}
+  chk.onclick=()=>{const v=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));if(isNaN(v)){fb(fbEl,false,'Écris un nombre.');return;}n++;
+    const good=Math.abs(v-cur.a)<=Math.max(tol*Math.abs(cur.a),1e-9);if(good)g++;fb(fbEl,good,(good?'Exact ! ':'Pas tout à fait. ')+cur.e);sc.textContent='Score : '+g+' / '+n;};
+  nx.onclick=next;inp.onkeydown=e=>{if(e.key==='Enter')chk.click();};next();
+}
+const fr=(x,d=2)=>(+(+x).toFixed(d)).toLocaleString('fr-FR',{maximumFractionDigits:d});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+tri(document.getElementById('tri1'),[{"label": "Balance", "zone": "0"}, {"label": "Gramme (g)", "zone": "0"}, {"label": "Kilogramme (kg)", "zone": "0"}, {"label": "Tonne (t)", "zone": "0"}, {"label": "Tare", "zone": "0"}, {"label": "Quantité de matière", "zone": "0"}, {"label": "Éprouvette graduée", "zone": "1"}, {"label": "Litre (L)", "zone": "1"}, {"label": "Millilitre (mL)", "zone": "1"}, {"label": "Centimètre cube (cm³)", "zone": "1"}, {"label": "Ménisque", "zone": "1"}, {"label": "Place occupée dans l'espace", "zone": "1"}],[{"id": "0", "label": "La masse", "c": "#2f8f7a", "bg": "#e3f1ee"}, {"id": "1", "label": "Le volume", "c": "#3b7dd8", "bg": "#e2ecfa"}]);
+ordre(document.getElementById('ordre1'),["Poser la balance sur un support stable et l'allumer.","Poser l'éprouvette vide sur le plateau.","Appuyer sur « tare » : la balance affiche 0,0 g.","Verser l'eau doucement jusqu'à environ 68 g.","Compléter avec la pipette jusqu'à 70 g."]);
+ordre(document.getElementById('ordre2'),["Verser de l'eau dans l'éprouvette.","Lire le volume d'eau V1 (œil à l'horizontale, bas du ménisque).","Plonger doucement le solide dans l'eau.","Lire le nouveau volume V2.","Calculer le volume du solide : V = V2 − V1."]);
+/* conversions : [unité de départ, unité d'arrivée, facteur] */
+const CONV=[["kg","g",1000],["g","kg",0.001],["t","kg",1000],["mg","g",0.001],["L","mL",1000],["mL","L",0.001],["cm³","mL",1],["dm³","L",1],["L","cm³",1000],["m³","L",1000]];
+calculs(document.getElementById('calc1'),()=>{const [a,b,k]=pick(CONV);const v=pick([0.5,1.2,2,2.5,3,4.7,12,25,75,150,250,500,750,1500]);
+ const r=+(v*k).toPrecision(10);return {q:"Convertis "+fr(v,3)+" "+a+" en "+b+".",a:r,u:b,e:fr(v,3)+" "+a+" = "+fr(r,4)+" "+b+"."}},0.001);
+const MET=[["aluminium",2.7],["zinc",7.1],["fer",7.8],["cuivre",8.9],["argent",10.5],["or",19.3]];
+calculs(document.getElementById('calc2'),()=>{const [nom,rho]=pick(MET);const V=pick([2,3,4,5,10,20]);const k=Math.floor(Math.random()*3);
+ if(k===0)return {q:"Quelle est la masse de "+V+" cm³ de "+nom+" ? (en g)",a:+(rho*V).toFixed(2),u:"g",e:"1 cm³ de "+nom+" a une masse de "+fr(rho)+" g, donc "+V+" cm³ : "+fr(rho)+" × "+V+" = "+fr(rho*V)+" g."};
+ if(k===1){const m=+(rho*V).toFixed(2);return {q:"Quel volume de "+nom+" a une masse de "+fr(m)+" g ? (en cm³)",a:V,u:"cm³",e:"V = "+fr(m)+" ÷ "+fr(rho)+" = "+V+" cm³."}}
+ const m=+(rho*V).toFixed(2);return {q:"Un métal a une masse de "+fr(m)+" g pour un volume de "+V+" cm³. Quelle est sa masse volumique (en g/cm³) ? Quel métal est-ce ?",a:rho,u:"g/cm³",e:fr(m)+" ÷ "+V+" = "+fr(rho)+" g/cm³ : c'est le "+nom+"."}},0.002);
+</script>
+</body>
+</html>

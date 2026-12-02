@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Masse et volume | 6e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../classe-6e.html#ressources">← Retour aux ressources de 6e</a>
+  <span class="tag">Chapitre B1 · 6e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Masse et volume</h1>
+  <p>12 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {"q": "Que traduit la masse d'un objet ?", "options": ["Sa quantité de matière", "La place qu'il occupe", "Sa température", "Sa couleur"], "correct": 0, "explain": "La masse est une grandeur physique qui traduit la quantité de matière."},
+  {"q": "Avec quel appareil mesure-t-on une masse ?", "options": ["Une éprouvette graduée", "Une balance", "Un thermomètre", "Une règle"], "correct": 1, "explain": "On mesure une masse avec une balance (électronique, analogique ou à plateaux)."},
+  {"q": "Combien de grammes y a-t-il dans 2,5 kg ?", "options": ["25 g", "250 g", "2 500 g", "0,0025 g"], "correct": 2, "explain": "1 kg = 1 000 g, donc 2,5 kg = 2,5 × 1 000 = 2 500 g."},
+  {"q": "À quoi sert la fonction « tare » d'une balance ?", "options": ["À éteindre la balance", "À remettre l'affichage à zéro, par exemple avec le récipient vide posé dessus", "À mesurer un volume", "À augmenter la précision"], "correct": 1, "explain": "On pose le récipient vide, on fait la tare (remise à zéro) : la balance n'affiche ensuite que la masse du liquide versé."},
+  {"q": "Qu'est-ce que le volume d'un objet ?", "options": ["Sa quantité de matière", "La place qu'il occupe dans l'espace", "Son poids", "Sa forme"], "correct": 1, "explain": "Le volume d'un objet correspond à la place qu'il occupe dans l'espace."},
+  {"q": "Quelle égalité est juste ?", "options": ["1 cm³ = 1 L", "1 dm³ = 1 mL", "1 cm³ = 1 mL", "1 m³ = 100 L"], "correct": 2, "explain": "À retenir : 1 m³ = 1 000 L ; 1 dm³ = 1 L ; 1 cm³ = 1 mL."},
+  {"q": "Avec quel instrument mesure-t-on le volume d'un liquide ?", "options": ["Une balance", "Une éprouvette graduée", "Un ampèremètre", "Un chronomètre"], "correct": 1, "explain": "Le volume d'un liquide se mesure avec une éprouvette graduée."},
+  {"q": "Pour lire le volume dans une éprouvette, où faut-il placer son œil ?", "options": ["Au-dessus de l'éprouvette", "Au niveau de la surface libre, et regarder le bas du ménisque", "En dessous de l'éprouvette", "N'importe où"], "correct": 1, "explain": "L'œil doit être à l'horizontale de la surface libre, et on lit le bas du ménisque."},
+  {"q": "Une éprouvette contient 40 mL d'eau. On y plonge un caillou : le niveau monte à 55 mL. Quel est le volume du caillou ?", "options": ["55 mL", "40 mL", "15 mL", "95 mL"], "correct": 2, "explain": "V(solide) = V2 − V1 = 55 − 40 = 15 mL, soit 15 cm³."},
+  {"q": "Pour quel objet la méthode de l'éprouvette ne fonctionne-t-elle pas ?", "options": ["Une bille en verre", "Un bouchon en liège qui flotte", "Un écrou en acier", "Un petit caillou"], "correct": 1, "explain": "La méthode ne fonctionne pas pour les solides qui flottent, qui se dissolvent ou qui sont trop gros."},
+  {"q": "La masse volumique du fer est 7,8 g/cm³. Quelle est la masse de 5 cm³ de fer ?", "options": ["7,8 g", "12,8 g", "39 g", "1,56 g"], "correct": 2, "explain": "1 cm³ de fer a une masse de 7,8 g, donc 5 cm³ : 7,8 × 5 = 39 g."},
+  {"q": "Un métal a une masse de 27 g pour un volume de 10 cm³. Lequel est-ce ? (aluminium 2,7 ; fer 7,8 ; cuivre 8,9 g/cm³)", "options": ["Le fer", "L'aluminium", "Le cuivre", "L'or"], "correct": 1, "explain": "Masse volumique = 27 / 10 = 2,7 g/cm³ : c'est l'aluminium."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1 · Simulation : mesurer une masse et un volume</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--ac:#1d727c;--acbg:#c9ebe7;--ok:#1d6b3d;--okbg:#e1f5e8;--ko:#a8301f;--kobg:#fde9e6;--water:#8fd3f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:1000px;margin:auto;padding:16px}
+a.back{color:var(--fg);font-size:.9rem}
+h1{font-size:1.4rem;margin:.4em 0 .2em}
+h2{font-size:1.1rem;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.tabs button{font:inherit;font-weight:600;border:2px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--ac);background:var(--acbg)}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.panel[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+svg{display:block;width:100%;height:auto}
+#eprSvg,#solSvg{max-height:460px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button.b{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.b.pri{background:var(--acbg);border-color:var(--ac);font-weight:600}
+button.b:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.task{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:8px 12px;margin:0 0 10px;font-weight:600}
+.msg{min-height:1.4em;margin:8px 0;padding:8px 12px;border-radius:8px;font-weight:600}
+.msg:empty{padding:0}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.ko{background:var(--kobg);color:var(--ko)}
+.msg.info{background:#e2ecfa;color:#245a9c}
+.steps{margin:6px 0;padding-left:20px;color:var(--mut);font-size:.93rem}
+.steps li.done{color:var(--ok);font-weight:600}
+.steps li.done::marker{content:"✔ "}
+label.f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;font-weight:600}
+label.f input[type=text]{font:inherit;width:110px;padding:7px 9px;border:1px solid var(--bd);border-radius:8px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.zoomlab{font-size:.85rem;color:var(--mut);margin:4px 0}
+.choice{display:flex;gap:6px;flex-wrap:wrap}
+.choice button{font:inherit;border:2px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--fg)}
+.choice button[aria-pressed="true"]{border-color:var(--ac);background:var(--acbg);font-weight:600}
+.note{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:14px;font-size:.95rem}
+.note p{margin:.25em 0}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<a class="back" href="../classe-6e.html#ressources">← Retour aux ressources de 6e</a>
+<h1>B1 · Simulation : mesurer une masse et un volume</h1>
+<p class="lead">Trois expériences pour s'entraîner aux bons gestes du chapitre « Masse et volume ».</p>
+
+<div class="tabs" role="tablist" aria-label="Expériences">
+ <button role="tab" id="tab1" aria-controls="p1" aria-selected="true">⚖️ 1. La balance et la tare</button>
+ <button role="tab" id="tab2" aria-controls="p2" aria-selected="false">🧪 2. Volume d'un liquide</button>
+ <button role="tab" id="tab3" aria-controls="p3" aria-selected="false">🪨 3. Volume d'un petit solide</button>
+</div>
+
+<!-- ===================== 1. BALANCE ===================== -->
+<section class="panel" id="p1" role="tabpanel" aria-labelledby="tab1">
+ <h2>Verser une masse d'eau précise</h2>
+ <p class="task" id="balTask"></p>
+ <div class="grid2">
+  <div><svg id="balSvg" viewBox="0 0 360 300" role="img" aria-label="Balance électronique avec son écran ; un bécher peut être posé sur le plateau et rempli d'eau."></svg></div>
+  <div>
+   <div class="row">
+    <button class="b" id="bOn" type="button">⏻ Allumer</button>
+    <button class="b" id="bPose" type="button">Poser le bécher vide</button>
+    <button class="b pri" id="bTare" type="button">TARE</button>
+   </div>
+   <div class="row">
+    <button class="b" id="bVerse" type="button">🫗 Verser doucement</button>
+    <button class="b" id="bPip" type="button">💧 Pipette (+0,1 g)</button>
+    <button class="b" id="bVide" type="button">Vider le bécher</button>
+   </div>
+   <div class="row"><button class="b pri" id="bCheck" type="button">J'ai terminé : vérifier</button><button class="b" id="bNew" type="button">Nouvelle consigne</button></div>
+   <div class="msg" id="balMsg" aria-live="polite"></div>
+   <ol class="steps" id="balSteps">
+    <li>Allumer la balance (posée sur un support stable).</li>
+    <li>Poser le récipient vide sur le plateau.</li>
+    <li>Faire la tare : la balance affiche 0,0 g.</li>
+    <li>Verser l'eau doucement, puis compléter à la pipette.</li>
+   </ol>
+   <p class="zoomlab">Balance : portée maximale 500 g, précision 0,1 g.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 2. VOLUME D'UN LIQUIDE ===================== -->
+<section class="panel" id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
+ <h2>Lire le volume dans une éprouvette graduée</h2>
+ <div class="grid2">
+  <div><svg id="eprSvg" viewBox="0 0 220 420" role="img" aria-label="Éprouvette graduée contenant un liquide."></svg></div>
+  <div>
+   <p class="zoomlab"><strong>Vue de près</strong> (le cadre bleu sur l'éprouvette). Place ton œil avec le curseur :</p>
+   <svg id="eprZoom" viewBox="0 0 300 200" role="img" aria-label="Vue agrandie de la surface du liquide et des graduations, avec la position de l'œil."></svg>
+   <input id="eye" type="range" min="-3" max="3" step="1" value="2" aria-label="Hauteur de l'œil">
+   <p class="msg" id="eyeMsg" aria-live="polite"></p>
+   <label class="f">1) Valeur d'une graduation : <input type="text" id="gIn" inputmode="decimal" autocomplete="off"> mL</label>
+   <label class="f">2) Volume du liquide : <input type="text" id="vIn" inputmode="decimal" autocomplete="off"> mL</label>
+   <div class="row"><button class="b pri" id="eCheck" type="button">Vérifier</button><button class="b" id="eNew" type="button">Autre éprouvette</button></div>
+   <div class="msg" id="eMsg" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 3. VOLUME D'UN SOLIDE ===================== -->
+<section class="panel" id="p3" role="tabpanel" aria-labelledby="tab3" hidden>
+ <h2>Mesurer le volume d'un petit solide</h2>
+ <div class="row choice" id="solChoice" role="group" aria-label="Choix du solide"></div>
+ <div class="grid2">
+  <div><svg id="solSvg" viewBox="0 0 220 420" role="img" aria-label="Éprouvette graduée contenant de l'eau, dans laquelle on plonge un petit solide."></svg></div>
+  <div>
+   <p class="zoomlab"><strong>Vue de près</strong> de la surface de l'eau :</p>
+   <svg id="solZoom" viewBox="0 0 300 200" role="img" aria-label="Vue agrandie de la surface de l'eau et des graduations."></svg>
+   <div class="row"><button class="b pri" id="sDrop" type="button">Plonger le solide</button><button class="b" id="sNew" type="button">Recommencer</button></div>
+   <label class="f"><span>V<sub>1</sub> (avant) :</span> <input type="text" id="v1In" inputmode="decimal" autocomplete="off"> mL</label>
+   <label class="f"><span>V<sub>2</sub> (après) :</span> <input type="text" id="v2In" inputmode="decimal" autocomplete="off"> mL</label>
+   <label class="f">Volume du solide : <input type="text" id="vsIn" inputmode="decimal" autocomplete="off"> cm³</label>
+   <div class="row"><button class="b pri" id="sCheck" type="button">Vérifier</button></div>
+   <div class="msg" id="sMsg" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<div class="note">
+ <p><strong>À retenir :</strong> pour peser un liquide, on pose le récipient vide sur la balance et on fait la <strong>tare</strong> avant de verser. Pour lire un volume, l'œil est à l'horizontale de la surface libre et on lit le <strong>bas du ménisque</strong>.</p>
+ <p>Volume d'un solide : V<sub>solide</sub> = V<sub>2</sub> − V<sub>1</sub>. Méthode impossible pour un solide trop gros, qui flotte ou qui se dissout. Rappel : 1 mL = 1 cm³.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fr=(x,d=1)=>(+(+x).toFixed(d)).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const num=s=>parseFloat(String(s).replace(/\s/g,'').replace(',','.'));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const say=(el,txt,cls)=>{el.textContent=txt;el.className='msg '+(cls||'')};
+
+/* ---------- onglets ---------- */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$(x.getAttribute('aria-controls')).hidden=!on})}));
+
+/* =================== 1. BALANCE =================== */
+const B={on:false,becher:false,mBecher:0,tare:0,eau:0,cible:70,tareAvantEau:false};
+function balNouvelle(){Object.assign(B,{on:false,becher:false,tare:0,eau:0,tareAvantEau:false,mBecher:+(45+Math.random()*20).toFixed(1),cible:pick([25,40,50,70,85,100,120,150])});
+ $('balTask').textContent='Consigne : verse exactement '+B.cible+',0 g d\'eau dans le bécher.';say($('balMsg'),'');balDraw()}
+function affiche(){if(!B.on)return '';let m=(B.becher?B.mBecher:0)+B.eau-B.tare;if(m>500)return 'Err';if(Math.abs(m)<0.05)m=0;return (m<0?'−':'')+Math.abs(m).toFixed(1).replace('.',',')+' g'}
+function balDraw(){
+ const fill=Math.min(1,B.eau/160);let s='';
+ s+='<rect x="30" y="200" width="300" height="70" rx="14" fill="#dfe8ee" stroke="#26435a" stroke-width="3"/>';
+ s+='<rect x="70" y="186" width="220" height="16" rx="6" fill="#b9c9d4" stroke="#26435a" stroke-width="2"/>';
+ s+='<rect x="60" y="214" width="150" height="42" rx="6" fill="'+(B.on?'#d6e8c8':'#9aa7ad')+'" stroke="#26435a" stroke-width="2"/>';
+ s+='<text x="135" y="244" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-weight="700" font-size="24" fill="#15301a">'+affiche()+'</text>';
+ s+='<circle cx="245" cy="235" r="12" fill="'+(B.on?'#3ddc84':'#c8d1d6')+'" stroke="#26435a" stroke-width="2"/><text x="245" y="262" text-anchor="middle" font-size="10" fill="#26435a">ON</text>';
+ s+='<rect x="270" y="223" width="44" height="24" rx="5" fill="#f3c34a" stroke="#26435a" stroke-width="2"/><text x="292" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="#26435a">TARE</text>';
+ if(B.becher){const x=130,w=100,yb=184,h=120;
+  if(B.eau>0){const hh=Math.max(3,(h-10)*fill);s+='<rect x="'+(x+4)+'" y="'+(yb-hh)+'" width="'+(w-8)+'" height="'+hh+'" fill="#8fd3f0" opacity=".9"/>'}
+  s+='<path d="M'+(x-4)+' '+(yb-h)+' L'+x+' '+(yb-h+6)+' V'+(yb-2)+' Q'+x+' '+yb+' '+(x+4)+' '+yb+' H'+(x+w-4)+' Q'+(x+w)+' '+yb+' '+(x+w)+' '+(yb-2)+' V'+(yb-h)+'" fill="none" stroke="#5f8fa3" stroke-width="3"/>';
+  s+='<text x="'+(x+w/2)+'" y="'+(yb-h-8)+'" text-anchor="middle" font-size="12" fill="#53697c">bécher</text>'}
+ $('balSvg').innerHTML=s;
+ const st=[...$('balSteps').children];st[0].className=B.on?'done':'';st[1].className=B.becher?'done':'';st[2].className=B.tareAvantEau?'done':'';st[3].className=B.eau>0?'done':'';
+}
+$('bOn').onclick=()=>{B.on=!B.on;if(!B.on){B.tare=0}say($('balMsg'),B.on?'La balance est allumée : elle affiche 0,0 g.':'Balance éteinte.','info');balDraw()};
+$('bPose').onclick=()=>{if(B.becher)return say($('balMsg'),'Le bécher est déjà sur le plateau.','info');B.becher=true;say($('balMsg'),B.on?'Le bécher vide est posé : la balance affiche sa masse.':'Le bécher est posé, mais la balance est éteinte !',B.on?'info':'ko');balDraw()};
+$('bTare').onclick=()=>{if(!B.on)return say($('balMsg'),'Allume d\'abord la balance.','ko');B.tare=(B.becher?B.mBecher:0)+B.eau;if(B.becher&&B.eau===0)B.tareAvantEau=true;
+ say($('balMsg'),B.becher&&B.eau===0?'Tare faite : la balance affiche 0,0 g, la masse du bécher n\'est plus comptée.':(B.eau>0?'Attention : tu as fait la tare avec de l\'eau dans le bécher. Cette eau ne sera plus comptée !':'Tare faite.'),B.eau>0?'ko':'ok');balDraw()};
+$('bVerse').onclick=()=>{if(!B.becher)return say($('balMsg'),'Pose d\'abord le bécher sur le plateau.','ko');B.eau=+(B.eau+2+Math.random()*4).toFixed(1);depasse();balDraw()};
+$('bPip').onclick=()=>{if(!B.becher)return say($('balMsg'),'Pose d\'abord le bécher sur le plateau.','ko');B.eau=+(B.eau+0.1).toFixed(1);depasse();balDraw()};
+function depasse(){if(B.tareAvantEau&&B.eau>B.cible+0.05)say($('balMsg'),'Tu as dépassé '+B.cible+' g ! Vide le bécher et recommence, en versant plus doucement près du but (pipette).','ko');else say($('balMsg'),'')}
+$('bVide').onclick=()=>{B.eau=0;say($('balMsg'),'Bécher vidé.','info');balDraw()};
+$('bCheck').onclick=()=>{
+ if(!B.on||!B.becher)return say($('balMsg'),'L\'expérience n\'est pas terminée : allume la balance et pose le bécher.','ko');
+ if(!B.tareAvantEau)return say($('balMsg'),'Il fallait faire la tare avec le bécher vide avant de verser : la balance affiche la masse du bécher + celle de l\'eau, pas seulement l\'eau.','ko');
+ const m=+(B.eau).toFixed(1);
+ if(Math.abs(m-B.cible)<0.05)say($('balMsg'),'Bravo ! Le bécher contient exactement '+B.cible+',0 g d\'eau. La tare t\'a évité de soustraire la masse du bécher ('+fr(B.mBecher)+' g).','ok');
+ else if(m<B.cible)say($('balMsg'),'Pas encore : il manque '+fr(B.cible-m)+' g. Complète avec la pipette.','ko');
+ else say($('balMsg'),'Trop : il y a '+fr(m-B.cible)+' g en trop. Vide le bécher et recommence.','ko');
+};
+$('bNew').onclick=balNouvelle;
+balNouvelle();
+
+/* =================== éprouvettes (parties 2 et 3) =================== */
+/* graduation g, étiquette tous les L mL, contenance max */
+const CFG=[{max:100,g:1,L:10},{max:100,g:2,L:10},{max:50,g:1,L:5},{max:250,g:5,L:50},{max:10,g:0.2,L:1},{max:200,g:2,L:20}];
+const Y0=380,Y1=40,X0=70,XW=56;
+const yOf=(c,v)=>Y0-(Y0-Y1)*v/c.max;
+function cylindre(c,vol,opt={}){
+ const yl=yOf(c,vol),men=4;let s='';
+ s+='<rect x="'+(X0-22)+'" y="'+(Y0+18)+'" width="'+(XW+44)+'" height="10" rx="4" fill="#9fb4c2"/>';
+ s+='<path d="M'+X0+' '+(Y0+18)+' L'+X0+' '+(Y1-14)+' M'+(X0+XW)+' '+(Y1-14)+' L'+(X0+XW)+' '+(Y0+18)+'" stroke="#5f8fa3" stroke-width="3" fill="none"/>';
+ s+='<path d="M'+X0+' '+(Y0+18)+' H'+(X0+XW)+'" stroke="#5f8fa3" stroke-width="3"/>';
+ /* liquide avec ménisque (bords relevés, bas du ménisque au niveau du volume) */
+ s+='<path d="M'+(X0+1.5)+' '+(yl-men)+' Q'+(X0+XW/2)+' '+(yl+men)+' '+(X0+XW-1.5)+' '+(yl-men)+' V'+(Y0+16.5)+' H'+(X0+1.5)+' Z" fill="#8fd3f0" opacity=".85"/>';
+ s+='<path d="M'+(X0+1.5)+' '+(yl-men)+' Q'+(X0+XW/2)+' '+(yl+men)+' '+(X0+XW-1.5)+' '+(yl-men)+'" fill="none" stroke="#2f8fb0" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+ if(opt.solide)s+=opt.solide;
+ /* graduations */
+ const n=Math.round(c.max/c.g);
+ for(let i=0;i<=n;i++){const v=i*c.g,y=yOf(c,v),q=v/c.L,lab=Math.abs(q-Math.round(q))<1e-6,half=Math.abs(c.L/2/c.g-Math.round(c.L/2/c.g))<1e-6,mid=!lab&&half&&Math.abs(2*q-Math.round(2*q))<1e-6;
+  const len=lab?24:mid?16:9;s+='<line x1="'+X0+'" y1="'+y+'" x2="'+(X0+len)+'" y2="'+y+'" stroke="#26435a" stroke-width="'+(lab?1.4:0.9)+'" vector-effect="non-scaling-stroke"/>';
+  if(lab)s+='<text x="'+(X0+XW+6)+'" y="'+(y+4)+'" font-size="11" fill="#26435a">'+fr(v,1)+'</text>';}
+ s+='<text x="'+(X0+XW/2)+'" y="'+(Y1-20)+'" text-anchor="middle" font-size="11" fill="#53697c">mL</text>';
+ return s;
+}
+function zoomBox(c,vol){const yl=yOf(c,vol);return '<rect x="'+(X0-10)+'" y="'+(yl-40)+'" width="120" height="80" fill="none" stroke="#3b7dd8" stroke-width="1.5" stroke-dasharray="4 3"/>'}
+function zoomSVG(svg,c,vol,eye,opt={}){
+ const yl=yOf(c,vol);
+ /* vue agrandie (×2,5) : le même dessin, recadré autour du niveau du liquide */
+ const vbx=X0-10,vbw=120,vbh=80,vby=yl-vbh/2,k=300/vbw;
+ let s='<rect width="300" height="200" fill="#f4faf9"/><svg x="0" y="0" width="300" height="200" viewBox="'+vbx+' '+vby+' '+vbw+' '+vbh+'">'+cylindre(c,vol,opt)+'</svg>';
+ if(eye!==undefined){
+  const ey=100-eye*26,xm=(X0+XW/2-vbx)*k; /* le bas du ménisque est au centre vertical (y = 100) */
+  s+='<text x="282" y="'+(ey+9)+'" text-anchor="middle" font-size="24">👁</text>';
+  s+='<line x1="266" y1="'+ey+'" x2="'+xm+'" y2="100" stroke="'+(eye===0?'#1d6b3d':'#c75146')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+ }
+ svg.innerHTML=s;
+}
+
+/* =================== 2. VOLUME D'UN LIQUIDE =================== */
+let E;
+function eNouvelle(){const c=pick(CFG);const n=Math.round(c.max/c.g);const i=Math.round(n*(0.25+Math.random()*0.6));
+ E={c,vol:+(i*c.g).toFixed(2)};$('gIn').value='';$('vIn').value='';say($('eMsg'),'');$('eye').value=2;eDraw()}
+function eDraw(){const eye=+$('eye').value;
+ $('eprSvg').innerHTML=cylindre(E.c,E.vol)+zoomBox(E.c,E.vol);
+ zoomSVG($('eprZoom'),E.c,E.vol,eye);
+ say($('eyeMsg'),eye===0?'Œil à l\'horizontale de la surface libre : tu peux lire le bas du ménisque.':(eye>0?'Œil trop haut : ta lecture serait faussée.':'Œil trop bas : ta lecture serait faussée.'),eye===0?'ok':'ko');}
+$('eye').oninput=eDraw;
+$('eCheck').onclick=()=>{const g=num($('gIn').value),v=num($('vIn').value),c=E.c;let t=[];
+ const gOk=Math.abs(g-c.g)<1e-6,vOk=Math.abs(v-E.vol)<c.g*0.26;
+ t.push(gOk?'Graduation : juste ('+fr(c.g,1)+' mL).':'Graduation : il y a '+Math.round(c.L/c.g)+' intervalles entre deux nombres qui diffèrent de '+fr(c.L,1)+' mL, donc une graduation vaut '+fr(c.L,1)+' ÷ '+Math.round(c.L/c.g)+' = '+fr(c.g,1)+' mL.');
+ t.push(vOk?'Volume : juste, '+fr(E.vol,1)+' mL.':'Volume : la bonne lecture (bas du ménisque) est '+fr(E.vol,1)+' mL.');
+ if(+$('eye').value!==0)t.push('Pense aussi à placer ton œil à l\'horizontale !');
+ say($('eMsg'),t.join(' '),gOk&&vOk?'ok':'ko')};
+$('eNew').onclick=eNouvelle;
+eNouvelle();
+
+/* =================== 3. VOLUME D'UN SOLIDE =================== */
+const SOL=[{nom:"Bille de verre",v:4,forme:"bille",col:"#9fd8e6"},{nom:"Écrou en acier",v:6,forme:"ecrou",col:"#9fb4c2"},{nom:"Petit caillou",v:12,forme:"caillou",col:"#a08c7a"},{nom:"Figurine",v:18,forme:"figurine",col:"#e77b66"},{nom:"Bouchon en liège",v:9,forme:"bouchon",col:"#c89b3c",flotte:true}];
+let S={sol:SOL[0],c:{max:100,g:1,L:10},v1:50,plonge:false,anim:0};
+function solShape(s,x,y){const k=s.v**(1/3)*5.2;
+ if(s.forme==="bille")return '<circle cx="'+x+'" cy="'+(y-k)+'" r="'+k+'" fill="'+s.col+'" stroke="#26435a" stroke-width="1.2"/>';
+ if(s.forme==="ecrou"){let p=[];for(let i=0;i<6;i++){const a=Math.PI/3*i;p.push((x+k*1.15*Math.cos(a)).toFixed(1)+','+(y-k+k*1.15*Math.sin(a)).toFixed(1))}return '<polygon points="'+p.join(' ')+'" fill="'+s.col+'" stroke="#26435a" stroke-width="1.2"/><circle cx="'+x+'" cy="'+(y-k)+'" r="'+(k*.45)+'" fill="#8fd3f0" stroke="#26435a" stroke-width="1"/>'}
+ if(s.forme==="caillou")return '<path d="M'+(x-k*1.2)+' '+y+' Q'+(x-k*1.3)+' '+(y-k*1.6)+' '+x+' '+(y-k*1.7)+' Q'+(x+k*1.4)+' '+(y-k*1.4)+' '+(x+k*1.2)+' '+y+' Z" fill="'+s.col+'" stroke="#26435a" stroke-width="1.2"/>';
+ if(s.forme==="figurine")return '<rect x="'+(x-k*.6)+'" y="'+(y-k*1.6)+'" width="'+(k*1.2)+'" height="'+(k*1.6)+'" rx="'+(k*.3)+'" fill="'+s.col+'" stroke="#26435a" stroke-width="1.2"/><circle cx="'+x+'" cy="'+(y-k*2)+'" r="'+(k*.5)+'" fill="'+s.col+'" stroke="#26435a" stroke-width="1.2"/>';
+ return '<rect x="'+(x-k*.7)+'" y="'+(y-k*1.3)+'" width="'+(k*1.4)+'" height="'+(k*1.3)+'" rx="3" fill="'+s.col+'" stroke="#26435a" stroke-width="1.2"/>';}
+function solNouvelle(sol){S.sol=sol||S.sol;S.c=pick([{max:100,g:1,L:10},{max:100,g:2,L:10},{max:50,g:1,L:5}]);
+ const vmax=S.c.max-S.sol.v-S.c.max*0.12;const n=Math.round((S.c.max*0.3+Math.random()*(vmax-S.c.max*0.3))/S.c.g);S.v1=+(n*S.c.g).toFixed(1);
+ S.plonge=false;S.anim=0;['v1In','v2In','vsIn'].forEach(i=>$(i).value='');say($('sMsg'),'');$('sDrop').disabled=false;
+ document.querySelectorAll('#solChoice button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===S.sol.nom));solDraw()}
+function niveau(){const s=S.sol;if(s.flotte)return S.v1+S.anim*s.v*0.25;return S.v1+S.anim*s.v}
+function solDraw(){const vol=niveau(),s=S.sol;let y;
+ if(!S.plonge)y=Y1-30;else if(s.flotte)y=yOf(S.c,vol)+6;else y=Y1-30+S.anim*((Y0+15)-(Y1-30));
+ const sh=solShape(s,X0+XW/2,y);
+ $('solSvg').innerHTML=cylindre(S.c,vol,{solide:sh})+zoomBox(S.c,vol);
+ zoomSVG($('solZoom'),S.c,vol,0,{solide:sh})}
+$('sDrop').onclick=()=>{if(S.plonge)return;S.plonge=true;$('sDrop').disabled=true;let t0=performance.now();
+ (function f(now){S.anim=Math.min(1,(now-t0)/1200);solDraw();if(S.anim<1)requestAnimationFrame(f);
+  else if(S.sol.flotte)say($('sMsg'),'Le bouchon en liège flotte : il n\'est pas entièrement dans l\'eau, donc la méthode de l\'éprouvette ne permet pas de mesurer son volume.','ko');
+  else say($('sMsg'),'Le solide est au fond. Lis le nouveau volume V2.','info')})(t0)};
+$('sCheck').onclick=()=>{if(S.sol.flotte)return say($('sMsg'),'Choisis un solide qui coule : la méthode ne fonctionne pas pour un objet qui flotte.','ko');
+ if(!S.plonge)return say($('sMsg'),'Lis V1, puis plonge le solide pour lire V2.','info');
+ const v1=num($('v1In').value),v2=num($('v2In').value),vs=num($('vsIn').value),V2=+(S.v1+S.sol.v).toFixed(1),tol=S.c.g*0.26;
+ const a=Math.abs(v1-S.v1)<tol,b=Math.abs(v2-V2)<tol,c=Math.abs(vs-S.sol.v)<tol;
+ if(a&&b&&c)return say($('sMsg'),'Bravo ! V = V2 − V1 = '+fr(V2)+' − '+fr(S.v1)+' = '+fr(S.sol.v)+' mL, soit '+fr(S.sol.v)+' cm³.','ok');
+ say($('sMsg'),[a?'V1 juste.':'V1 : relis le bas du ménisque avant de plonger le solide (réponse : '+fr(S.v1)+' mL).',b?'V2 juste.':'V2 : relis le niveau après avoir plongé le solide (réponse : '+fr(V2)+' mL).',c?'Volume juste.':'Volume du solide : V = V2 − V1 = '+fr(V2)+' − '+fr(S.v1)+' = '+fr(S.sol.v)+' cm³ (1 mL = 1 cm³).'].join(' '),'ko')};
+$('sNew').onclick=()=>solNouvelle();
+SOL.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s.nom;b.setAttribute('aria-pressed','false');b.onclick=()=>solNouvelle(s);$('solChoice').appendChild(b)});
+solNouvelle(SOL[0]);
+</script>
+</main></body></html>

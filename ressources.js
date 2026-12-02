@@ -88,6 +88,23 @@ const RESSOURCES = [
   },
 
   {
+    niveau: "6e",
+    type: "cours",
+    code: "B1",
+    titre: "Masse et volume",
+    description: "Chapitre B1 : la masse et le volume, leurs unités, comment les mesurer (balance et tare, éprouvette graduée) et la masse volumique.",
+    motsCles: "cours masse volume balance tare éprouvette graduée ménisque litre millilitre cm3 gramme kilogramme masse volumique proportionnalité simulation",
+    liens: {
+      pdf: "pdf/B1-masse-et-volume-6e.pdf",
+      carte: "interactif/B1-carte-mentale-masse-et-volume-6e.html",
+      activite: "interactif/B1-activite-masse-et-volume-6e.html",
+      quiz: "interactif/B1-quiz-masse-et-volume-6e.html",
+      exercices: "interactif/B1-exercices-masse-et-volume-6e.html",
+      simulation: "interactif/B1-simulation-mesures-masse-volume-6e.html"
+    }
+  },
+
+  {
     niveau: "4e",
     type: "cours",
     code: "E1",
