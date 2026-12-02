@@ -2,35 +2,35 @@
   <title>Physique-Chimie · Espace pédagogique</title>
   <defs>
     <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4cc3bd"/>
-      <stop offset=".55" stop-color="#1f8a92"/>
-      <stop offset="1" stop-color="#1b5f7a"/>
+      <stop offset="0" stop-color="#f1eafe"/>
+      <stop offset=".55" stop-color="#ddd0fa"/>
+      <stop offset="1" stop-color="#c9b6f2"/>
     </linearGradient>
     <radialGradient id="halo" cx=".5" cy=".42" r=".6">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".45"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="noyau" cx=".36" cy=".3" r=".8">
-      <stop offset="0" stop-color="#fff1ec"/>
-      <stop offset=".35" stop-color="#ff9a82"/>
-      <stop offset="1" stop-color="#d9432e"/>
+      <stop offset="0" stop-color="#ffd1ea"/>
+      <stop offset=".35" stop-color="#ff4fa6"/>
+      <stop offset="1" stop-color="#e0127a"/>
     </radialGradient>
     <radialGradient id="electron" cx=".35" cy=".3" r=".8">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#bff3ee"/>
+      <stop offset="0" stop-color="#d8e6ff"/>
+      <stop offset="1" stop-color="#5b8ef5"/>
     </radialGradient>
   </defs>
   <!-- fond : carré arrondi -->
   <rect width="512" height="512" rx="114" fill="url(#fond)"/>
   <rect width="512" height="512" rx="114" fill="url(#halo)"/>
   <!-- orbites -->
-  <g fill="none" stroke="#ffffff" stroke-width="22" stroke-opacity=".95" transform="translate(256 256)">
+  <g fill="none" stroke="#2f62d6" stroke-width="22" stroke-opacity=".95" transform="translate(256 256)">
     <ellipse rx="176" ry="66"/>
     <ellipse rx="176" ry="66" transform="rotate(60)"/>
     <ellipse rx="176" ry="66" transform="rotate(-60)"/>
   </g>
   <!-- électrons -->
-  <g fill="url(#electron)" stroke="#1b5f7a" stroke-opacity=".25" stroke-width="3">
+  <g fill="url(#electron)" stroke="#2f62d6" stroke-opacity=".6" stroke-width="4">
     <circle cx="432" cy="256" r="22"/>
     <circle cx="168" cy="103.6" r="22"/>
     <circle cx="168" cy="408.4" r="22"/>
