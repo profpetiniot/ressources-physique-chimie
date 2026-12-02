@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activité — Les molécules | 4e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.order-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.order-list li{display:flex;gap:8px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.93rem}
+.order-list li span{flex:1}
+.order-list li.ok{background:var(--good-bg);border-color:var(--good)}
+.order-list li.ko{background:var(--bad-bg);border-color:var(--bad)}
+.mini{font:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;font-size:.93rem}
+.chain .conv{background:var(--box-bg);border-radius:8px;padding:8px 12px;font-weight:600;font-family:'Space Grotesk',sans-serif}
+.chain select{font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+.chain select.ok{border-color:var(--good);background:var(--good-bg)}
+.chain select.ko{border-color:var(--bad);background:var(--bad-bg)}
+.chain .arr{color:var(--muted);font-weight:700}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.calc input{font:inherit;width:140px;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+.qtext{font-weight:600;margin:6px 0}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;font-size:.9rem}
+.bar .track{background:var(--paper);border-radius:6px;height:22px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px;background:var(--bc,var(--teal))}
+.bar b{text-align:right;font-family:'Space Grotesk',sans-serif}
+.sliders{display:grid;gap:10px;margin:10px 0}
+.sliders label{font-weight:600;font-size:.93rem}
+.sliders input{width:100%;accent-color:var(--sel-bd)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--teal-bg);border-radius:8px;padding:10px 12px;font-size:.9rem}
+.readout strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.15rem}
+@media(max-width:560px){.bar{grid-template-columns:96px 1fr 46px}}
+.schema-box{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.schema-box svg{width:240px;max-width:100%;height:auto;background:#fff;border:2px solid var(--line);border-radius:10px}
+.schema-q{flex:1;min-width:220px}
+.schema-q label{display:block;font-weight:600;margin:6px 0 4px}
+.schema-q select{font:inherit;padding:7px 9px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.schema-q select.ok{border-color:var(--good);background:var(--good-bg)}
+.schema-q select.ko{border-color:var(--bad);background:var(--bad-bg)}
+</style>
+<link rel="icon" href="../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/icons/apple-touch-icon.png?v=3">
+<link rel="manifest" href="../site.webmanifest?v=3">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=3" color="#2f62d6">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../classe-4e.html#ressources">← Retour aux ressources de 4e</a>
+  <span class="tag">Chapitre C1 · 4e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Activité interactive</p>
+  <h1>Les molécules</h1>
+  <p>Relie l'organisation des molécules aux états, distingue corps purs et mélanges, lis des schémas et vérifie que la masse se conserve.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="bench">
+    <h2>1. Quel état ?</h2>
+    <p class="instructions">Clique sur une étiquette, puis sur l'état qui correspond.</p>
+    <div id="tri1"></div>
+  </section>
+
+  <section class="bench">
+    <h2>2. Corps pur ou mélange ?</h2>
+    <p class="instructions">Un corps pur ne contient qu'une seule sorte de molécule ; un mélange en contient plusieurs.</p>
+    <div id="tri2"></div>
+  </section>
+
+  <section class="bench">
+    <h2>3. Lire un schéma de molécules</h2>
+    <p class="instructions">Observe le schéma (chaque boule représente une molécule), puis réponds aux deux questions.</p>
+    <div class="schema-box"><svg id="schema" viewBox="0 0 240 180" role="img" aria-label="Schéma de molécules dans un récipient"></svg>
+    <div class="schema-q">
+      <label for="qEtat">État physique :</label><select id="qEtat"><option value="">— choisir —</option><option value="solide">Solide</option><option value="liquide">Liquide</option><option value="gaz">Gaz</option></select>
+      <label for="qPur">Nature :</label><select id="qPur"><option value="">— choisir —</option><option value="pur">Corps pur</option><option value="melange">Mélange</option></select>
+      <div class="calc"><button class="btn" type="button" id="sCheck">Vérifier</button><button class="btn ghost" type="button" id="sNext">Autre schéma</button></div>
+      <p class="score" id="sScore"></p>
+    </div></div>
+    <div class="feedback-msg" id="sMsg"></div>
+  </section>
+
+  <section class="bench">
+    <h2>4. Conversions de longueurs</h2>
+    <p class="instructions">Rappel : 1 m = 1 000 mm ; 1 mm = 1 000 µm ; 1 µm = 1 000 nm.</p>
+    <div id="calc1"></div>
+  </section>
+
+  <section class="bench">
+    <h2>5. La masse se conserve</h2>
+    <p class="instructions">Lors d'un changement d'état ou d'une dissolution, le nombre de molécules ne change pas : la masse se conserve.</p>
+    <div id="calc2"></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — activité d'entraînement, pas un contrôle noté.</footer>
+
+<script>
+/* ---------- outils communs de la page ---------- */
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);}
+function fb(el,ok,txt){el.textContent=txt;el.className='feedback-msg show '+(ok?'good':'bad');}
+/* tri : cliquer une étiquette puis la zone */
+function tri(root,items,zones){
+  root.innerHTML='<div class="chip-bank"></div><div class="zones">'+zones.map(z=>'<div class="zone" data-zone="'+z.id+'" style="--zone-c:'+z.c+';--zone-bg:'+z.bg+'"><h4>'+z.label+'</h4><div class="placed-list"></div></div>').join('')+'</div><div class="score-row"><span class="score"></span><button class="btn ghost" type="button">Recommencer</button></div><div class="feedback-msg"></div>';
+  const bank=root.querySelector('.chip-bank'),zoneEls=[...root.querySelectorAll('.zone')],scoreEl=root.querySelector('.score'),fbEl=root.querySelector('.feedback-msg');
+  let list=shuffle(items.map(i=>({...i}))),sel=null,ok=0;
+  function render(){bank.innerHTML='';list.forEach(it=>{if(it.placed)return;const c=document.createElement('button');c.type='button';c.className='chip'+(sel===it?' selected':'');c.textContent=it.label;c.onclick=()=>{sel=sel===it?null:it;render();};bank.appendChild(c);});}
+  function score(){scoreEl.textContent='Score : '+ok+' / '+list.length;if(ok===list.length)fb(fbEl,true,'Bravo, tout est bien classé !');}
+  zoneEls.forEach(z=>z.onclick=()=>{if(!sel)return;const good=sel.zone===z.dataset.zone;z.classList.add(good?'flash-good':'flash-bad');setTimeout(()=>z.classList.remove('flash-good','flash-bad'),500);
+    if(good){sel.placed=true;ok++;const t=document.createElement('span');t.className='placed-chip';t.textContent=sel.label;z.querySelector('.placed-list').appendChild(t);fbEl.className='feedback-msg';if(sel.why)fb(fbEl,true,sel.label+' : '+sel.why);score();}
+    else fb(fbEl,false,'Pas tout à fait : réessaie avec « '+sel.label+' ».'+(sel.hint?' '+sel.hint:''));
+    sel=null;render();});
+  root.querySelector('.score-row .btn').onclick=()=>{list=shuffle(items.map(i=>({...i})));ok=0;sel=null;zoneEls.forEach(z=>z.querySelector('.placed-list').innerHTML='');fbEl.className='feedback-msg';score();render();};
+  score();render();
+}
+/* remettre dans l'ordre */
+function ordre(root,steps){
+  root.innerHTML='<ul class="order-list"></ul><div class="score-row"><button class="btn" type="button">Vérifier</button><button class="btn ghost" type="button">Mélanger</button></div><div class="feedback-msg"></div>';
+  const ul=root.querySelector('ul'),[chk,mix]=root.querySelectorAll('.score-row .btn'),fbEl=root.querySelector('.feedback-msg');let o;
+  function draw(state){ul.innerHTML='';o.forEach((idx,pos)=>{const li=document.createElement('li');if(state)li.className=idx===pos?'ok':'ko';const s=document.createElement('span');s.textContent=steps[idx];li.appendChild(s);
+    [['↑',-1,'Monter'],['↓',1,'Descendre']].forEach(([t,d,l])=>{const b=document.createElement('button');b.type='button';b.className='mini';b.textContent=t;b.setAttribute('aria-label',l);b.disabled=pos+d<0||pos+d>=o.length;b.onclick=()=>{[o[pos],o[pos+d]]=[o[pos+d],o[pos]];fbEl.className='feedback-msg';draw();};li.appendChild(b);});ul.appendChild(li);});}
+  function melange(){do{o=shuffle(steps.map((_,i)=>i));}while(o.every((v,i)=>v===i));fbEl.className='feedback-msg';draw();}
+  chk.onclick=()=>{const n=o.filter((v,i)=>v===i).length;draw(true);if(n===steps.length)fb(fbEl,true,'Bravo, tout est dans le bon ordre !');else fb(fbEl,false,n+' étape(s) bien placée(s) sur '+steps.length+'. Corrige les lignes en rouge.');};
+  mix.onclick=melange;melange();
+}
+/* chaîne énergétique à compléter : parts = texte fixe ou {ans, opts} */
+function chaine(root,chains){
+  root.innerHTML=chains.map((c,ci)=>'<p class="qtext">'+c.titre+'</p><div class="chain">'+c.parts.map((p,pi)=>typeof p==='string'?((p==='→'||p==='+')?'<span class="arr">'+p+'</span>':p.startsWith('<em>')?'<span>'+p+'</span>':'<span class="conv">'+p+'</span>'):'<select data-c="'+ci+'" data-p="'+pi+'" aria-label="Choisir une énergie"><option value="">— choisir —</option>'+p.opts.map(x=>'<option>'+x+'</option>').join('')+'</select>').join('')+'</div>').join('')+'<div class="score-row"><button class="btn" type="button">Vérifier</button></div><div class="feedback-msg"></div>';
+  const fbEl=root.querySelector('.feedback-msg');
+  root.querySelector('.score-row .btn').onclick=()=>{let ok=0,n=0;root.querySelectorAll('select').forEach(s=>{n++;const good=s.value===chains[s.dataset.c].parts[s.dataset.p].ans;if(good)ok++;s.className=good?'ok':'ko';});
+    if(ok===n)fb(fbEl,true,'Bravo, les chaînes énergétiques sont correctes !');else fb(fbEl,false,ok+' bonne(s) réponse(s) sur '+n+'. Corrige les cases en rouge.');};
+}
+/* barres horizontales */
+function barres(root,data,unit){root.innerHTML='<div class="bars">'+data.map(d=>'<div class="bar"><span>'+d[0]+'</span><div class="track"><div class="fill" style="width:'+d[1]+'%;--bc:'+d[2]+'"></div></div><b>'+d[1]+' '+unit+'</b></div>').join('')+'</div>';}
+/* générateur de calculs */
+function calculs(root,gen,tol){
+  root.innerHTML='<p class="qtext"></p><div class="calc"><input inputmode="decimal" autocomplete="off" aria-label="Ta réponse" placeholder="ta réponse"><span class="u"></span><button class="btn" type="button">Vérifier</button><button class="btn ghost" type="button">Autre calcul</button></div><p class="score"></p><div class="feedback-msg"></div>';
+  const q=root.querySelector('.qtext'),inp=root.querySelector('input'),u=root.querySelector('.u'),[chk,nx]=root.querySelectorAll('.calc .btn'),sc=root.querySelector('.score'),fbEl=root.querySelector('.feedback-msg');let cur,n=0,g=0;
+  function next(){cur=gen();q.textContent=cur.q;u.textContent=cur.u;inp.value='';fbEl.className='feedback-msg';}
+  chk.onclick=()=>{const v=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));if(isNaN(v)){fb(fbEl,false,'Écris un nombre.');return;}n++;
+    const good=Math.abs(v-cur.a)<=Math.max(tol*Math.abs(cur.a),1e-9);if(good)g++;fb(fbEl,good,(good?'Exact ! ':'Pas tout à fait. ')+cur.e);sc.textContent='Score : '+g+' / '+n;};
+  nx.onclick=next;inp.onkeydown=e=>{if(e.key==='Enter')chk.click();};next();
+}
+const fr=(x,d=2)=>(+(+x).toFixed(d)).toLocaleString('fr-FR',{maximumFractionDigits:d});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+tri(document.getElementById('tri1'),[{"label": "Molécules compactes et ordonnées", "zone": "0"}, {"label": "Molécules très liées entre elles", "zone": "0"}, {"label": "Garde sa forme propre", "zone": "0"}, {"label": "Molécules compactes mais désordonnées", "zone": "1"}, {"label": "Molécules peu liées entre elles", "zone": "1"}, {"label": "Possède une surface libre", "zone": "1"}, {"label": "Molécules dispersées", "zone": "2"}, {"label": "Molécules pas du tout liées", "zone": "2"}, {"label": "Beaucoup de vide entre les molécules", "zone": "2"}],[{"id": "0", "label": "Solide", "c": "#607d8b", "bg": "#e7ebed"}, {"id": "1", "label": "Liquide", "c": "#2f8f7a", "bg": "#e3f1ee"}, {"id": "2", "label": "Gaz", "c": "#c75146", "bg": "#fbe8e5"}]);
+tri(document.getElementById('tri2'),[{"label": "Eau distillée", "zone": "0"}, {"label": "Dioxygène", "zone": "0"}, {"label": "Dioxyde de carbone", "zone": "0"}, {"label": "Éthanol (alcool pur)", "zone": "0"}, {"label": "Sucre (saccharose)", "zone": "0"}, {"label": "Eau sucrée", "zone": "1", "why": "molécules d'eau + molécules de sucre"}, {"label": "Eau salée", "zone": "1"}, {"label": "Air", "zone": "1", "why": "plusieurs gaz différents (diazote, dioxygène…)"}, {"label": "Jus d'orange", "zone": "1"}, {"label": "Eau du robinet", "zone": "1", "why": "elle contient aussi des substances dissoutes"}],[{"id": "0", "label": "Corps pur", "c": "#3b7dd8", "bg": "#e2ecfa"}, {"id": "1", "label": "Mélange", "c": "#c89b3c", "bg": "#f8f0dc"}]);
+/* ---- schémas de molécules ---- */
+(function(){
+ const svg=document.getElementById('schema'),R=8.5;let cur,n=0,g=0;
+ const COUL=['#3b7dd8','#e0127a'];
+ function dessin(etat,pur){
+  const pts=[];const W=240,H=180,bas=170,gauche=12,droite=228;
+  if(etat==='solide'){for(let r=0;r<5;r++)for(let c=0;c<7;c++)pts.push([66+c*18,bas-R-r*18])}
+  else if(etat==='liquide'){for(let r=0;r<3;r++)for(let c=0;c<12;c++)pts.push([gauche+R+c*18+(Math.random()-.5)*5+(r%2)*6,bas-R-r*16+(Math.random()-.5)*4]);
+   for(let i=pts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pts[i],pts[j]]=[pts[j],pts[i]]}}
+  else{let essais=0;while(pts.length<12&&essais++<3000){const p=[gauche+R+Math.random()*(droite-gauche-2*R),14+R+Math.random()*(bas-14-2*R)];if(pts.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>2.8*R))pts.push(p)}}
+  let s='<rect x="6" y="6" width="228" height="170" rx="6" fill="#f4faf9" stroke="#9fb4c2" stroke-width="2"/>';
+  if(etat==='liquide')s+='<line x1="10" y1="'+(bas-3*16-2)+'" x2="230" y2="'+(bas-3*16-2)+'" stroke="#9fb4c2" stroke-dasharray="4 4"/>';
+  pts.forEach((p,i)=>{const c=pur?COUL[0]:COUL[(i%3===0)?1:0];s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(pur||i%3?R:R*0.8)+'" fill="'+c+'" stroke="#26435a" stroke-width="1"/>'});
+  svg.innerHTML=s;
+ }
+ function next(){cur={etat:pick(['solide','liquide','gaz']),pur:Math.random()<.5};
+  /* un solide « mélange » n'est pas représenté de façon ordonnée simple : on garde les mélanges liquides ou gazeux */
+  if(cur.etat==='solide')cur.pur=true;
+  dessin(cur.etat,cur.pur);['qEtat','qPur'].forEach(i=>{const e=document.getElementById(i);e.value='';e.className=''});document.getElementById('sMsg').className='feedback-msg'}
+ document.getElementById('sCheck').onclick=()=>{const e=document.getElementById('qEtat'),p=document.getElementById('qPur');
+  if(!e.value||!p.value){fb(document.getElementById('sMsg'),false,'Réponds aux deux questions.');return}
+  const okE=e.value===cur.etat,okP=(p.value==='pur')===cur.pur;e.className=okE?'ok':'ko';p.className=okP?'ok':'ko';n++;if(okE&&okP)g++;
+  const ex={solide:'molécules compactes et ordonnées',liquide:'molécules compactes mais désordonnées',gaz:'molécules dispersées et désordonnées'}[cur.etat];
+  fb(document.getElementById('sMsg'),okE&&okP,(okE&&okP?'Exact ! ':'Pas tout à fait. ')+'C\'est l\'état '+cur.etat+' ('+ex+'), et '+(cur.pur?'un corps pur (une seule sorte de molécule).':'un mélange (deux sortes de molécules).'));
+  document.getElementById('sScore').textContent='Score : '+g+' / '+n};
+ document.getElementById('sNext').onclick=next;next();
+})();
+/* ---- conversions ---- */
+const P={"m":0,"mm":-3,"µm":-6,"nm":-9};
+calculs(document.getElementById('calc1'),()=>{let a,b;do{a=pick(Object.keys(P));b=pick(Object.keys(P))}while(a===b);
+ const v=pick([0.4,1.5,2,7.4,15.3,25,54,120,400,7400,0.054,0.08,3]);const r=+(v*Math.pow(10,P[a]-P[b])).toPrecision(10);
+ return {q:"Convertis "+fr(v,4)+" "+a+" en "+b+".",a:r,u:b,e:fr(v,4)+" "+a+" = "+r.toLocaleString('fr-FR',{maximumFractionDigits:12})+" "+b+"."}},1e-9);
+/* ---- conservation de la masse ---- */
+calculs(document.getElementById('calc2'),()=>{const k=Math.floor(Math.random()*3);
+ if(k===0){const m=pick([20,35,50,80,120]);return {q:"On fait fondre "+m+" g de glace. Quelle masse d'eau liquide obtient-on (en g) ?",a:m,u:"g",e:"Changement d'état : le nombre de molécules ne change pas, la masse se conserve : "+m+" g."}}
+ if(k===1){const e=pick([100,150,200,250]),s=pick([5,10,20,25]);return {q:"On dissout "+s+" g de sucre dans "+e+" g d'eau. Quelle est la masse de l'eau sucrée (en g) ?",a:e+s,u:"g",e:"Dissolution : aucune molécule ne disparaît, donc "+e+" + "+s+" = "+(e+s)+" g."}}
+ const t=pick([210,260,320]),s=pick([10,15,20]);return {q:"Un bécher d'eau sucrée a une masse de "+t+" g. On sait qu'on a dissous "+s+" g de sucre. Quelle était la masse de l'eau (en g) ?",a:t-s,u:"g",e:"La masse se conserve : masse d'eau = "+t+" − "+s+" = "+(t-s)+" g."}},0.001);
+</script>
+</body>
+</html>

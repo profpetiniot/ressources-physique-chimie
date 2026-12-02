@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Les molécules | 4e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<link rel="icon" href="../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/icons/apple-touch-icon.png?v=3">
+<link rel="manifest" href="../site.webmanifest?v=3">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=3" color="#2f62d6">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../classe-4e.html#ressources">← Retour aux ressources de 4e</a>
+  <span class="tag">Chapitre C1 · 4e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Les molécules</h1>
+  <p>12 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.</footer>
+
+<script>
+const questions=[
+  {"q": "De quoi la matière est-elle constituée ?", "options": ["D'une seule pâte continue", "De particules extrêmement petites : les molécules", "De gouttes d'eau", "De cellules"], "correct": 1, "explain": "La matière est discontinue : elle est constituée de particules extrêmement petites, les molécules."},
+  {"q": "Qu'est-ce qu'une molécule ?", "options": ["Le plus petit grain de matière existant pour un corps pur donné", "Un mélange de plusieurs corps purs", "Une goutte de liquide", "Un cristal visible à l'œil nu"], "correct": 0, "explain": "Une molécule est le plus petit grain de matière existant pour un corps pur donné."},
+  {"q": "Dans de l'eau pure, les molécules sont…", "options": ["toutes différentes", "toutes identiques (même forme, même masse, mêmes dimensions)", "de deux sortes", "de plus en plus grosses quand on chauffe"], "correct": 1, "explain": "L'eau pure est constituée de molécules identiques : même forme, même masse et mêmes dimensions."},
+  {"q": "Quel est l'ordre de grandeur de la taille d'une molécule d'eau ?", "options": ["0,4 mm", "0,4 µm", "0,4 nm", "4 cm"], "correct": 2, "explain": "Une molécule d'eau mesure environ 0,4 nm, soit 0,000 000 4 mm."},
+  {"q": "1 nanomètre (nm), c'est…", "options": ["1 000 fois plus petit que 1 m", "1 million de fois plus petit que 1 m", "1 milliard de fois plus petit que 1 m", "1 000 fois plus grand que 1 mm"], "correct": 2, "explain": "1 nm = 1 milliard de fois plus petit que 1 m."},
+  {"q": "Convertis 7 400 nm en mm.", "options": ["7,4 mm", "0,74 mm", "0,0074 mm", "74 mm"], "correct": 2, "explain": "1 mm = 1 000 000 nm, donc 7 400 nm = 7 400 ÷ 1 000 000 = 0,0074 mm."},
+  {"q": "À l'état solide, les molécules sont…", "options": ["dispersées et désordonnées", "compactes et ordonnées, très liées", "compactes et désordonnées, peu liées", "immobiles et séparées par beaucoup de vide"], "correct": 1, "explain": "À l'état solide, les molécules sont compactes, ordonnées et très liées entre elles."},
+  {"q": "À l'état liquide, les molécules sont…", "options": ["compactes mais désordonnées, peu liées", "dispersées et pas liées", "compactes et ordonnées", "absentes"], "correct": 0, "explain": "À l'état liquide, les molécules sont compactes mais désordonnées et peu liées entre elles."},
+  {"q": "À l'état gazeux, les molécules sont…", "options": ["compactes et ordonnées", "dispersées et désordonnées, pas du tout liées", "compactes et désordonnées", "toutes collées les unes aux autres"], "correct": 1, "explain": "À l'état gazeux, les molécules sont dispersées, désordonnées et pas du tout liées : il y a beaucoup de vide entre elles."},
+  {"q": "Qu'est-ce qui détermine le volume d'une matière ?", "options": ["La taille des molécules, qui change avec l'état", "La quantité de vide entre les molécules", "La couleur des molécules", "Le nombre de molécules qui augmente quand on chauffe"], "correct": 1, "explain": "C'est la quantité de vide entre les molécules qui détermine le volume (l'eau est une exception à cette règle)."},
+  {"q": "Lequel de ces exemples est un mélange ?", "options": ["L'eau distillée", "Le dioxygène", "L'eau sucrée", "Le dioxyde de carbone"], "correct": 2, "explain": "L'eau sucrée contient des molécules d'eau et des molécules de sucre : c'est un mélange."},
+  {"q": "On fait fondre 50 g de glace. Quelle est la masse d'eau liquide obtenue ?", "options": ["Moins de 50 g", "50 g", "Plus de 50 g", "On ne peut pas savoir"], "correct": 1, "explain": "Lors d'un changement d'état, le nombre de molécules ne change pas : la masse se conserve, 50 g."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

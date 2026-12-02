@@ -176,6 +176,27 @@ const RESSOURCES = [
       simulation: "interactif/E4-simulation-loi-d-ohm-4e.html"
     }
   },
+
+  {
+    niveau: "4e",
+    type: "cours",
+    code: "C1",
+    partie: "Chimie",
+    titre: "Les molécules",
+    description: "Chapitre C1 : la matière est constituée de molécules. Leur organisation dans les trois états, corps purs et mélanges, conservation de la masse.",
+    motsCles: "cours molécule molécules matière discontinue nanomètre nm micromètre conversion solide liquide gaz compact ordonné désordonné dispersé corps pur mélange dissolution conservation masse animation",
+    liens: {
+      pdf: "pdf/C1-les-molecules-4e.pdf",
+      carte: "interactif/C1-carte-mentale-molecules-4e.html",
+      activite: "interactif/C1-activite-molecules-4e.html",
+      quiz: "interactif/C1-quiz-molecules-4e.html",
+      exercices: "interactif/C1-exercices-molecules-4e.html",
+      animation: [
+        { texte: "Animation : les molécules dans les trois états", url: "interactif/C1-animation-etats-molecules-4e.html" },
+        { texte: "Animation : corps pur, mélange et dissolution", url: "interactif/C1-animation-dissolution-4e.html" }
+      ]
+    }
+  },
   {
     niveau: "3e",
     type: "cours",

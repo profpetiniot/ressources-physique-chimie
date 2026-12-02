@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C1 · Animation : corps pur, mélange et dissolution</title>
+<link rel="icon" href="../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/icons/apple-touch-icon.png?v=3">
+<link rel="manifest" href="../site.webmanifest?v=3">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=3" color="#2f62d6">
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--ac:#1d727c;--acbg:#c9ebe7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:960px;margin:auto;padding:16px}
+a.back{color:var(--fg);font-size:.9rem}
+h1{font-size:1.4rem;margin:.4em 0 .2em}
+.lead{color:var(--mut);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.stage{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+svg{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.pri{background:var(--acbg);border-color:var(--ac);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.panel h2{font-size:1.2rem;margin:0 0 6px}
+.etape{color:var(--mut);font-size:.9rem;margin:0}
+.texte{font-weight:600;min-height:4.5em}
+.compteur{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.compteur div{border-radius:10px;padding:8px 10px;font-size:.85rem}
+.compteur strong{display:block;font-size:1.25rem}
+.c-eau{background:#e2ecfa}.c-sucre{background:#fde4f0}.c-masse{background:var(--acbg)}
+.legende{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--mut);margin-top:8px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #26435a}
+.note{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:14px;font-size:.95rem}
+.note p{margin:.25em 0}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<a class="back" href="../classe-4e.html#ressources">← Retour aux ressources de 4e</a>
+<h1>Corps pur, mélange et dissolution</h1>
+<p class="lead">Un bécher d'eau et une coupelle de sucre sont posés sur une balance. Que deviennent les molécules quand le sucre se dissout ? Et la masse ?</p>
+
+<div class="grid2">
+ <div class="stage">
+  <svg id="svg" viewBox="0 0 520 340" role="img" aria-label="Balance portant un bécher d'eau et une coupelle de sucre ; les molécules d'eau sont bleues et celles de sucre roses."></svg>
+  <div class="legende"><span><i style="background:#3b7dd8"></i>molécule d'eau</span><span><i style="background:#ff4fa6"></i>molécule de sucre</span></div>
+  <div class="ctl">
+   <button class="pri" type="button" id="b1">1. Verser le sucre dans l'eau</button>
+   <button class="pri" type="button" id="b2" disabled>2. Remuer : dissolution</button>
+   <button type="button" id="b0">Recommencer</button>
+  </div>
+ </div>
+ <div class="panel" aria-live="polite">
+  <p class="etape" id="etape"></p>
+  <h2 id="titre"></h2>
+  <p class="texte" id="texte"></p>
+  <div class="compteur">
+   <div class="c-eau">Molécules d'eau<strong id="nE">42</strong></div>
+   <div class="c-sucre">Molécules de sucre<strong id="nS">10</strong></div>
+   <div class="c-masse">Masse totale<strong id="m">110,0 g</strong></div>
+  </div>
+ </div>
+</div>
+
+<div class="note">
+ <p><strong>À retenir :</strong> l'eau pure est un <strong>corps pur</strong> : une seule sorte de molécule. L'eau sucrée est un <strong>mélange</strong> : elle contient des molécules d'eau <strong>et</strong> des molécules de sucre. La « molécule d'eau sucrée » n'existe pas !</p>
+ <p>Lors d'une dissolution, le nombre de molécules ne change pas : la <strong>masse se conserve</strong>.</p>
+ <p style="color:var(--mut);font-size:.9rem"><em>Modèle simplifié : chaque boule représente une molécule, très agrandie. En réalité, il y en a un nombre immense. La tare a été faite avec le bécher et la coupelle vides : la balance n'affiche que l'eau et le sucre (100 g + 10 g).</em></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const R=8.5,NE=42,NS_=10;
+/* bécher : intérieur de x 152 à 298, fond à y 268 */
+const BX1=152,BX2=298,BY=268,E=2*R+1;
+const COLS=Math.floor((BX2-BX1)/E);   /* 8 colonnes */
+function slots(n){const s=[];const x0=BX1+(BX2-BX1-(COLS-1)*E)/2;for(let r=0;s.length<n;r++)for(let c=0;c<COLS&&s.length<n;c++)s.push([x0+c*E+((r%2)?E/4:-E/4),BY-R-r*(E-1.5)]);return s}
+/* coupelle de sucre (solide : compact et ordonné) */
+const CUP=[];for(let r=0;r<2;r++)for(let c=0;c<5;c++)CUP.push([390+c*(E-0.5),229-r*(E-0.5)]);
+let mE=[],mS=[],phase=0,swapT=0;
+function dessinFixe(){
+ let s='';
+ /* balance */
+ s+='<rect x="90" y="290" width="400" height="42" rx="10" fill="#dfe8ee" stroke="#26435a" stroke-width="2.5"/>';
+ s+='<rect x="120" y="278" width="340" height="12" rx="5" fill="#b9c9d4" stroke="#26435a" stroke-width="2"/>';
+ s+='<rect x="210" y="298" width="130" height="28" rx="5" fill="#d6e8c8" stroke="#26435a" stroke-width="2"/>';
+ s+='<text id="aff" x="275" y="319" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-weight="700" font-size="19" fill="#15301a">110,0 g</text>';
+ /* bécher */
+ s+='<path d="M146 112 L150 118 V'+(BY+4)+' Q150 '+(BY+8)+' 155 '+(BY+8)+' H295 Q300 '+(BY+8)+' 300 '+(BY+4)+' V118 L304 112" fill="#eef7fb" stroke="#5f8fa3" stroke-width="3"/>';
+ s+='<line id="niv" x1="151" x2="299" stroke="#2f8fb0" stroke-dasharray="5 4"/>';
+ s+='<text x="225" y="104" text-anchor="middle" font-size="12" fill="#53697c">bécher</text>';
+ /* coupelle */
+ s+='<path d="M370 244 Q372 262 386 266 H468 Q482 262 484 244 Z" fill="#f4f0e6" stroke="#8a7a5a" stroke-width="2.5"/>';
+ s+='<text x="427" y="190" text-anchor="middle" font-size="12" fill="#53697c">coupelle de sucre</text>';
+ s+='<g id="mols"></g>';
+ $('svg').innerHTML=s;
+}
+function cercle(c){const e=document.createElementNS(NS,'circle');e.setAttribute('r',R);e.setAttribute('fill',c);e.setAttribute('stroke','#26435a');e.setAttribute('stroke-width','1.1');$('mols').appendChild(e);return e}
+const TXT=[
+ ["Étape 1 sur 3","Au départ : deux corps purs","Le bécher contient de l'eau pure : une seule sorte de molécule (bleue). La coupelle contient du sucre : une seule sorte de molécule (rose). La balance affiche 110,0 g."],
+ ["Étape 2 sur 3","Le sucre est versé dans l'eau","Le sucre est au fond du bécher : ses molécules sont encore regroupées, compactes et ordonnées. La masse n'a pas changé : 110,0 g."],
+ ["Étape 3 sur 3","La dissolution : un mélange","Les molécules de sucre se sont dispersées entre les molécules d'eau. On obtient un mélange : de l'eau sucrée. Il y a toujours 42 molécules d'eau et 10 de sucre : la masse se conserve, 110,0 g."]];
+function texte(){$('etape').textContent=TXT[phase][0];$('titre').textContent=TXT[phase][1];$('texte').textContent=TXT[phase][2]}
+let cibles;
+function placer(){
+ if(phase===0){const s=slots(NE);mE.forEach((m,i)=>m.t=s[i]);mS.forEach((m,i)=>m.t=CUP[i])}
+ if(phase===1){/* le sucre forme un petit bloc au fond, l'eau se place au-dessus et autour */
+  const s=slots(NE+NS_);const bloc=[0,1,2,3,4,COLS,COLS+1,COLS+2,COLS+3,COLS+4].map(k=>k+1);
+  mS.forEach((m,i)=>m.t=s[bloc[i]]);const reste=s.filter((_,k)=>!bloc.includes(k));mE.forEach((m,i)=>m.t=reste[i])}
+ if(phase===2){const s=slots(NE+NS_);const idx=[...s.keys()].sort(()=>Math.random()-.5);[...mE,...mS].forEach((m,i)=>m.t=s[idx[i]])}
+ cibles=[...mE,...mS];
+}
+function init(){dessinFixe();mE=[];mS=[];phase=0;
+ for(let i=0;i<NE;i++)mE.push({el:cercle('#3b7dd8'),x:0,y:0,ph:Math.random()*6.28});
+ for(let i=0;i<NS_;i++)mS.push({el:cercle('#ff4fa6'),x:0,y:0,ph:Math.random()*6.28});
+ placer();cibles.forEach(m=>{m.x=m.t[0];m.y=m.t[1]});texte();$('b1').disabled=false;$('b2').disabled=true}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+ /* agitation : dans le liquide, des molécules voisines échangent leur place (désordre) */
+ swapT+=dt;if(swapT>.15){swapT=0;const liq=phase===2?[...mE,...mS]:mE;const a=liq[Math.floor(Math.random()*liq.length)],b=liq[Math.floor(Math.random()*liq.length)];
+  if(a&&b&&Math.hypot(a.t[0]-b.t[0],a.t[1]-b.t[1])<2.2*E){const s=a.t;a.t=b.t;b.t=s}}
+ [...mE,...mS].forEach(m=>{const solide=mS.includes(m)&&phase<2;const k=Math.min(1,dt*2.5);
+  const jx=solide?1*Math.sin(t*14+m.ph):2*Math.sin(t*3+m.ph),jy=solide?1*Math.cos(t*13+m.ph):1.3*Math.cos(t*2.7+m.ph);
+  m.x+=(m.t[0]+jx-m.x)*k;m.y+=(m.t[1]+jy-m.y)*k;m.el.setAttribute('cx',m.x.toFixed(1));m.el.setAttribute('cy',m.y.toFixed(1))});
+ const top=Math.min(...mE.map(m=>m.t[1]),...(phase>0?mS.map(m=>m.t[1]):[]))-R-2;
+ $('niv').setAttribute('y1',top);$('niv').setAttribute('y2',top);
+ requestAnimationFrame(frame)}
+$('b1').onclick=()=>{phase=1;placer();texte();$('b1').disabled=true;$('b2').disabled=false};
+$('b2').onclick=()=>{phase=2;placer();texte();$('b2').disabled=true};
+$('b0').onclick=init;
+init();requestAnimationFrame(frame);
+</script>
+</main></body></html>

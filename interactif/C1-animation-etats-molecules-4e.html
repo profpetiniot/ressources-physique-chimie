@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C1 · Animation : les molécules dans les trois états</title>
+<link rel="icon" href="../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/icons/apple-touch-icon.png?v=3">
+<link rel="manifest" href="../site.webmanifest?v=3">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=3" color="#2f62d6">
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--ac:#1d727c;--acbg:#c9ebe7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:960px;margin:auto;padding:16px}
+a.back{color:var(--fg);font-size:.9rem}
+h1{font-size:1.4rem;margin:.4em 0 .2em}
+.lead{color:var(--mut);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.stage{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+svg{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.etat[aria-pressed="true"]{background:var(--acbg);border-color:var(--ac);font-weight:700}
+button.hot{background:#fde9e6;border-color:#c75146}
+button.cold{background:#e2ecfa;border-color:#3b7dd8}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.panel h2{font-size:1.25rem;margin:0 0 6px}
+.panel ul{margin:6px 0;padding-left:20px}
+.change{min-height:2.6em;margin:10px 0;padding:8px 12px;border-radius:8px;background:#f8f0dc;font-weight:600}
+.change:empty{background:none;padding:0}
+.compteur{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.compteur div{background:var(--acbg);border-radius:10px;padding:8px 10px;font-size:.9rem}
+.compteur strong{display:block;font-size:1.2rem}
+.note{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:14px;font-size:.95rem}
+.note p{margin:.25em 0}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<a class="back" href="../classe-4e.html#ressources">← Retour aux ressources de 4e</a>
+<h1>Les molécules dans les trois états</h1>
+<p class="lead">Chaque boule représente une molécule. Choisis un état, ou chauffe et refroidis pour observer les changements d'état.</p>
+
+<div class="grid2">
+ <div class="stage">
+  <svg id="svg" viewBox="0 0 480 320" role="img" aria-label="Récipient fermé contenant 40 molécules, organisées selon l'état choisi : solide, liquide ou gaz."></svg>
+  <div class="ctl" role="group" aria-label="État physique">
+   <button class="etat" type="button" data-etat="solide">🧊 Solide</button>
+   <button class="etat" type="button" data-etat="liquide">💧 Liquide</button>
+   <button class="etat" type="button" data-etat="gaz">💨 Gaz</button>
+  </div>
+  <div class="ctl">
+   <button class="cold" type="button" id="froid">❄️ Refroidir</button>
+   <button class="hot" type="button" id="chaud">🔥 Chauffer</button>
+   <button type="button" id="auto">▶ Voir le cycle complet</button>
+  </div>
+ </div>
+ <div class="panel" aria-live="polite">
+  <h2 id="titre"></h2>
+  <ul id="desc"></ul>
+  <p class="change" id="change"></p>
+  <div class="compteur">
+   <div>Nombre de molécules<strong>40</strong>il ne change jamais</div>
+   <div>Masse<strong>identique</strong>dans les trois états</div>
+  </div>
+ </div>
+</div>
+
+<div class="note">
+ <p><strong>À retenir :</strong> solide = molécules <strong>compactes et ordonnées</strong>, très liées ; liquide = molécules <strong>compactes mais désordonnées</strong>, peu liées ; gaz = molécules <strong>dispersées et désordonnées</strong>, pas du tout liées.</p>
+ <p>Lors d'un changement d'état, le nombre de molécules ne change pas : la <strong>masse se conserve</strong>. C'est la quantité de vide entre les molécules qui détermine le volume (l'eau est une exception).</p>
+ <p style="color:var(--mut);font-size:.9rem"><em>Modèle simplifié : les molécules sont représentées par des boules, très agrandies.</em></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const N=40,R=9,X1=20,X2=460,Y1=20,Y2=300;
+const INFO={
+ solide:{t:"État solide",d:["Molécules <strong>compactes et ordonnées</strong>.","Elles sont <strong>très liées</strong> entre elles : elles vibrent sur place.","Le solide garde sa <strong>forme propre</strong>."]},
+ liquide:{t:"État liquide",d:["Molécules <strong>compactes mais désordonnées</strong>.","Elles sont <strong>peu liées</strong> : elles glissent les unes sur les autres.","Le liquide prend la forme du récipient ; sa <strong>surface libre</strong> est plane et horizontale."]},
+ gaz:{t:"État gazeux",d:["Molécules <strong>dispersées et désordonnées</strong>.","Elles ne sont <strong>pas du tout liées</strong> et se déplacent dans tous les sens.","Le gaz occupe <strong>tout le volume</strong> disponible : il y a beaucoup de vide entre les molécules."]}};
+const ORDRE=['solide','liquide','gaz'];
+const NOMS={'solide>liquide':'Fusion','liquide>gaz':'Vaporisation','gaz>liquide':'Liquéfaction','liquide>solide':'Solidification'};
+let etat='solide',mol=[],slotsLiq=[],swapT=0,autoT=null;
+/* emplacements */
+function slotsSolide(){const s=[];const cols=8,rows=5,e=2*R+1.5,x0=240-(cols-1)*e/2;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s.push([x0+c*e,Y2-R-r*e]);return s}
+function slotsLiquide(){const s=[];const cols=20,e=(X2-X1-2*R)/(cols-1);for(let r=0;r<2;r++)for(let c=0;c<cols;c++)s.push([X1+R+c*e+(r?e/2:0)*(c<cols-1?1:0),Y2-R-r*(2*R-1.5)]);return s}
+const SOL=slotsSolide();
+function init(){
+ const g=document.createElementNS(NS,'g');
+ let s='<rect x="'+(X1-4)+'" y="'+(Y1-4)+'" width="'+(X2-X1+8)+'" height="'+(Y2-Y1+8)+'" rx="10" fill="#f4faf9" stroke="#5f8fa3" stroke-width="3"/>';
+ s+='<line id="surf" x1="'+X1+'" x2="'+X2+'" y1="0" y2="0" stroke="#2f8fb0" stroke-dasharray="6 5" opacity="0"/>';
+ s+='<text id="surfT" x="'+(X2-6)+'" y="0" text-anchor="end" font-size="12" fill="#2f8fb0" opacity="0">surface libre</text>';
+ s+='<text x="'+(X1+6)+'" y="'+(Y1+14)+'" font-size="12" fill="#53697c">récipient fermé</text>';
+ $('svg').innerHTML=s;$('svg').appendChild(g);
+ for(let i=0;i<N;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',R);c.setAttribute('fill','#3b7dd8');c.setAttribute('stroke','#26435a');c.setAttribute('stroke-width','1.2');g.appendChild(c);
+  mol.push({el:c,x:SOL[i][0],y:SOL[i][1],vx:0,vy:0,slot:i,ph:Math.random()*6.28})}
+ slotsLiq=slotsLiquide();
+}
+function setEtat(e,depuis){
+ if(e==='gaz')mol.forEach(m=>{const a=Math.random()*6.28,v=110+Math.random()*60;m.vx=Math.cos(a)*v;m.vy=Math.sin(a)*v});
+ if(e==='liquide'){const idx=[...Array(N).keys()].sort(()=>Math.random()-.5);mol.forEach((m,i)=>m.slot=idx[i])}
+ if(e==='solide'){/* chaque molécule rejoint l'emplacement libre le plus proche, du bas vers le haut */
+  const libres=[...SOL.keys()];[...mol].sort((a,b)=>b.y-a.y).forEach(m=>{let best=0,d=1e9;libres.forEach((k,j)=>{const dd=Math.hypot(SOL[k][0]-m.x,SOL[k][1]-m.y);if(dd<d){d=dd;best=j}});m.slot=libres.splice(best,1)[0]})}
+ etat=e;
+ document.querySelectorAll('.etat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.etat===e));
+ $('titre').textContent=INFO[e].t;$('desc').innerHTML=INFO[e].d.map(x=>'<li>'+x+'</li>').join('');
+ const k=depuis+'>'+e;
+ $('change').textContent=NOMS[k]?'Changement d\'état : '+NOMS[k]+' ('+(ORDRE.indexOf(e)>ORDRE.indexOf(depuis)?'on chauffe':'on refroidit')+'). Les molécules sont toujours les mêmes, et toujours 40.':(depuis&&depuis!==e?'On passe directement de l\'état '+depuis+' à l\'état '+e+'.':'');
+ $('froid').disabled=e==='solide';$('chaud').disabled=e==='gaz';
+}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+ if(etat==='liquide'){swapT+=dt;if(swapT>.12){swapT=0;const a=mol[Math.floor(Math.random()*N)],b=mol[Math.floor(Math.random()*N)];
+   if(Math.abs(slotsLiq[a.slot][0]-slotsLiq[b.slot][0])<50){const s=a.slot;a.slot=b.slot;b.slot=s}}}
+ mol.forEach(m=>{
+  if(etat==='gaz'){m.x+=m.vx*dt;m.y+=m.vy*dt;
+   if(m.x<X1+R){m.x=X1+R;m.vx=Math.abs(m.vx)}if(m.x>X2-R){m.x=X2-R;m.vx=-Math.abs(m.vx)}
+   if(m.y<Y1+R){m.y=Y1+R;m.vy=Math.abs(m.vy)}if(m.y>Y2-R){m.y=Y2-R;m.vy=-Math.abs(m.vy)}}
+  else{const tg=etat==='solide'?SOL[m.slot]:slotsLiq[m.slot],k=Math.min(1,dt*(etat==='solide'?3:2.2));
+   const jx=etat==='solide'?1.4*Math.sin(t*14+m.ph):2.5*Math.sin(t*3+m.ph),jy=etat==='solide'?1.4*Math.cos(t*13+m.ph):1.5*Math.cos(t*2.6+m.ph);
+   m.x+=(tg[0]+jx-m.x)*k;m.y+=(tg[1]+jy-m.y)*k}
+  m.el.setAttribute('cx',m.x.toFixed(1));m.el.setAttribute('cy',m.y.toFixed(1))});
+ const yS=Y2-2*R-(2*R-1.5)+1;const showS=etat==='liquide'?1:0;
+ $('surf').setAttribute('y1',yS-2);$('surf').setAttribute('y2',yS-2);$('surf').setAttribute('opacity',showS);
+ $('surfT').setAttribute('y',yS-7);$('surfT').setAttribute('opacity',showS);
+ requestAnimationFrame(frame)}
+document.querySelectorAll('.etat').forEach(b=>b.onclick=()=>{arretAuto();setEtat(b.dataset.etat,etat)});
+$('chaud').onclick=()=>{arretAuto();const i=ORDRE.indexOf(etat);if(i<2)setEtat(ORDRE[i+1],etat)};
+$('froid').onclick=()=>{arretAuto();const i=ORDRE.indexOf(etat);if(i>0)setEtat(ORDRE[i-1],etat)};
+const CYCLE=['liquide','gaz','liquide','solide'];
+function arretAuto(){if(autoT){clearInterval(autoT);autoT=null;$('auto').textContent='▶ Voir le cycle complet'}}
+$('auto').onclick=()=>{if(autoT)return arretAuto();let i=0;$('auto').textContent='⏸ Arrêter le cycle';
+ const step=()=>{const e=CYCLE[i%CYCLE.length];setEtat(e,etat);i++};step();autoT=setInterval(step,4500)};
+init();setEtat('solide','');requestAnimationFrame(frame);
+</script>
+</main></body></html>
