@@ -28,7 +28,10 @@
       <a href="#classes">Les classes</a>
       <a href="#methodes">Méthodes</a>
       <a href="#explorer">Pour explorer</a>
-      <a href="#infos">Informations</a>
+      <div class="acces-nav">
+        <button class="acces-btn" id="accesBtn" type="button" aria-expanded="false" aria-controls="accesMenu">🔒 Accès réservé</button>
+        <div class="acces-menu" id="accesMenu" hidden></div>
+      </div>
     </nav>
   </header>
 
@@ -120,6 +123,7 @@
     <p>Apprendre · Expérimenter · Comprendre</p>
     <small>© 2026 Claude PETINIOT – Tous droits réservés · Site pédagogique indépendant</small>
   </footer>
+  <script src="acces.js"></script>
   <script src="ressources.js"></script>
   <script src="script.js"></script>
 </body>

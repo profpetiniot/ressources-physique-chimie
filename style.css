@@ -82,3 +82,19 @@
 body[data-niveau="4e"] .partie-titre::before{background:#245a9c}
 body[data-niveau="4e"] .parts-pill{color:#245a9c;border-color:#94bde8}
 .partie-vide{margin:0;color:var(--muted);font-size:13px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:16px 18px}
+
+/* ---- Accès réservé ---- */
+.acces-nav{position:relative;display:flex;align-items:center}
+.acces-btn{font:700 12px 'DM Sans',sans-serif;color:var(--ink);background:#fff;border:1px solid #9cc9c6;border-radius:30px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.acces-btn:hover,.acces-btn[aria-expanded="true"]{background:var(--teal);border-color:var(--teal-dark)}
+.acces-btn:focus-visible{outline:3px solid var(--teal-dark);outline-offset:2px}
+.acces-menu{position:absolute;right:0;top:calc(100% + 10px);width:300px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px #193a4c26;padding:16px;z-index:40}
+.acces-menu[hidden]{display:none}
+.acces-titre{margin:0 0 4px;font:800 15px Manrope,sans-serif;color:var(--ink)}
+.acces-texte{margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.45}
+.acces-menu .acces-ok{font:700 13px 'DM Sans',sans-serif}
+.lien-verrou{opacity:.6;cursor:pointer}
+.lien-verrou:hover{opacity:1}
+.method-list>a.lien-verrou span:last-child{font-size:0}
+.method-list>a.lien-verrou span:last-child::after{content:"🔒";font-size:13px}
+@media(max-width:560px){.acces-nav{flex-direction:column;align-items:flex-start}.acces-menu{position:static;width:100%;margin-top:10px;box-shadow:none}}

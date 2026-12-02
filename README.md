@@ -6,6 +6,10 @@ Site pédagogique : https://profpetiniot.github.io/ressources-physique-chimie/
 
 Tous les documents portent la mention « © 2026 Claude PETINIOT – Tous droits réservés » : en bas de chaque page des PDF, en pied de page des pages web, et dans les images SVG. Après avoir ajouté un document, lancer `python3 outils/copyright.py` depuis la racine du dépôt (le script ignore les documents déjà marqués).
 
+## Accès réservé
+
+Seuls les cours PDF sont libres. Les autres ressources demandent un code d'accès (bouton « Accès réservé » en haut à droite). Le code n'est pas écrit en clair : `acces.js` ne contient que son empreinte. Après avoir ajouté une page interactive, lancer `python3 outils/acces.py`. Attention : sur GitHub Pages, ce verrou est dissuasif, pas une protection forte.
+
 ## Ajouter une ressource
 
 1. Déposer les fichiers dans le dépôt : PDF dans `pdf/`, pages interactives dans `interactif/`.

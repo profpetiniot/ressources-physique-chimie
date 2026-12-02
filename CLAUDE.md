@@ -19,6 +19,20 @@ Après avoir ajouté ou remplacé un PDF, une page HTML ou une image SVG, lancer
 Le script ne modifie pas un document déjà marqué : on peut le relancer sans risque.
 Avant d'ajouter un PDF, vérifier que le bas à droite des pages est libre (la mention est placée à 9 pt du bord).
 
+## Accès réservé — OBLIGATOIRE pour toute nouvelle page interactive
+
+Seuls les cours PDF sont en accès libre. Toutes les pages de `interactif/` et `methodes/`
+(méthodes, activités, quiz, exercices, animations, simulations, cartes mentales) sont
+verrouillées par un code (géré par `acces.js`, qui ne contient que l'empreinte SHA-256 du code).
+
+Après avoir ajouté une page dans `interactif/` ou `methodes/`, lancer :
+
+    python3 outils/acces.py
+
+Pour changer le code : calculer l'empreinte du nouveau code
+(`python3 -c "import hashlib;print(hashlib.sha256(b'NOUVEAU').hexdigest())"`) et la mettre
+dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dans le dépôt.
+
 ## Organisation
 
 - `ressources.js` : la liste des cartes (seul fichier à modifier pour ajouter un chapitre). Champ `partie` pour la 4e.

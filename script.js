@@ -18,6 +18,59 @@ if (menuToggle && mainNav) {
   }));
 }
 
+/* ---------- 1 bis. Accès réservé (voir acces.js) ----------
+   Seuls les cours PDF sont libres. Les autres liens vers interactif/ et methodes/
+   demandent le code d'accès. */
+function accesOuvert() { return !window.Acces || window.Acces.estDeverrouille(); }
+const accesBtn = document.getElementById('accesBtn');
+const accesMenu = document.getElementById('accesMenu');
+function majBoutonAcces() {
+  if (accesBtn) accesBtn.textContent = accesOuvert() ? '🔓 Accès déverrouillé' : '🔒 Accès réservé';
+}
+function ouvrirMenuAcces() {
+  if (!accesBtn || !accesMenu || !window.Acces) return;
+  accesMenu.innerHTML = '';
+  if (accesOuvert()) {
+    accesMenu.appendChild(el('p', 'acces-titre', 'Accès déverrouillé ✓'));
+    accesMenu.appendChild(el('p', 'acces-texte', 'Toutes les ressources sont ouvertes sur ce navigateur.'));
+    const b = el('button', 'acces-ok', 'Reverrouiller');
+    b.type = 'button';
+    b.addEventListener('click', () => { window.Acces.verrouiller(); location.reload(); });
+    accesMenu.appendChild(b);
+  } else {
+    accesMenu.appendChild(el('p', 'acces-titre', '🔒 Accès réservé'));
+    accesMenu.appendChild(el('p', 'acces-texte', 'Les cours PDF sont en accès libre. Pour les autres ressources, saisis le code.'));
+    accesMenu.appendChild(window.Acces.formulaire(() => setTimeout(() => location.reload(), 500)));
+  }
+  accesMenu.hidden = false;
+  accesBtn.setAttribute('aria-expanded', 'true');
+  const champ = accesMenu.querySelector('input');
+  if (champ) champ.focus();
+}
+function fermerMenuAcces() {
+  if (!accesMenu) return;
+  accesMenu.hidden = true;
+  if (accesBtn) accesBtn.setAttribute('aria-expanded', 'false');
+}
+if (accesBtn) {
+  majBoutonAcces();
+  accesBtn.addEventListener('click', e => { e.stopPropagation(); accesMenu.hidden ? ouvrirMenuAcces() : fermerMenuAcces(); });
+  accesMenu.addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', fermerMenuAcces);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerMenuAcces(); });
+}
+/* tout lien vers une ressource réservée ouvre le menu du code tant que l'accès est fermé */
+const RESERVE = /(^|\/)(interactif|methodes)\//;
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a || accesOuvert() || !RESERVE.test(a.getAttribute('href'))) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (mainNav) mainNav.classList.add('open');
+  ouvrirMenuAcces();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}, true);
+
 /* ---------- 2. Construction des cartes à partir de ressources.js ---------- */
 const TYPES = {
   cours:      { etiquette: 'COURS',      icone: 'PDF', classe: 'pdf-icon' },
@@ -66,7 +119,9 @@ function creerCarte(r) {
     const liste = Array.isArray(valeur) ? valeur : [{ texte: LIENS[cle], url: valeur }];
     liste.forEach(lien => {
       if (!lien || !lien.url) return;
-      const a = el('a', 'card-link', (lien.texte || LIENS[cle]) + ' ↗');
+      const verrou = cle !== 'pdf' && !accesOuvert();
+      const a = el('a', 'card-link' + (verrou ? ' lien-verrou' : ''), (verrou ? '🔒 ' : '') + (lien.texte || LIENS[cle]) + (verrou ? '' : ' ↗'));
+      if (verrou) a.title = 'Ressource réservée : code d’accès nécessaire';
       a.href = lien.url;
       a.target = '_blank';
       a.rel = 'noopener';
@@ -196,6 +251,16 @@ if (simList && ressourcesOk) {
     simList.appendChild(li);
   });
   if (!sims.length) simList.appendChild(el('li', '', 'Bientôt disponible.'));
+}
+
+/* Accueil : cadenas sur les liens fixes vers les ressources réservées */
+if (!accesOuvert()) {
+  document.querySelectorAll('a[href]').forEach(a => {
+    if (RESERVE.test(a.getAttribute('href')) && !a.classList.contains('card-link')) {
+      a.classList.add('lien-verrou');
+      a.title = 'Ressource réservée : code d’accès nécessaire';
+    }
+  });
 }
 
 /* ---------- 4. Mini-quiz de démonstration (section « Une question pour commencer ») ---------- */
