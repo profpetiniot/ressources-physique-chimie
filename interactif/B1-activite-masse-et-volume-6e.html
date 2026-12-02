@@ -63,7 +63,7 @@
 
   <section class="bench">
     <h2>2. Mesurer la masse d'un liquide</h2>
-    <p class="instructions">Remets dans l'ordre les étapes pour verser 70 g d'eau dans une éprouvette posée sur une balance.</p>
+    <p class="instructions">Remets dans l'ordre les étapes pour verser 70 g d'eau dans un bécher posé sur une balance.</p>
     <div id="ordre1"></div>
   </section>
 
@@ -139,7 +139,7 @@ const fr=(x,d=2)=>(+(+x).toFixed(d)).toLocaleString('fr-FR',{maximumFractionDigi
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 tri(document.getElementById('tri1'),[{"label": "Balance", "zone": "0"}, {"label": "Gramme (g)", "zone": "0"}, {"label": "Kilogramme (kg)", "zone": "0"}, {"label": "Tonne (t)", "zone": "0"}, {"label": "Tare", "zone": "0"}, {"label": "Quantité de matière", "zone": "0"}, {"label": "Éprouvette graduée", "zone": "1"}, {"label": "Litre (L)", "zone": "1"}, {"label": "Millilitre (mL)", "zone": "1"}, {"label": "Centimètre cube (cm³)", "zone": "1"}, {"label": "Ménisque", "zone": "1"}, {"label": "Place occupée dans l'espace", "zone": "1"}],[{"id": "0", "label": "La masse", "c": "#2f8f7a", "bg": "#e3f1ee"}, {"id": "1", "label": "Le volume", "c": "#3b7dd8", "bg": "#e2ecfa"}]);
-ordre(document.getElementById('ordre1'),["Poser la balance sur un support stable et l'allumer.","Poser l'éprouvette vide sur le plateau.","Appuyer sur « tare » : la balance affiche 0,0 g.","Verser l'eau doucement jusqu'à environ 68 g.","Compléter avec la pipette jusqu'à 70 g."]);
+ordre(document.getElementById('ordre1'),["Poser la balance sur un support stable et l'allumer.","Poser le bécher vide sur le plateau.","Appuyer sur « tare » : la balance affiche 0,0 g.","Verser l'eau doucement jusqu'à environ 68 g.","Compléter avec la pipette jusqu'à 70 g."]);
 ordre(document.getElementById('ordre2'),["Verser de l'eau dans l'éprouvette.","Lire le volume d'eau V1 (œil à l'horizontale, bas du ménisque).","Plonger doucement le solide dans l'eau.","Lire le nouveau volume V2.","Calculer le volume du solide : V = V2 − V1."]);
 /* conversions : [unité de départ, unité d'arrivée, facteur] */
 const CONV=[["kg","g",1000],["g","kg",0.001],["t","kg",1000],["mg","g",0.001],["L","mL",1000],["mL","L",0.001],["cm³","mL",1],["dm³","L",1],["L","cm³",1000],["m³","L",1000]];
