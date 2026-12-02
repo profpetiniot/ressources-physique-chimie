@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E3 · La tension électrique : carte mentale</title>
 <style>
@@ -53,4 +55,5 @@ const $=s=>document.querySelector(s);
 $("#v").innerHTML='<div class="root">'+d.t+'</div><div class="br">'+d.map.map((b,i)=>'<button class="b" style="--c:'+C[i%5]+'"><h3>'+b[0]+'</h3><ul>'+b[1].map(x=>'<li>'+x+'</li>').join("")+'</ul></button>').join("")+'</div><p class="ex">Clique sur chaque branche pour la déplier. <button id="all">Tout déplier</button></p>';
 document.querySelectorAll(".b").forEach(b=>b.onclick=()=>b.classList.toggle("open"));
 $("#all").onclick=()=>document.querySelectorAll(".b").forEach(b=>b.classList.add("open"));
-</script></body></html>
+</script><footer class="copyright" style="text-align:center;font-size:.8rem;color:#53697c;padding:14px 16px 26px;margin:0">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+</body></html>

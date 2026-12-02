@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E1 · Rappels d’électricité : activité</title>
 <style>
@@ -67,4 +69,5 @@ $("#cb").onclick=()=>{let v=parseFloat($("#ci").value.replace(",","."));if(isNaN
 n++;if(Math.abs(v-cur.a)<0.005){g++;$("#cm").innerHTML='<span style="color:var(--ok)">Exact !</span>'}else $("#cm").innerHTML='<span style="color:var(--ko)">Faux : la réponse était '+f(cur.a)+'.</span>';
 $("#cs").textContent="Score : "+g+" / "+n};
 $("#cn").onclick=nx;$("#ci").onkeydown=e=>{if(e.key=="Enter")$("#cb").click()};nx();}
-</script></body></html>
+</script><footer class="copyright" style="text-align:center;font-size:.8rem;color:#53697c;padding:14px 16px 26px;margin:0">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+</body></html>
