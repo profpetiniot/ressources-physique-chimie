@@ -18,6 +18,34 @@ if (menuToggle && mainNav) {
   }));
 }
 
+/* ---------- 1 ter. Menu déroulant « Les classes » ---------- */
+const classesBtn = document.getElementById('classesBtn');
+const classesMenu = document.getElementById('classesMenu');
+if (classesBtn && classesMenu) {
+  const classesNav = classesBtn.parentElement;
+  const ouvrirClasses = () => { classesMenu.hidden = false; classesBtn.setAttribute('aria-expanded', 'true'); };
+  const fermerClasses = () => { classesMenu.hidden = true; classesBtn.setAttribute('aria-expanded', 'false'); };
+  const survol = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  classesBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    /* à la souris (menu déjà ouvert par le survol), un clic le laisse ouvert ; au clavier ou au doigt, il bascule */
+    if (survol && e.detail > 0) ouvrirClasses();
+    else classesMenu.hidden ? ouvrirClasses() : fermerClasses();
+  });
+  classesMenu.addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', fermerClasses);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !classesMenu.hidden) { fermerClasses(); classesBtn.focus(); }
+  });
+  classesNav.addEventListener('focusout', e => { if (!classesNav.contains(e.relatedTarget)) fermerClasses(); });
+  /* sur ordinateur, le menu s'ouvre aussi au survol */
+  if (survol) {
+    let minuterie;
+    classesNav.addEventListener('mouseenter', () => { clearTimeout(minuterie); ouvrirClasses(); });
+    classesNav.addEventListener('mouseleave', () => { minuterie = setTimeout(fermerClasses, 200); });
+  }
+}
+
 /* ---------- 1 bis. Accès réservé (voir acces.js) ----------
    Seuls les cours PDF sont libres. Les autres liens vers interactif/ et methodes/
    demandent le code d'accès. */
