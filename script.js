@@ -18,34 +18,6 @@ if (menuToggle && mainNav) {
   }));
 }
 
-/* ---------- 1 ter. Menu déroulant « Les classes » ---------- */
-const classesBtn = document.getElementById('classesBtn');
-const classesMenu = document.getElementById('classesMenu');
-if (classesBtn && classesMenu) {
-  const classesNav = classesBtn.parentElement;
-  const ouvrirClasses = () => { classesMenu.hidden = false; classesBtn.setAttribute('aria-expanded', 'true'); };
-  const fermerClasses = () => { classesMenu.hidden = true; classesBtn.setAttribute('aria-expanded', 'false'); };
-  const survol = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
-  classesBtn.addEventListener('click', e => {
-    e.stopPropagation();
-    /* à la souris (menu déjà ouvert par le survol), un clic le laisse ouvert ; au clavier ou au doigt, il bascule */
-    if (survol && e.detail > 0) ouvrirClasses();
-    else classesMenu.hidden ? ouvrirClasses() : fermerClasses();
-  });
-  classesMenu.addEventListener('click', e => e.stopPropagation());
-  document.addEventListener('click', fermerClasses);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !classesMenu.hidden) { fermerClasses(); classesBtn.focus(); }
-  });
-  classesNav.addEventListener('focusout', e => { if (!classesNav.contains(e.relatedTarget)) fermerClasses(); });
-  /* sur ordinateur, le menu s'ouvre aussi au survol */
-  if (survol) {
-    let minuterie;
-    classesNav.addEventListener('mouseenter', () => { clearTimeout(minuterie); ouvrirClasses(); });
-    classesNav.addEventListener('mouseleave', () => { minuterie = setTimeout(fermerClasses, 200); });
-  }
-}
-
 /* ---------- 1 bis. Accès réservé (voir acces.js) ----------
    Seuls les cours PDF sont libres. Les autres liens vers interactif/ et methodes/
    demandent le code d'accès. */
@@ -57,6 +29,7 @@ function majBoutonAcces() {
 }
 function ouvrirMenuAcces() {
   if (!accesBtn || !accesMenu || !window.Acces) return;
+  fermerMenusDeroulants();
   accesMenu.innerHTML = '';
   if (accesOuvert()) {
     accesMenu.appendChild(el('p', 'acces-titre', 'Accès déverrouillé ✓'));
@@ -94,10 +67,50 @@ document.addEventListener('click', e => {
   if (!a || accesOuvert() || !RESERVE.test(a.getAttribute('href'))) return;
   e.preventDefault();
   e.stopPropagation();
+  fermerMenusDeroulants();
   if (mainNav) mainNav.classList.add('open');
   ouvrirMenuAcces();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }, true);
+
+/* ---------- 1 ter. Menus déroulants de la barre de navigation (« Les classes », « Méthodes ») ---------- */
+const MENUS = [...document.querySelectorAll('.classes-nav')].map(nav => {
+  const btn = nav.querySelector('.classes-btn');
+  const menu = nav.querySelector('.classes-menu');
+  return { nav, btn, menu };
+}).filter(m => m.btn && m.menu);
+function fermerMenusDeroulants(sauf) {
+  MENUS.forEach(m => { if (m !== sauf) { m.menu.hidden = true; m.btn.setAttribute('aria-expanded', 'false'); } });
+}
+if (MENUS.length) {
+  const survol = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  MENUS.forEach(m => {
+    const ouvrir = () => { fermerMenusDeroulants(m); fermerMenuAcces(); m.menu.hidden = false; m.btn.setAttribute('aria-expanded', 'true'); };
+    const fermer = () => { m.menu.hidden = true; m.btn.setAttribute('aria-expanded', 'false'); };
+    m.btn.addEventListener('click', e => {
+      e.stopPropagation();
+      /* à la souris (menu déjà ouvert par le survol), un clic le laisse ouvert ; au clavier ou au doigt, il bascule */
+      if (survol && e.detail > 0) ouvrir();
+      else m.menu.hidden ? ouvrir() : fermer();
+    });
+    m.nav.addEventListener('focusout', e => { if (!m.nav.contains(e.relatedTarget)) fermer(); });
+    if (survol) {
+      let minuterie;
+      m.nav.addEventListener('mouseenter', () => { clearTimeout(minuterie); ouvrir(); });
+      m.nav.addEventListener('mouseleave', () => { minuterie = setTimeout(fermer, 200); });
+    }
+    /* ressources réservées (méthodes) : petit cadenas tant que l'accès est fermé */
+    if (!accesOuvert()) m.menu.querySelectorAll('a[href]').forEach(a => {
+      if (RESERVE.test(a.getAttribute('href'))) { a.classList.add('menu-verrou'); a.title = 'Ressource réservée : code d’accès nécessaire'; }
+    });
+  });
+  document.addEventListener('click', e => { if (!MENUS.some(m => m.nav.contains(e.target))) fermerMenusDeroulants(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const ouvert = MENUS.find(m => !m.menu.hidden);
+    if (ouvert) { fermerMenusDeroulants(); ouvert.btn.focus(); }
+  });
+}
 
 /* ---------- 2. Construction des cartes à partir de ressources.js ---------- */
 const TYPES = {
