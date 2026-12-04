@@ -268,31 +268,35 @@ document.querySelectorAll('.class-card').forEach(card => {
   if (c) c.textContent = compte(card.dataset.level);
 });
 
-/* Accueil : liste automatique de toutes les simulations (encadré « Simulations interactives ») */
-const simList = document.getElementById('simList');
-if (simList && ressourcesOk) {
+/* Accueil : listes automatiques de toutes les simulations et de toutes les animations
+   (encadrés « Simulations interactives » et « Animations »), construites à partir de ressources.js */
+function remplirListe(idListe, type, prefixe) {
+  const liste = document.getElementById(idListe);
+  if (!liste || !ressourcesOk) return;
   const ordre = ['6e', '4e', '3e'];
-  const sims = [];
+  const items = [];
   RESSOURCES.forEach(r => {
-    const v = r.liens && r.liens.simulation;
+    const v = r.liens && r.liens[type];
     if (!v) return;
     /* une adresse seule : on affiche le titre du chapitre ; une liste : le texte de chaque bouton */
-    const liste = Array.isArray(v) ? v.map(l => ({ nom: (l.texte || r.titre).replace(/^Simulation\s*:\s*/i, ''), url: l.url }))
-                                   : [{ nom: r.titre, url: v }];
-    liste.forEach(l => sims.push({ niveau: r.niveau, code: r.code, nom: l.nom, url: l.url }));
+    const l2 = Array.isArray(v) ? v.map(l => ({ nom: (l.texte || r.titre).replace(prefixe, ''), url: l.url }))
+                                : [{ nom: r.titre, url: v }];
+    l2.forEach(l => items.push({ niveau: r.niveau, code: r.code, nom: l.nom, url: l.url }));
   });
-  sims.sort((a, b) => ordre.indexOf(a.niveau) - ordre.indexOf(b.niveau));
-  sims.forEach(sm => {
+  items.sort((a, b) => ordre.indexOf(a.niveau) - ordre.indexOf(b.niveau));
+  items.forEach(it => {
     const li = el('li', 'sim-item');
-    li.dataset.level = sm.niveau;
-    li.appendChild(el('span', 'sim-level', sm.niveau));
-    const a = el('a', '', (sm.code ? sm.code + ' · ' : '') + sm.nom.charAt(0).toUpperCase() + sm.nom.slice(1) + ' ↗');
-    a.href = sm.url; a.target = '_blank'; a.rel = 'noopener';
+    li.dataset.level = it.niveau;
+    li.appendChild(el('span', 'sim-level', it.niveau));
+    const a = el('a', '', (it.code ? it.code + ' · ' : '') + it.nom.charAt(0).toUpperCase() + it.nom.slice(1) + ' ↗');
+    a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
     li.appendChild(a);
-    simList.appendChild(li);
+    liste.appendChild(li);
   });
-  if (!sims.length) simList.appendChild(el('li', '', 'Bientôt disponible.'));
+  if (!items.length) liste.appendChild(el('li', '', 'Bientôt disponible.'));
 }
+remplirListe('simList', 'simulation', /^Simulation\s*:\s*/i);
+remplirListe('animList', 'animation', /^Animation\s*:\s*/i);
 
 /* Accueil : cadenas sur les liens fixes vers les ressources réservées */
 if (!accesOuvert()) {

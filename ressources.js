@@ -137,7 +137,9 @@ const RESSOURCES = [
       activite: "interactif/E2-activite-intensite-du-courant-4e.html",
       quiz: "interactif/E2-quiz-intensite-du-courant-4e.html",
       exercices: "interactif/E2-exercices-intensite-du-courant-4e.html",
-      animation: "interactif/E2-animation-ampermetre-serie-4e.html"
+      animation: [
+        { texte: "Animation : brancher un ampèremètre", url: "interactif/E2-animation-ampermetre-serie-4e.html" }
+      ]
     }
   },
 
@@ -155,7 +157,9 @@ const RESSOURCES = [
       activite: "interactif/E3-activite-tension-electrique-4e.html",
       quiz: "interactif/E3-quiz-tension-electrique-4e.html",
       exercices: "interactif/E3-exercices-tension-electrique-4e.html",
-      animation: "interactif/E3-animation-voltmetre-derivation-4e.html"
+      animation: [
+        { texte: "Animation : brancher un voltmètre", url: "interactif/E3-animation-voltmetre-derivation-4e.html" }
+      ]
     }
   },
 
@@ -282,7 +286,9 @@ const RESSOURCES = [
       activite: "interactif/C2-activite-effet-de-serre-et-climat-3e.html",
       quiz: "interactif/C2-quiz-effet-de-serre-et-climat-3e.html",
       exercices: "interactif/C2-exercices-effet-de-serre-et-climat-3e.html",
-      animation: "interactif/C2-animation-effet-de-serre-3e.html"
+      animation: [
+        { texte: "Animation : l’effet de serre", url: "interactif/C2-animation-effet-de-serre-3e.html" }
+      ]
     }
   }
 
