@@ -100,7 +100,7 @@ footer{color:var(--soft);font-size:13px}
       <p class="lead">Activité d'électricité, 4e. Pour chaque résistor, utilise le code des couleurs pour trouver sa résistance <i>R</i>, puis calcule les valeurs minimale et maximale permises par sa tolérance.</p>
     </div>
     <div class="score" aria-live="polite">
-      <div><b id="sc">0</b> / <span id="tot">15</span> réponses justes</div>
+      <div><b id="sc">0</b> / <span id="tot">12</span> réponses justes</div>
       <div class="meter"><i id="bar"></i></div>
       <button id="reset" type="button">Tout effacer</button>
     </div>
@@ -115,13 +115,13 @@ footer{color:var(--soft);font-size:13px}
         <ol>
           <li>Place le résistor avec l'anneau de tolérance (souvent or ou argent, un peu séparé des autres) <b>à droite</b>.</li>
           <li>1<sup>er</sup> anneau → 1<sup>er</sup> chiffre ; 2<sup>e</sup> anneau → 2<sup>e</sup> chiffre.</li>
-          <li>3<sup>e</sup> anneau → multiplicateur : on multiplie le nombre à deux chiffres par cette valeur. On obtient <i>R</i> en ohms (Ω).</li>
+          <li>3<sup>e</sup> anneau → multiplicateur : on multiplie le nombre à deux chiffres par cette valeur, donnée en Ω, kΩ ou MΩ. On obtient <i>R</i>.</li>
           <li>4<sup>e</sup> anneau → tolérance <i>t</i> en % : la vraie valeur peut s'écarter de <i>R</i> de ± <i>t</i> %.</li>
         </ol>
         <div class="formula">
           <span>ΔR = R × t ÷ 100</span><span>R<sub>min</sub> = R − ΔR</span><span>R<sub>max</sub> = R + ΔR</span>
         </div>
-        <p class="hint" style="margin-top:12px">Exemple : rouge, violet, jaune, or → 27 × 10 000 = 270 000 Ω = 270 kΩ ; ΔR = 270 000 × 5 ÷ 100 = 13 500 Ω ; R<sub>min</sub> = 256 500 Ω et R<sub>max</sub> = 283 500 Ω. Rappel : 1 kΩ = 1 000 Ω et 1 MΩ = 1 000 000 Ω.</p>
+        <p class="hint" style="margin-top:12px">Exemple : rouge, violet, jaune, or → R = 27 × 10 kΩ = 270 kΩ = 270 000 Ω ; ΔR = 270 000 × 5 ÷ 100 = 13 500 Ω ; R<sub>min</sub> = 256 500 Ω et R<sub>max</sub> = 283 500 Ω. Rappel : 1 kΩ = 1 000 Ω et 1 MΩ = 1 000 000 Ω.</p>
       </section>
       <div id="list"></div>
       <footer>Les valeurs peuvent être écrites avec une virgule (ex. 4,7) en choisissant l'unité dans la liste.</footer>
@@ -159,7 +159,7 @@ const C={
   argent:{h:'url(#gAr)',f:'#b8bec6',d:null,m:0.01,t:10}
 };
 const nf=(x,d=4)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d});
-const mtxt=m=>m>=1?'× '+nf(m):'× '+nf(m,2);
+const mtxt=m=>'× '+(m>=1e9?nf(m/1e9)+' GΩ':m>=1e6?nf(m/1e6)+' MΩ':m>=1e3?nf(m/1e3)+' kΩ':nf(m,2)+' Ω');
 
 document.getElementById('tb').innerHTML=Object.entries(C).map(([n,c])=>`<tr><td><span class="sw" style="background:${c.f||c.h}"></span>${n}</td><td>${c.d===null||c.d===0?(c.d===0?'–':'–'):c.d}</td><td>${c.d===null?'–':c.d}</td><td>${mtxt(c.m)}</td><td>${c.t===null?'–':'± '+nf(c.t)+' %'}</td></tr>`).join('');
 
@@ -167,7 +167,6 @@ const EX=[
   ['jaune','violet','rouge','or'],
   ['marron','noir','orange','argent'],
   ['rouge','rouge','marron','marron'],
-  ['orange','blanc','noir','rouge'],
   ['vert','bleu','rouge','vert']
 ];
 const TOLS=['vert','marron','rouge','or','argent'];
