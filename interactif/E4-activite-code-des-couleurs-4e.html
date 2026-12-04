@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<script src="../acces.js" data-protege></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E4 · Code des couleurs : activité</title>
+<link rel="icon" href="../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/icons/apple-touch-icon.png?v=3">
+<link rel="manifest" href="../site.webmanifest?v=3">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=3" color="#2f62d6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : fiche d'activité de physique-chimie, 4e, claire et rassurante
+   IDEA une fiche de TP posée sur la paillasse, avec le gabarit du code couleurs à côté
+   PICTURE chaque exercice est un résistor dessiné en grand avec ses 4 anneaux
+   COLOUR fond blanc, encre bleu nuit, corps de résistor beige, accent orange électrique, vert/rouge pour la correction
+   TYPE Lexend (lisibilité élèves) en 700 pour les titres, 400 pour le texte
+   LAYOUT ordinateur : exercices à gauche, code couleurs collant à droite ; téléphone : bouton flottant qui ouvre le code */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151c);--ink:light-dark(#14213d,#e8ecf3);--soft:light-dark(#5a6478,#9aa4b5);--panel:light-dark(#f4f1ea,#1a2029);--line:light-dark(#d9d3c6,#2d3542);--acc:light-dark(#e8590c,#ff8a3d);--ok:light-dark(#2b8a3e,#69db7c);--ko:light-dark(#c92a2a,#ff8787);--field:light-dark(#ffffff,#0d1117)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+h2{font-size:24px;font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{margin-top:12px;max-width:62ch;color:var(--soft)}
+.score{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.score b{font-size:34px;font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 12px}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
+.side{position:sticky;top:16px}
+.code{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.code h2{font-size:20px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--soft);text-align:center;padding:4px;font-size:13px;line-height:1.2}
+td{padding:4px;text-align:center;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left}
+.sw{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:8px;border:1px solid #0004}
+.code .note{font-size:13px;color:var(--soft);margin-top:10px}
+.mini{width:100%;height:auto;display:block;margin:4px 0 6px}
+.mini text{font:500 12px Lexend,sans-serif;fill:var(--ink)}
+.method{border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:28px}
+.method ol{margin:12px 0 0;padding-left:22px}
+.method li{margin:6px 0}
+.formula{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.formula span{background:var(--panel);border-radius:10px;padding:8px 12px;font-weight:500;white-space:nowrap}
+.ex{border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:22px;scroll-margin-top:16px}
+.ex.done{border-color:var(--ok)}
+.exhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.cols{color:var(--soft);font-size:15px}
+.res{width:100%;height:auto;display:block;margin:10px 0 6px;max-height:150px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:8px}
+.q label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.in{display:flex;gap:6px}
+.in input{flex:1;width:100%}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:6px 10px}
+select{padding:6px 4px;flex:none}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--field))}
+input.bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 10%,var(--field))}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);padding:8px 16px;cursor:pointer;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg)}
+button:hover{border-color:var(--acc)}
+button:active{transform:translateY(1px)}
+.fb{font-size:15px;font-weight:500}
+.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+.corr{margin-top:14px;background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px}
+.corr p{margin:4px 0}
+.hint{font-size:13px;color:var(--soft);margin-top:6px}
+.fab{display:none}
+.sheetx{display:none}
+footer{color:var(--soft);font-size:13px}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:auto 0 0 0;top:auto;z-index:20;max-height:78vh;overflow:auto;transform:translateY(105%);transition:transform .3s;padding:0}.side.open{transform:none}.code{border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0003;padding-bottom:max(16px,env(safe-area-inset-bottom))}.sheetx{display:block;margin-left:auto}.fab{display:block;position:fixed;right:16px;bottom:16px;z-index:19;background:var(--acc);color:#fff;border:0;border-radius:24px;padding:10px 18px;box-shadow:0 4px 14px #0004}}
+@media(max-width:700px){.top .wrap{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Lire la valeur d'un résistor avec le code des couleurs</h1>
+      <p class="lead">Activité d'électricité, 4e. Pour chaque résistor, utilise le code des couleurs pour trouver sa résistance <i>R</i>, puis calcule les valeurs minimale et maximale permises par sa tolérance.</p>
+    </div>
+    <div class="score" aria-live="polite">
+      <div><b id="sc">0</b> / <span id="tot">24</span> réponses justes</div>
+      <div class="meter"><i id="bar"></i></div>
+      <button id="reset" type="button">Tout effacer</button>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap main">
+    <main>
+      <section class="method">
+        <h2>Méthode</h2>
+        <ol>
+          <li>Place le résistor avec l'anneau de tolérance (souvent or ou argent, un peu séparé des autres) <b>à droite</b>.</li>
+          <li>1<sup>er</sup> anneau → 1<sup>er</sup> chiffre ; 2<sup>e</sup> anneau → 2<sup>e</sup> chiffre.</li>
+          <li>3<sup>e</sup> anneau → multiplicateur : on multiplie le nombre à deux chiffres par cette valeur. On obtient <i>R</i> en ohms (Ω).</li>
+          <li>4<sup>e</sup> anneau → tolérance <i>t</i> en % : la vraie valeur peut s'écarter de <i>R</i> de ± <i>t</i> %.</li>
+        </ol>
+        <div class="formula">
+          <span>ΔR = R × t ÷ 100</span><span>R<sub>min</sub> = R − ΔR</span><span>R<sub>max</sub> = R + ΔR</span>
+        </div>
+        <p class="hint" style="margin-top:12px">Exemple : rouge, violet, jaune, or → 27 × 10 000 = 270 000 Ω = 270 kΩ ; ΔR = 270 000 × 5 ÷ 100 = 13 500 Ω ; R<sub>min</sub> = 256 500 Ω et R<sub>max</sub> = 283 500 Ω. Rappel : 1 kΩ = 1 000 Ω et 1 MΩ = 1 000 000 Ω.</p>
+      </section>
+      <div id="list"></div>
+      <footer>Les valeurs peuvent être écrites avec une virgule (ex. 4,7) en choisissant l'unité dans la liste.</footer>
+    </main>
+
+    <aside class="side" id="side" aria-label="Code des couleurs">
+      <div class="code">
+        <div style="display:flex;align-items:center;gap:10px"><h2>Code des couleurs</h2><button type="button" class="sheetx" id="close">Fermer</button></div>
+        <svg class="mini" viewBox="0 0 340 96" aria-hidden="true" id="mini"></svg>
+        <table>
+          <thead><tr><th>Couleur</th><th>1<sup>er</sup><br>chiffre</th><th>2<sup>e</sup><br>chiffre</th><th>Multi-<br>plicateur</th><th>Tolé-<br>rance</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+        <p class="note">Le noir n'est jamais utilisé pour le 1<sup>er</sup> anneau. Code normalisé (norme internationale IEC 60062).</p>
+      </div>
+    </aside>
+  </div>
+</div>
+<button type="button" class="fab" id="fab">Code des couleurs</button>
+
+<script>
+{
+const C={
+  noir:{h:'#111111',d:0,m:1,t:null},
+  marron:{h:'#7b3f1d',d:1,m:10,t:1},
+  rouge:{h:'#d62828',d:2,m:100,t:2},
+  orange:{h:'#f77f00',d:3,m:1e3,t:null},
+  jaune:{h:'#ffd60a',d:4,m:1e4,t:null},
+  vert:{h:'#2b9348',d:5,m:1e5,t:0.5},
+  bleu:{h:'#1d4ed8',d:6,m:1e6,t:0.25},
+  violet:{h:'#7b2cbf',d:7,m:1e7,t:0.1},
+  gris:{h:'#8d939b',d:8,m:1e8,t:0.05},
+  blanc:{h:'#ffffff',d:9,m:1e9,t:null},
+  or:{h:'url(#gOr)',f:'#c9a227',d:null,m:0.1,t:5},
+  argent:{h:'url(#gAr)',f:'#b8bec6',d:null,m:0.01,t:10}
+};
+const nf=(x,d=4)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d});
+const mtxt=m=>m>=1?'× '+nf(m):'× '+nf(m,2);
+
+document.getElementById('tb').innerHTML=Object.entries(C).map(([n,c])=>`<tr><td><span class="sw" style="background:${c.f||c.h}"></span>${n}</td><td>${c.d===null||c.d===0?(c.d===0?'–':'–'):c.d}</td><td>${c.d===null?'–':c.d}</td><td>${mtxt(c.m)}</td><td>${c.t===null?'–':'± '+nf(c.t)+' %'}</td></tr>`).join('');
+
+const EX=[
+  ['jaune','violet','rouge','or'],
+  ['marron','noir','orange','argent'],
+  ['rouge','rouge','marron','marron'],
+  ['orange','blanc','noir','rouge'],
+  ['vert','bleu','rouge','vert'],
+  ['bleu','gris','jaune','or'],
+  ['marron','vert','vert','argent'],
+  ['gris','rouge','orange','marron']
+];
+const TOLS=['vert','marron','rouge','or','argent'];
+
+const defs=`<defs>
+<linearGradient id="gOr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc7a"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6a10"/></linearGradient>
+<linearGradient id="gAr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f7"/><stop offset=".5" stop-color="#b8bec6"/><stop offset="1" stop-color="#7d848d"/></linearGradient>
+<linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2b8"/><stop offset=".55" stop-color="#e3c48b"/><stop offset="1" stop-color="#b8945a"/></linearGradient>
+<linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="gLead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset="1" stop-color="#868e96"/></linearGradient>
+</defs>`;
+
+function resistor(b,labels){
+  const xs=[128,160,192,270];
+  const body=`<path d="M86 30 Q86 20 106 20 Q122 20 130 28 L270 28 Q278 20 294 20 Q314 20 314 30 L314 80 Q314 90 294 90 Q278 90 270 82 L130 82 Q122 90 106 90 Q86 90 86 80 Z"`;
+  let s=defs+`<ellipse cx="200" cy="100" rx="130" ry="5" fill="#000" opacity=".12"/>
+<rect x="10" y="52" width="80" height="6" rx="3" fill="url(#gLead)"/><rect x="310" y="52" width="80" height="6" rx="3" fill="url(#gLead)"/>
+<clipPath id="cp${labels?'L':'S'}${b.join('')}">${body}/></clipPath>
+${body} fill="url(#gBody)" stroke="#8a6d3b" stroke-width="1"/>
+<g clip-path="url(#cp${labels?'L':'S'}${b.join('')})">${b.map((c,i)=>`<rect x="${xs[i]}" y="10" width="${i===3?18:16}" height="90" fill="${C[c].h}"/>`).join('')}
+<rect x="80" y="10" width="240" height="90" fill="url(#gShade)"/></g>`;
+  if(labels){
+    const L=['1er chiffre','2e chiffre','multiplicateur','tolérance'];
+    s+=b.map((c,i)=>'').join('');
+  }
+  return s;
+}
+
+// mini schéma du code
+const mini=document.getElementById('mini');
+mini.innerHTML=defs+`<g transform="translate(-30,-12) scale(1)">${resistor(['jaune','violet','rouge','or'],true).replace(defs,'')}</g>`;
+mini.setAttribute('viewBox','0 0 340 120');
+mini.innerHTML+=`<g>${[[106,'1er'],[138,'2e'],[170,'×'],[249,'tolérance']].map(([x,t])=>`<line x1="${x}" y1="88" x2="${x}" y2="100" stroke="currentColor" opacity=".5"/><text x="${x}" y="114" text-anchor="middle">${t}</text>`).join('')}</g>`;
+
+function solve(b){
+  const R=(C[b[0]].d*10+C[b[1]].d)*C[b[2]].m;
+  const t=C[b[3]].t;
+  const dR=R*t/100;
+  return {R:+R.toPrecision(10),t,dR:+dR.toPrecision(10),min:+(R-dR).toPrecision(10),max:+(R+dR).toPrecision(10)};
+}
+function pretty(v){
+  if(v>=1e6)return nf(v/1e6)+' MΩ';
+  if(v>=1e3)return nf(v/1e3)+' kΩ';
+  return nf(v)+' Ω';
+}
+const units=`<option value="1">Ω</option><option value="1000">kΩ</option><option value="1000000">MΩ</option>`;
+const field=(id,lab)=>`<div><label for="${id}">${lab}</label><div class="in"><input id="${id}" inputmode="decimal" autocomplete="off"><select id="${id}u" aria-label="unité">${units}</select></div></div>`;
+
+let list=EX.map(b=>b.slice());
+let store={};
+try{store=JSON.parse(localStorage.getItem('e4-code-couleurs')||'{}')}catch(e){}
+if(store.list&&store.list.length===EX.length)list=store.list;
+
+function card(b,i){
+  const id='e'+i;
+  return `<article class="ex" id="${id}">
+  <div class="exhead"><h3>Résistor ${i+1}</h3><span class="cols">${b.join(' – ')}</span></div>
+  <svg class="res" viewBox="0 0 400 110" role="img" aria-label="Résistor aux anneaux ${b.join(', ')}">${resistor(b)}</svg>
+  <div class="q">${field(id+'r','Résistance R =')}${field(id+'n','Valeur minimale R<sub>min</sub> =')}${field(id+'x','Valeur maximale R<sub>max</sub> =')}</div>
+  <div class="act"><button type="button" class="pri" data-c="${i}">Vérifier</button><button type="button" data-s="${i}">Voir la correction</button><button type="button" data-n="${i}">Autres couleurs</button><span class="fb" id="${id}f" aria-live="polite"></span></div>
+  <div class="corr" id="${id}k" hidden></div>
+</article>`;
+}
+function render(){
+  document.getElementById('list').innerHTML=list.map(card).join('');
+  document.getElementById('tot').textContent=list.length*3;
+  const v=store.v||{};
+  for(const k in v){const el=document.getElementById(k);if(el)el.value=v[k];}
+  list.forEach((b,i)=>{if(store.checked&&store.checked[i])check(i,true)});
+  score();
+}
+function save(){
+  const v={};document.querySelectorAll('#list input,#list select').forEach(e=>{if(e.value)v[e.id]=e.value});
+  store.v=v;store.list=list;
+  try{localStorage.setItem('e4-code-couleurs',JSON.stringify(store))}catch(e){}
+}
+function read(id){
+  const raw=document.getElementById(id).value.trim().replace(/\s/g,'').replace(',','.');
+  if(raw==='')return null;
+  const x=parseFloat(raw);
+  if(!isFinite(x)||!/^[0-9]*\.?[0-9]+$/.test(raw))return NaN;
+  return x*(+document.getElementById(id+'u').value);
+}
+const near=(a,b)=>Math.abs(a-b)<=Math.max(1e-9,Math.abs(b)*1e-3);
+let good={};
+function check(i,quiet){
+  const s=solve(list[i]),id='e'+i;
+  const parts=[['r',s.R],['n',s.min],['x',s.max]];
+  let ok=0,empty=0;
+  parts.forEach(([k,v])=>{
+    const el=document.getElementById(id+k),x=read(id+k);
+    el.classList.remove('good','bad');
+    if(x===null){empty++;return}
+    if(!isNaN(x)&&near(x,v)){el.classList.add('good');ok++}else el.classList.add('bad');
+  });
+  good[i]=ok;
+  const f=document.getElementById(id+'f');
+  f.className='fb '+(ok===3?'ok':'ko');
+  f.textContent=ok===3?'Bravo, tout est juste !':empty===3?'Remplis au moins une case.':`${ok} / 3 juste${ok>1?'s':''}.`+(ok+empty<3?" Vérifie les cases en rouge (et l'unité choisie).":'')+(empty?` ${empty} case${empty>1?'s':''} encore vide${empty>1?'s':''}.`:'');
+  document.getElementById(id).classList.toggle('done',ok===3);
+  store.checked=store.checked||{};store.checked[i]=true;
+  if(!quiet)save();
+  score();
+}
+function correction(i){
+  const b=list[i],s=solve(b),k=document.getElementById('e'+i+'k');
+  const c=b.map(n=>C[n]);
+  k.innerHTML=`<p><b>Chiffres :</b> ${b[0]} → ${c[0].d}, ${b[1]} → ${c[1].d}, soit ${c[0].d}${c[1].d}.</p>
+<p><b>Multiplicateur :</b> ${b[2]} → ${mtxt(c[2].m)}, donc R = ${c[0].d}${c[1].d} ${mtxt(c[2].m)} = <b>${nf(s.R)} Ω</b>${s.R>=1e3?' = <b>'+pretty(s.R)+'</b>':''}.</p>
+<p><b>Tolérance :</b> ${b[3]} → ± ${nf(s.t)} %, donc ΔR = ${nf(s.R)} × ${nf(s.t)} ÷ 100 = ${nf(s.dR)} Ω.</p>
+<p><b>R<sub>min</sub></b> = ${nf(s.R)} − ${nf(s.dR)} = <b>${nf(s.min)} Ω</b>${s.min>=1e3?' ('+pretty(s.min)+')':''} ; <b>R<sub>max</sub></b> = ${nf(s.R)} + ${nf(s.dR)} = <b>${nf(s.max)} Ω</b>${s.max>=1e3?' ('+pretty(s.max)+')':''}.</p>`;
+  k.hidden=!k.hidden;
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function fresh(i){
+  const digits=['marron','rouge','orange','jaune','vert','bleu','violet','gris','blanc'];
+  const all=['noir',...digits];
+  list[i]=[pick(digits),pick(all),pick(['noir','marron','rouge','orange','jaune','vert']),pick(TOLS)];
+  const v=store.v||{};for(const key in v)if(key.startsWith('e'+i)&&/^e\d+[rnx]u?$/.test(key)&&key.match(/^e(\d+)/)[1]==String(i))delete v[key];
+  if(store.checked)delete store.checked[i];delete good[i];
+  const tmp=document.createElement('div');tmp.innerHTML=card(list[i],i);
+  document.getElementById('e'+i).replaceWith(tmp.firstElementChild);
+  save();score();
+}
+function score(){
+  const n=Object.values(good).reduce((a,b)=>a+b,0),t=list.length*3;
+  document.getElementById('sc').textContent=n;
+  document.getElementById('bar').style.width=(100*n/t)+'%';
+}
+
+document.getElementById('list').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.c)check(+t.dataset.c);
+  else if(t.dataset.s)correction(+t.dataset.s);
+  else if(t.dataset.n)fresh(+t.dataset.n);
+});
+document.getElementById('list').addEventListener('input',e=>{e.target.classList.remove('good','bad');save()});
+document.getElementById('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){const a=e.target.closest('.ex');check(+a.id.slice(1))}});
+document.getElementById('reset').addEventListener('click',()=>{store={};good={};list=EX.map(b=>b.slice());try{localStorage.removeItem('e4-code-couleurs')}catch(e){}render()});
+const side=document.getElementById('side');
+document.getElementById('fab').addEventListener('click',()=>side.classList.toggle('open'));
+document.getElementById('close').addEventListener('click',()=>side.classList.remove('open'));
+render();
+}
+</script>
+<footer class="copyright" style="text-align:center;font-size:.8rem;color:#53697c;padding:14px 16px 26px;margin:0">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+</body>
+</html>

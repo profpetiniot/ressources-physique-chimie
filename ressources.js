@@ -166,11 +166,14 @@ const RESSOURCES = [
     partie: "Électricité",
     titre: "La résistance",
     description: "Chapitre E4 : La résistance électrique.",
-    motsCles: "cours résistance résistor loi d'ohm ohmmètre caractéristique simulation",
+    motsCles: "cours résistance résistor loi d'ohm ohmmètre caractéristique simulation code des couleurs anneaux tolérance",
     liens: {
       pdf: "pdf/E4-la-resistance-4e.pdf",
       carte: "interactif/E4-carte-mentale-la-resistance-4e.html",
-      activite: "interactif/E4-activite-la-resistance-4e.html",
+      activite: [
+        { texte: "Activité interactive", url: "interactif/E4-activite-la-resistance-4e.html" },
+        { texte: "Activité interactive : le code des couleurs", url: "interactif/E4-activite-code-des-couleurs-4e.html" }
+      ],
       quiz: "interactif/E4-quiz-la-resistance-4e.html",
       exercices: "interactif/E4-exercices-la-resistance-4e.html",
       simulation: "interactif/E4-simulation-loi-d-ohm-4e.html"
