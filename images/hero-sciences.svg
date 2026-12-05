@@ -182,7 +182,7 @@
 <circle cx="372" cy="394" r="21.5" fill="none" stroke="#2c343d" stroke-width="2"/>
 <circle cx="372" cy="394" r="16.8" fill="#11161b"/>
 <circle cx="372" cy="394" r="13.2" fill="#3a434d"/>
-<path d="M381,386 A12,12 0 0 1 383,400 L379,398 A8,8 0 0 0 378,389 Z" fill="#e8eef5"/>
+<path d="M381,386 A12,12 0 0 1 383,400 L379,398 A8,8 0 0 0 378,389 Z" fill="#e3262c"/>
 <g><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(0 372 394)"/><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(72 372 394)"/><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(144 372 394)"/><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(216 372 394)"/><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(288 372 394)"/><circle cx="372" cy="394" r="16.6" fill="none" stroke="#d9e1e8" stroke-width="1.6"/><circle cx="372" cy="394" r="4.6" fill="#2a3138" stroke="#c9d2da" stroke-width="1.2"/>
 <animateTransform attributeName="transform" type="rotate" from="0 372 394" to="360 372 394" dur="1.4s" repeatCount="indefinite"/></g>
 <path d="M358,385 A17,17 0 0 1 368,378" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/>
@@ -190,7 +190,7 @@
 <circle cx="488" cy="394" r="21.5" fill="none" stroke="#2c343d" stroke-width="2"/>
 <circle cx="488" cy="394" r="16.8" fill="#11161b"/>
 <circle cx="488" cy="394" r="13.2" fill="#3a434d"/>
-<path d="M497,386 A12,12 0 0 1 499,400 L495,398 A8,8 0 0 0 494,389 Z" fill="#e8eef5"/>
+<path d="M497,386 A12,12 0 0 1 499,400 L495,398 A8,8 0 0 0 494,389 Z" fill="#e3262c"/>
 <g><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(0 488 394)"/><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(72 488 394)"/><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(144 488 394)"/><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(216 488 394)"/><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(288 488 394)"/><circle cx="488" cy="394" r="16.6" fill="none" stroke="#d9e1e8" stroke-width="1.6"/><circle cx="488" cy="394" r="4.6" fill="#2a3138" stroke="#c9d2da" stroke-width="1.2"/>
 <animateTransform attributeName="transform" type="rotate" from="0 488 394" to="360 488 394" dur="1.4s" repeatCount="indefinite"/></g>
 <path d="M474,385 A17,17 0 0 1 484,378" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/>
