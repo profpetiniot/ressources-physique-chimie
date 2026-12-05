@@ -39,4 +39,5 @@ dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dan
 - `classe-6e.html`, `classe-4e.html`, `classe-3e.html` : pages de niveau (cartes générées par `script.js`).
 - `pdf/` : les cours ; `interactif/` : cartes mentales, activités, quiz, exercices, animations, simulations.
 - Nommage : `RÉFÉRENCE-type-sujet-classe.html` (voir `README.md`).
+- Cache : après une modification de `ressources.js`, `script.js` ou `style.css`, augmenter le numéro `?v=` correspondant dans `index.html` et les pages `classe-*.html`.
 - Icônes : en cas de changement d'icône, augmenter le numéro `?v=` dans toutes les pages (Safari garde les icônes en cache).
