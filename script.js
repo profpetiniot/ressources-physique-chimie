@@ -176,7 +176,8 @@ function creerCarte(r) {
    Chaque ressource choisit sa partie avec le champ « partie » dans ressources.js.
    Un niveau absent de cette liste affiche ses cartes sans découpage. */
 const PARTIES = {
-  '4e': ['Électricité', 'Chimie', 'Mécanique', 'Signaux']
+  '4e': ['Électricité', 'Chimie', 'Mécanique', 'Signaux'],
+  '3e': ['Énergie', 'Climat et effet de serre', 'Électricité', 'Chimie', 'Mécanique']
 };
 
 /* Niveau de la page : <body data-niveau="6e"> sur classe-6e.html, etc. (absent sur l'accueil) */

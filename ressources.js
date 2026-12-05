@@ -16,6 +16,7 @@
    - code        : le code du chapitre ("A1", "B2"...) ou "" s'il n'y en a pas
    - partie      : (facultatif) la grande partie du programme où ranger la carte.
                    En 4e : "Électricité", "Chimie", "Mécanique" ou "Signaux".
+                   En 3e : "Énergie", "Climat et effet de serre", "Électricité", "Chimie" ou "Mécanique".
    - titre       : le titre affiché sur la carte
    - description : une ou deux phrases
    - motsCles    : mots que la barre de recherche doit reconnaître (séparés par des espaces)
@@ -208,6 +209,7 @@ const RESSOURCES = [
     niveau: "3e",
     type: "cours",
     code: "En1",
+    partie: "Énergie",
     titre: "Notion d'énergie et généralités",
     description: "Chapitre En1 : définition et unité de l'énergie, formes et sources d'énergie, énergies renouvelables ou non, conservation de l'énergie et rendement.",
     motsCles: "cours énergie joule kWh formes sources renouvelable non-renouvelable fossile conservation convertisseur chaîne énergétique rendement",
@@ -224,6 +226,7 @@ const RESSOURCES = [
     niveau: "3e",
     type: "cours",
     code: "E1",
+    partie: "Électricité",
     titre: "Comment produit-on l'électricité ?",
     description: "Chapitre E1 : l'alternateur et l'induction, les chaînes énergétiques des centrales, la production d'électricité en France et les avantages et inconvénients de chaque centrale.",
     motsCles: "cours électricité production alternateur aimant bobine induction centrale nucléaire thermique hydroélectrique éolienne photovoltaïque chaîne énergétique",
@@ -240,6 +243,7 @@ const RESSOURCES = [
     niveau: "3e",
     type: "cours",
     code: "E2",
+    partie: "Électricité",
     titre: "Les tensions alternatives",
     description: "Chapitre E2 : tension continue ou alternative, GBF, tension maximale et efficace, période, fréquence et tension du secteur.",
     motsCles: "cours tension alternative continue GBF sinusoïdale période fréquence hertz efficace maximale secteur 230 V 50 Hz oscilloscope simulation DEL graphique",
@@ -257,6 +261,7 @@ const RESSOURCES = [
     niveau: "3e",
     type: "cours",
     code: "C1",
+    partie: "Climat et effet de serre",
     titre: "Le dioxyde de carbone (CO2)",
     description: "Chapitre C1 : qui produit le CO2, le cycle du carbone, l'empreinte carbone et comment la réduire.",
     motsCles: "cours dioxyde de carbone CO2 respiration combustion cycle du carbone empreinte carbone gaz à effet de serre climat développement durable simulation transport repas chauffage habitudes",
@@ -277,6 +282,7 @@ const RESSOURCES = [
     niveau: "3e",
     type: "cours",
     code: "C2",
+    partie: "Climat et effet de serre",
     titre: "Effet de serre et climat",
     description: "Chapitre C2 : le mécanisme de l'effet de serre, les gaz à effet de serre et l'accentuation de l'effet de serre par l'activité humaine.",
     motsCles: "cours effet de serre climat réchauffement climatique gaz à effet de serre GES infrarouge vapeur d'eau CO2 méthane ppm",

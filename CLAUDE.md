@@ -35,7 +35,7 @@ dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dan
 
 ## Organisation
 
-- `ressources.js` : la liste des cartes (seul fichier à modifier pour ajouter un chapitre). Champ `partie` pour la 4e.
+- `ressources.js` : la liste des cartes (seul fichier à modifier pour ajouter un chapitre). Champ `partie` pour la 4e et la 3e (liste des parties : constante `PARTIES` dans `script.js`).
 - `classe-6e.html`, `classe-4e.html`, `classe-3e.html` : pages de niveau (cartes générées par `script.js`).
 - `pdf/` : les cours ; `interactif/` : cartes mentales, activités, quiz, exercices, animations, simulations.
 - Nommage : `RÉFÉRENCE-type-sujet-classe.html` (voir `README.md`).
