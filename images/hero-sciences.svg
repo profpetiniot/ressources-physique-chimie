@@ -127,20 +127,21 @@
 <path d="M476,278 L477,265 L480,258 L483,265 L484,278" fill="none" stroke="#a65e0e" stroke-width="1.2"/>
 <path d="M475,262 q2.5,-7 5,0 q2.5,7 5,0" fill="none" stroke="#ff9d1f" stroke-width="1.8"/>
 <path d="M466,254 A16,16 0 0 1 477,246" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.6" stroke-linecap="round"/>
-<ellipse cx="448" cy="414" rx="116" ry="9" fill="url(#sh)"/><ellipse cx="470" cy="408" rx="90" ry="7" fill="#2b5a6a" fill-opacity=".14"/>
+<g transform="translate(340 415.5) scale(0.82) translate(-340 -415.5)"><ellipse cx="448" cy="414" rx="116" ry="9" fill="url(#sh)"/><ellipse cx="470" cy="408" rx="90" ry="7" fill="#2b5a6a" fill-opacity=".14"/></g>
 <polygon points="308.0,352.0 324.0,352.0 333.0,347.0 317.0,347.0" fill="#bfd2de" stroke="#bfd2de" stroke-width=".7" stroke-linejoin="round"/><polygon points="324.0,352.0 324.0,398.0 333.0,393.0 333.0,347.0" fill="#99a8b2" stroke="#99a8b2" stroke-width=".7" stroke-linejoin="round"/>
 <rect x="308" y="352" width="16" height="46" rx="2" fill="url(#steel)"/><rect x="311" y="357" width="10" height="15" rx="2" fill="#4a7f98"/>
 <polygon points="316,359 312,366 315,366 313.5,371 319,363 316,363 317.5,359" fill="#ffd45a"/>
 <circle cx="316" cy="384" r="2.2" fill="#3ddc84"/>
-<path d="M324,380 Q335,394 342,378" fill="none" stroke="#5b6777" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M324,380 Q333,396 341.6,384.8" fill="none" stroke="#5b6777" stroke-width="3.6" stroke-linecap="round"/>
 <defs>
-<linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#eef2f5"/><stop offset="1" stop-color="#c3ccd4"/></linearGradient>
+<linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34558c"/><stop offset=".5" stop-color="#1a2f57"/><stop offset="1" stop-color="#0c1833"/></linearGradient>
 <linearGradient id="carGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7f99"/><stop offset=".5" stop-color="#26394a"/><stop offset="1" stop-color="#121c26"/></linearGradient>
 <linearGradient id="carRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset="1" stop-color="#9aa6b1"/></linearGradient>
 <radialGradient id="carLed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#bff4ff" stop-opacity="0"/></radialGradient>
 </defs>
+<g transform="translate(340 415.5) scale(0.82) translate(-340 -415.5)">
 <!-- carrosserie -->
-<path d="M343,397 L339,388 L338,371 Q338,362 343,357 L349,352 Q357,348 368,346 L392,340 Q404,337 418,336.5 L436,336.5 Q446,337 452,340.5 L478,356 Q500,359 518,364 Q529,368 530,377 L531,388 Q530,395 524,397 L513,397 A25,25 0 0 0 463,397 L397,397 A25,25 0 0 0 347,397 Z" fill="url(#carBody)" stroke="#8d99a4" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M343,397 L339,388 L338,371 Q338,362 343,357 L349,352 Q357,348 368,346 L392,340 Q404,337 418,336.5 L436,336.5 Q446,337 452,340.5 L478,356 Q500,359 518,364 Q529,368 530,377 L531,388 Q530,395 524,397 L513,397 A25,25 0 0 0 463,397 L397,397 A25,25 0 0 0 347,397 Z" fill="url(#carBody)" stroke="#0a1529" stroke-width="1.2" stroke-linejoin="round"/>
 <!-- toit noir flottant + becquet -->
 <path d="M352,351 Q358,347.5 368,345.5 L392,339.5 Q404,336.5 418,336 L436,336 Q446,336.5 452,340 L455,342.5 L452,344 Q445,340.5 435,340 L418,340 Q405,340.5 394,343.5 L370,349 Q361,351 356,353 Z" fill="#161c22"/>
 <path d="M340,351.5 L360,345.5 L363,348 L345,355 Z" fill="#161c22"/>
@@ -152,18 +153,18 @@
 <!-- rétroviseur -->
 <path d="M452,352 L462,350.5 Q465,352 463,355 L453,356 Z" fill="#161c22"/>
 <!-- ligne de caisse et lignes de portes -->
-<path d="M346,366 Q420,361 516,368" fill="none" stroke="#e3262c" stroke-width="2.4" stroke-linecap="round"/><path d="M346,365.2 Q420,360.2 516,367.2" fill="none" stroke="#ff8a8a" stroke-opacity=".7" stroke-width=".7" stroke-linecap="round"/>
-<path d="M348,369.5 Q420,364.5 516,371.5" fill="none" stroke="#8d99a4" stroke-opacity=".45" stroke-width="1"/>
-<path d="M419,359 L417,393 M465,358 Q467,372 466,384" fill="none" stroke="#8d99a4" stroke-opacity=".7" stroke-width="1"/>
+<path d="M346,366 Q420,361 516,368" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M346,365.2 Q420,360.2 516,367.2" fill="none" stroke="#cfe0ff" stroke-opacity=".8" stroke-width=".7" stroke-linecap="round"/>
+<path d="M348,369.5 Q420,364.5 516,371.5" fill="none" stroke="#3d5d8f" stroke-opacity=".45" stroke-width="1"/>
+<path d="M419,359 L417,393 M465,358 Q467,372 466,384" fill="none" stroke="#3d5d8f" stroke-opacity=".7" stroke-width="1"/>
 <rect x="398" y="371" width="11" height="2.4" rx="1.2" fill="#161c22" fill-opacity=".8"/><rect x="443" y="371" width="11" height="2.4" rx="1.2" fill="#161c22" fill-opacity=".8"/>
 <!-- bas de caisse et passages de roues noirs, liseré rouge -->
 <path d="M397,397 L463,397 L462,391 L398,391 Z" fill="#161c22"/>
-<path d="M398,391.2 L462,391.2" stroke="#ff4b4b" stroke-width="1.2"/>
+<path d="M398,391.2 L462,391.2" stroke="#ffffff" stroke-width="1.2"/>
 <path d="M347,397 A25,25 0 0 1 397,397 L393.5,397 A21.5,21.5 0 0 0 350.5,397 Z" fill="#161c22"/>
 <path d="M463,397 A25,25 0 0 1 513,397 L509.5,397 A21.5,21.5 0 0 0 466.5,397 Z" fill="#161c22"/>
 <!-- bouclier avant sportif et diffuseur arrière -->
 <path d="M513,397 L524,397 Q530,395 531,388 L531,383 L522,384 Q517,389 513,390 Z" fill="#161c22"/>
-<path d="M519,386 L529,385" stroke="#ff4b4b" stroke-width="1.2"/>
+<path d="M519,386 L529,385" stroke="#ffffff" stroke-width="1.2"/>
 <path d="M343,397 L339,388 L346,389 L350,393 Z" fill="#161c22"/>
 <!-- bandeau lumineux LED avant -->
 <ellipse cx="521" cy="367" rx="14" ry="6" fill="url(#carLed)"/>
@@ -175,13 +176,13 @@
 <!-- trappe de recharge (le câble de la borne s'y branche) -->
 <rect x="338" y="375" width="5" height="6" rx="1.5" fill="#3ddc84" stroke="#161c22" stroke-width=".8"/>
 <!-- reflet de carrosserie -->
-<path d="M352,361.6 Q405,358.6 468,359.8" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M352,361.6 Q405,358.6 468,359.8" fill="none" stroke="#9fc0ee" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>
 <!-- roues (les jantes tournent) -->
 <circle cx="372" cy="394" r="21.5" fill="#1b2128"/>
 <circle cx="372" cy="394" r="21.5" fill="none" stroke="#2c343d" stroke-width="2"/>
 <circle cx="372" cy="394" r="16.8" fill="#11161b"/>
 <circle cx="372" cy="394" r="13.2" fill="#3a434d"/>
-<path d="M381,386 A12,12 0 0 1 383,400 L379,398 A8,8 0 0 0 378,389 Z" fill="#e3262c"/>
+<path d="M381,386 A12,12 0 0 1 383,400 L379,398 A8,8 0 0 0 378,389 Z" fill="#e8eef5"/>
 <g><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(0 372 394)"/><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(72 372 394)"/><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(144 372 394)"/><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(216 372 394)"/><path d="M369.8,389.5 L368.6,378.4 L375.4,378.4 L374.2,389.5 Z" fill="url(#carRim)" transform="rotate(288 372 394)"/><circle cx="372" cy="394" r="16.6" fill="none" stroke="#d9e1e8" stroke-width="1.6"/><circle cx="372" cy="394" r="4.6" fill="#2a3138" stroke="#c9d2da" stroke-width="1.2"/>
 <animateTransform attributeName="transform" type="rotate" from="0 372 394" to="360 372 394" dur="1.4s" repeatCount="indefinite"/></g>
 <path d="M358,385 A17,17 0 0 1 368,378" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/>
@@ -189,10 +190,11 @@
 <circle cx="488" cy="394" r="21.5" fill="none" stroke="#2c343d" stroke-width="2"/>
 <circle cx="488" cy="394" r="16.8" fill="#11161b"/>
 <circle cx="488" cy="394" r="13.2" fill="#3a434d"/>
-<path d="M497,386 A12,12 0 0 1 499,400 L495,398 A8,8 0 0 0 494,389 Z" fill="#e3262c"/>
+<path d="M497,386 A12,12 0 0 1 499,400 L495,398 A8,8 0 0 0 494,389 Z" fill="#e8eef5"/>
 <g><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(0 488 394)"/><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(72 488 394)"/><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(144 488 394)"/><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(216 488 394)"/><path d="M485.8,389.5 L484.6,378.4 L491.4,378.4 L490.2,389.5 Z" fill="url(#carRim)" transform="rotate(288 488 394)"/><circle cx="488" cy="394" r="16.6" fill="none" stroke="#d9e1e8" stroke-width="1.6"/><circle cx="488" cy="394" r="4.6" fill="#2a3138" stroke="#c9d2da" stroke-width="1.2"/>
 <animateTransform attributeName="transform" type="rotate" from="0 488 394" to="360 488 394" dur="1.4s" repeatCount="indefinite"/></g>
 <path d="M474,385 A17,17 0 0 1 484,378" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/>
+</g>
 <circle cx="98" cy="98" r="82" fill="url(#glow)"/>
 <line x1="38.0" y1="98.0" x2="38.1" y2="99.7" stroke="#2fa7b1" stroke-opacity="0.66" stroke-width="1.73" stroke-linecap="round"/>
 <line x1="38.1" y1="99.7" x2="38.6" y2="101.4" stroke="#2fa7b1" stroke-opacity="0.64" stroke-width="1.68" stroke-linecap="round"/>
