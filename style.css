@@ -107,3 +107,88 @@ body[data-niveau="4e"] .parts-pill{color:#245a9c;border-color:#94bde8}
 @media(max-width:560px){.classes-nav{flex-direction:column;align-items:flex-start;align-self:stretch}.classes-menu{position:static;transform:none;width:100%;margin-top:8px;box-shadow:none}.classes-menu::before{display:none}}
 .about-photo{display:block;object-fit:cover;padding:0;background:#fff}
 .classes-badge-m{background:#fff1dc;color:#a0621b;font-size:11px}.methodes-menu{min-width:370px}.classes-badge{flex:none}.classes-menu a.menu-verrou{opacity:.75}.classes-menu a.menu-verrou::after{content:"🔒";margin-left:auto;padding-left:10px;font-size:12px}.classes-menu a.menu-verrou:hover{opacity:1}
+/* =====================================================================
+   PALETTE RENFORCÉE — plus de contraste et de dynamisme
+   Supprimer ce bloc jusqu'à la fin du fichier pour revenir aux couleurs d'origine.
+   ===================================================================== */
+:root{--teal:#22b8b0;--teal-dark:#0b6670;--ink:#132f45;--muted:#3f566a;--line:#cfe0e4;
+  --c6:#13806d;--c4:#1d5fb8;--c3:#5b3fc4;--coral:#ff7a59;--grad:linear-gradient(100deg,#0a7f7b 0%,#2a6fd6 55%,#6a4bd6 100%)}
+/* En-tête : fond blanc, liseré coloré */
+.site-header{background:#ffffffeb;backdrop-filter:blur(8px);border-bottom:0;box-shadow:0 8px 24px #13304514}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--grad)}
+.brand-mark{background:var(--grad);color:#fff;box-shadow:0 6px 14px #2a6fd640}
+.brand small{color:var(--muted)}
+.main-nav a:hover,.classes-btn:hover,.classes-btn[aria-expanded="true"]{color:#2a6fd6}
+.acces-btn{border:1.5px solid var(--ink);color:var(--ink)}
+.acces-btn:hover,.acces-btn[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:560px){.main-nav{background:#fff}}
+/* Accueil : en-tête */
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow-dot,.pulse{background:var(--coral);box-shadow:0 0 0 5px #ff7a5933}
+.button-primary{background:var(--grad);color:#fff;box-shadow:0 10px 22px #2a6fd640;transition:transform .2s,box-shadow .2s}
+.button-primary:hover{background:var(--grad);transform:translateY(-2px);box-shadow:0 14px 28px #2a6fd659}
+.button-ghost{border:1.5px solid var(--ink);background:#fff}
+.button-ghost:hover{background:var(--ink);color:#fff}
+/* Cartes de niveau (accueil et bandeau des pages de classe) */
+.class-six{background:linear-gradient(145deg,#d2f4ea,#86d9c6)}
+.class-four{background:linear-gradient(145deg,#d6e7fc,#8fbcf0)}
+.class-three{background:linear-gradient(145deg,#e6defc,#b19ff0)}
+.class-card{box-shadow:0 8px 20px #13304512}
+.class-card:hover{box-shadow:0 18px 38px #1330452e}
+.class-six .class-grade,.level-hero.class-six .level-grade{color:var(--c6)}
+.class-four .class-grade,.level-hero.class-four .level-grade{color:var(--c4)}
+.class-three .class-grade,.level-hero.class-three .level-grade{color:var(--c3)}
+.class-number,.class-description,.class-count{color:var(--ink)}
+.card-arrow{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.level-grade{opacity:1}
+.level-lead,.breadcrumb,.level-switch{color:var(--ink)}
+/* Méthodes */
+.method-list>a{padding-left:8px;padding-right:8px;border-radius:8px;transition:background .2s}
+.method-list>a:hover{background:#eef5ff}
+.method-list>a span:first-child{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--grad);color:#fff;font-size:11px}
+.method-list>a:hover strong{color:#2a6fd6}
+/* Pour aller plus loin : bandeau sombre */
+.explore-section{background:radial-gradient(circle at 85% 10%,#3b3a9a 0,transparent 45%),linear-gradient(150deg,#14284f,#2b2370);color:#fff}
+.explore-section .eyebrow{color:#7fe6de}
+.explore-section .light-heading>p{color:#d4d8f5}
+.explore-grid article{background:#fff;border:0;border-top:4px solid #22b8b0;box-shadow:0 14px 30px #0000003d}
+.explore-grid article:nth-child(2){border-top-color:#2a6fd6}
+.explore-grid article:nth-child(3){border-top-color:var(--coral)}
+.explore-grid article:nth-child(1) .explore-symbol{color:#0f9a96}
+.explore-grid article:nth-child(2) .explore-symbol{color:#2a6fd6}
+.explore-grid article:nth-child(3) .explore-symbol{color:#e85a37}
+.explore-grid p{color:var(--muted)}
+.sim-item a{color:#2b2370}
+.sim-item a:hover{color:#2a6fd6}
+.sim-item[data-level="6e"] .sim-level{background:var(--c6);color:#fff}
+.sim-item[data-level="4e"] .sim-level{background:var(--c4);color:#fff}
+.sim-item[data-level="3e"] .sim-level{background:var(--c3);color:#fff}
+/* Quiz de démonstration */
+.quiz-box{border:0;border-top:4px solid #2a6fd6;box-shadow:0 18px 44px #13304524}
+.quiz-options button{background:#f2f6fa;border-color:#d5e1ea}
+.quiz-options button:hover{border-color:#2a6fd6;background:#eef5ff}
+/* Informations, auteur */
+.privacy-note{border-left-color:var(--coral)}
+.about-badges li{background:#fff;border-color:#b9d6e4}
+/* Pied de page sombre */
+.site-footer{background:#132f45;color:#fff}
+.site-footer>p,.site-footer>small,.site-footer .brand small{color:#c3d3df}
+/* Pages de classe : cartes des chapitres et filtres */
+.resource-card[data-level="6e"],.filter[data-filter="6e"]{--nb:#3fbfa5;--nd:var(--c6)}
+.resource-card[data-level="4e"],.filter[data-filter="4e"]{--nb:#5b9be6;--nd:var(--c4)}
+.resource-card[data-level="3e"],.filter[data-filter="3e"]{--nb:#9580ea;--nd:var(--c3)}
+.resource-card[data-level]{border-color:color-mix(in srgb,var(--nb) 55%,#fff);box-shadow:0 6px 16px #1330450d}
+.resource-card[data-level] .resource-icon{background:var(--nd);color:#fff}
+.filter[data-filter="6e"].active,.filter[data-filter="6e"]:hover,.filter[data-filter="4e"].active,.filter[data-filter="4e"]:hover,.filter[data-filter="3e"].active,.filter[data-filter="3e"]:hover{background:var(--nd);border-color:var(--nd);color:#fff}
+body[data-niveau="6e"]{--cn:var(--c6)}
+body[data-niveau="4e"]{--cn:var(--c4)}
+body[data-niveau="3e"]{--cn:var(--c3)}
+body[data-niveau] .partie-titre::before{background:var(--cn)}
+body[data-niveau] .partie-titre{border-bottom-color:color-mix(in srgb,var(--cn) 30%,#fff)}
+body[data-niveau] .parts-pill{color:var(--cn);border-color:color-mix(in srgb,var(--cn) 45%,#fff)}
+body[data-niveau] .parts-pill:hover{background:var(--cn);border-color:var(--cn);color:#fff}
+.main-nav a[aria-current="page"]{color:#2a6fd6}
+.explore-grid article{color:var(--ink)}
+.resource-card[data-level]{border-top-color:var(--nb)}
+.level-count{color:var(--ink)}
+.lien-verrou{opacity:.8}
