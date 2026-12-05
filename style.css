@@ -192,3 +192,7 @@ body[data-niveau] .parts-pill:hover{background:var(--cn);border-color:var(--cn);
 .resource-card[data-level]{border-top-color:var(--nb)}
 .level-count{color:var(--ink)}
 .lien-verrou{opacity:.8}
+/* Portrait de l'auteur agrandi d'environ 30 % (92 px → 120 px ; 70 px → 91 px sur mobile) */
+.about-avatar{width:120px;height:120px;box-shadow:0 0 0 8px #e3f4f2}
+.about-card{gap:40px}
+@media(max-width:560px){.about-avatar{width:91px;height:91px}.about-card{gap:18px}}
