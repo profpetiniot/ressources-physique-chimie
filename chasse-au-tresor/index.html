@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La chasse au trésor des sciences</title>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bandeau-demo" class="mode-demo cache">Mode démonstration : ce jeu ne fonctionne que dans ce navigateur.</div>
+<header class="barre"><a class="marque" href="index.html">La chasse au trésor des sciences</a><a class="btn discret" href="prof.html">Espace enseignant</a></header>
+<main>
+  <section class="accueil-haut">
+    <div id="scene-accueil"></div>
+    <div class="titre"><h1>Retrouvez le trésor de l'île aux sciences !</h1></div>
+  </section>
+
+  <section class="accueil-grille" id="choix">
+    <div class="panneau">
+      <h2>Vous êtes le premier de l'équipe ?</h2>
+      <form id="form-creer" autocomplete="off">
+        <label class="champ"><span>Le nom de votre équipe</span><input id="nom-equipe" maxlength="24" required placeholder="Les Perroquets Savants"></label>
+        <p class="alerte"><b>Attention :</b> n'écrivez ni nom, ni prénom dans le nom de l'équipe.</p>
+        <button class="btn" type="submit">Créer mon équipe</button>
+      </form>
+    </div>
+    <div class="panneau">
+      <h2>Votre équipe existe déjà ?</h2>
+      <form id="form-rejoindre" autocomplete="off">
+        <label class="champ"><span>Le code de l'équipe (4 lettres)</span><input id="code-equipe" class="code" maxlength="4" required placeholder="ABCD"></label>
+        <button class="btn lagon" type="submit">Rejoindre mon équipe</button>
+      </form>
+    </div>
+    <p id="erreur" class="alerte erreur cache" role="alert" style="grid-column:1/-1"></p>
+  </section>
+
+  <section class="accueil-grille cache" id="lettre">
+    <div class="panneau parch">
+      <h2>Équipe « <span id="nom-final"></span> »</h2>
+      <p>Donnez ce code aux autres élèves de l'équipe, pour qu'ils vous rejoignent :</p>
+      <div class="code-equipe" id="code-affiche">----</div>
+      <p><b>Choisissez votre lettre.</b> Chaque élève de l'équipe prend une lettre différente : A, B, C ou D.</p>
+      <div class="lettres" id="lettres" role="group" aria-label="Choisir sa lettre">
+        <button type="button" data-l="A" aria-pressed="false">A</button><button type="button" data-l="B" aria-pressed="false">B</button>
+        <button type="button" data-l="C" aria-pressed="false">C</button><button type="button" data-l="D" aria-pressed="false">D</button>
+      </div>
+      <button class="btn corail" id="embarquer" disabled>Embarquer !</button>
+    </div>
+    <div class="panneau">
+      <h2>Les règles du jeu</h2>
+      <ol class="regles">
+        <li>Il y a <b>5 portes</b> à ouvrir. Chaque porte s'ouvre avec un code.</li>
+        <li>Chaque élève a un document différent. Pour trouver le code, <b>mettez vos informations en commun</b>.</li>
+        <li>Vous pouvez utiliser votre cahier et votre cours.</li>
+        <li>Après 3 erreurs, il faut attendre un peu avant de réessayer.</li>
+        <li>Un indice vous fait perdre une minute de réflexion obligatoire. Vous en avez 2 par porte.</li>
+        <li>Suivez les autres équipes sur <b>la régate</b>. La première équipe au trésor gagne !</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="pied">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+<script type="module" src="js/page-accueil.js"></script>
+</body>
+</html>

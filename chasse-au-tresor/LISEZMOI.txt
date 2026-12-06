@@ -1,0 +1,17 @@
+© 2026 Claude PETINIOT – Tous droits réservés
+
+LA CHASSE AU TRÉSOR DES SCIENCES – jeu d'évasion pour la 6e (matériaux, états de la matière, masse et volume)
+
+Contenu du dossier
+  index.html           accueil : création et choix de l'équipe
+  jeu.html             plateau de jeu (5 portes, cartes A à D, classement en direct)
+  resultat.html        page de victoire / page de félicitations
+  prof.html            espace enseignant (démarrer, suivre, réinitialiser)
+  test-connexion.html  test pas à pas de l'installation
+  database.rules.json  règles de sécurité à coller dans Firebase
+  css/ et js/          mise en page, images, énigmes et connexion
+  js/config.js         LE SEUL FICHIER À MODIFIER (mode et réglages Firebase)
+
+Pour mettre le jeu en ligne : suivre le « Guide d'installation » (document Word fourni séparément).
+Ne pas déposer le « Corrigé enseignant » dans le dépôt : il contient les solutions.
+Polices Fredoka et Lexend : licence SIL Open Font License (voir css/fonts).

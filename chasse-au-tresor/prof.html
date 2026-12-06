@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La chasse au trésor des sciences : espace enseignant</title>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bandeau-demo" class="mode-demo cache">Mode démonstration : en démo, le mot de passe est « demo ».</div>
+<header class="barre"><a class="marque" href="index.html">La chasse au trésor des sciences</a><span class="equipe">Espace enseignant</span><span class="chrono cache" id="chrono">45:00</span></header>
+<main>
+  <p id="erreur" class="alerte erreur cache" role="alert"></p>
+  <section id="connexion" class="panneau" style="max-width:28rem;margin:1rem auto">
+    <h2>Connexion</h2>
+    <form id="form-connexion">
+      <label class="champ"><span>Adresse de connexion</span><input id="email" type="email" required autocomplete="username"></label>
+      <label class="champ"><span>Mot de passe</span><input id="mdp" type="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Me connecter</button>
+    </form>
+  </section>
+  <section id="tableau" class="cache">
+    <div class="prof-controles">
+      <label class="champ"><span>Durée de la partie (minutes)</span><input id="duree" type="number" min="5" max="120" value="45" style="width:8rem"></label>
+      <button class="btn lagon" id="b-demarrer">Démarrer la partie</button>
+      <button class="btn corail" id="b-terminer">Terminer la partie</button>
+      <button class="btn discret" id="b-reset">Tout réinitialiser</button>
+      <button class="btn discret" id="b-deconnexion">Me déconnecter</button>
+      <span>État : <span class="etat" id="etat">en attente</span></span>
+    </div>
+    <h2>Les équipes</h2>
+    <div style="overflow-x:auto"><table class="prof-tab"><thead><tr><th>Équipe</th><th>Porte 1</th><th>Porte 2</th><th>Porte 3</th><th>Porte 4</th><th>Porte 5</th><th>Indices</th><th>Actions</th></tr></thead><tbody id="lignes"></tbody></table></div>
+    <p class="vide" id="aucune">Aucune équipe pour le moment.</p>
+    <p style="margin-top:.8rem;font-size:.9rem">Les durées indiquées sont celles de chaque porte (minutes:secondes) : elles servent à ajuster la difficulté d'une séance à l'autre. Une 🏆 marque l'équipe gagnante.</p>
+  </section>
+</main>
+<footer class="pied">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+<script type="module" src="js/page-prof.js"></script>
+</body>
+</html>

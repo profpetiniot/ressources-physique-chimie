@@ -61,7 +61,7 @@ if (accesBtn) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerMenuAcces(); });
 }
 /* tout lien vers une ressource réservée ouvre le menu du code tant que l'accès est fermé */
-const RESERVE = /(^|\/)(interactif|methodes)\//;
+const RESERVE = /(^|\/)(interactif|methodes|chasse-au-tresor)\//;
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]');
   if (!a || accesOuvert() || !RESERVE.test(a.getAttribute('href'))) return;
