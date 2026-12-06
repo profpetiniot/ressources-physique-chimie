@@ -27,6 +27,69 @@ export function enfant(i, x, y, { echelle = 1, classe = "", bras = "bas", delai 
   </g></g>`;
 }
 
+/* Enfant détaillé pour la scène de victoire (pieds en 0,0). i = 0..3. */
+const VICT = [
+  { peau: "#F5C9A3", ombre: "#E3A97F", cheveux: "#4A2A16", reflet: "#7A4A2A", haut: "#F2603F", hautO: "#C9452B", bas: "#3E6DB5", basO: "#2F5592", court: true, yeux: "ouverts" },
+  { peau: "#C98C5E", ombre: "#A86F45", cheveux: "#1B1B1F", reflet: "#45454F", haut: "#19A7A8", hautO: "#12807F", bas: "#2B2D42", basO: "#1C1D2C", court: false, yeux: "rieurs" },
+  { peau: "#8C5A3C", ombre: "#6E432A", cheveux: "#B9531A", reflet: "#DB7A3A", haut: "#FFC233", hautO: "#E09E12", bas: "#2E8B57", basO: "#226A42", court: true, yeux: "ouverts" },
+  { peau: "#F1D3B5", ombre: "#DDB38E", cheveux: "#E4BE57", reflet: "#F6DC8C", haut: "#7B5CD6", hautO: "#5E43AE", bas: "#4F7FC4", basO: "#3B64A2", court: false, yeux: "rieurs" },
+];
+function enfantVictoire(i, x, y, { echelle = 1, delai = 0 } = {}) {
+  const c = VICT[i % 4];
+  const oeil = (ox) => c.yeux === "ouverts"
+    ? `<ellipse cx="${ox}" cy="-109" rx="3.1" ry="3.6" fill="#fff"/><circle cx="${ox + .4}" cy="-108.6" r="2.2" fill="#2B1A12"/><circle cx="${ox + 1.1}" cy="-109.6" r=".8" fill="#fff"/>`
+    : `<path d="M${ox - 3.2} -108 Q${ox} -112 ${ox + 3.2} -108" fill="none" stroke="#2B1A12" stroke-width="1.8" stroke-linecap="round"/>`;
+  /* cheveux : partie derrière la tête, puis partie devant */
+  const derriere = [
+    ``,
+    `<path d="M-17 -112 Q-19 -128 0 -129 Q19 -128 17 -112 L19 -82 Q14 -78 10 -84 L10 -100 L-10 -100 L-10 -84 Q-14 -78 -19 -82Z" fill="${c.cheveux}"/>`,
+    `<g fill="${c.cheveux}">${[[-15,-118,8],[-6,-126,9],[6,-126,9],[15,-118,8],[-18,-106,6.5],[18,-106,6.5],[0,-129,7]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}"/>`).join("")}</g>`,
+    `<path d="M12 -118 Q30 -116 26 -96 Q24 -86 30 -80 Q18 -82 18 -96 Q18 -108 10 -112Z" fill="${c.cheveux}"/><path d="M14 -114 Q24 -110 22 -98" fill="none" stroke="${c.reflet}" stroke-width="1.5" stroke-linecap="round"/>`,
+  ][i % 4];
+  const devant = [
+    `<path d="M-15.5 -106 Q-17 -127 0 -127.5 Q17 -127 15.5 -105 Q13 -114 6 -117 Q-1 -112 -9 -116 Q-13 -112 -15.5 -106Z" fill="${c.cheveux}"/><path d="M-8 -123 Q0 -126 8 -122" fill="none" stroke="${c.reflet}" stroke-width="1.6" stroke-linecap="round"/>`,
+    `<path d="M-16 -106 Q-17 -127 0 -127.5 Q17 -127 16 -106 Q10 -118 -2 -117 Q-10 -116 -16 -106Z" fill="${c.cheveux}"/><path d="M-9 -123 Q-2 -126 6 -124" fill="none" stroke="${c.reflet}" stroke-width="1.6" stroke-linecap="round"/>`,
+    `<g fill="${c.cheveux}"><circle cx="-10" cy="-121" r="5.5"/><circle cx="-2" cy="-123.5" r="5.5"/><circle cx="7" cy="-122.5" r="5.5"/><circle cx="13.5" cy="-117" r="4.5"/><circle cx="-14.5" cy="-115" r="4.5"/></g><g fill="${c.reflet}" opacity=".6"><circle cx="-4" cy="-126" r="1.8"/><circle cx="6" cy="-125.5" r="1.6"/></g>`,
+    `<path d="M-15.5 -105 Q-16 -127 0 -127.5 Q16 -127 15.5 -106 Q8 -116 -4 -115 Q-12 -114 -15.5 -105Z" fill="${c.cheveux}"/><path d="M-8 -123 Q0 -126 8 -123" fill="none" stroke="${c.reflet}" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="-116" r="3" fill="#F2603F"/>`,
+  ][i % 4];
+  /* jambes : short (genoux visibles) ou pantalon */
+  const jambes = c.court
+    ? `<path d="M-6 -36 L-9 -9 M6 -36 L9 -9" stroke="${c.peau}" stroke-width="7.5" stroke-linecap="round"/>
+       <path d="M-14 -56 H14 L15 -33 Q8 -31 2 -33 L0 -44 L-2 -33 Q-8 -31 -15 -33Z" fill="${c.bas}"/><path d="M0 -50 L0 -44" stroke="${c.basO}" stroke-width="1.5"/>`
+    : `<path d="M-14 -56 H14 L13 -9 Q9 -7 5 -9 L1 -42 L-1 -42 L-5 -9 Q-9 -7 -13 -9Z" fill="${c.bas}"/><path d="M4 -40 L7 -12" stroke="${c.basO}" stroke-width="2.5" stroke-linecap="round"/>`;
+  const chaussure = (sx) => `<g transform="translate(${sx * 9} 0) scale(${sx * .8} .8)" style="transform-box:view-box"><path d="M-6 -12 H3 Q11 -11 12 -4 L12 -1 H-7 Q-8 -7 -6 -12Z" fill="#E9EEF2" stroke="#5B6B78" stroke-width="1.4"/><path d="M-7 -1.5 H12" stroke="#E2362B" stroke-width="3"/><path d="M0 -10 L3 -8 M1 -12 L4 -10" stroke="#5B6B78" stroke-width="1.2"/></g>`;
+  const bras = (sx) => `<g class="agite ${sx < 0 ? "g" : "d"}" style="animation-delay:${delai + (sx < 0 ? 0 : .2)}s"><g transform="scale(${sx} 1)" style="transform-box:view-box">
+      <path d="M13 -84 Q27 -92 30 -103 Q33 -113 31 -121" fill="none" stroke="${c.peau}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M13 -84 Q27 -92 30 -103 Q33 -113 31 -121" fill="none" stroke="${c.ombre}" stroke-width="2" stroke-linecap="round" opacity=".5" transform="translate(1.6 0)" style="transform-box:view-box"/>
+      <path d="M11 -86 Q18 -90 23 -94" fill="none" stroke="${c.haut}" stroke-width="10" stroke-linecap="round"/>
+      <g transform="translate(31 -124) rotate(8)" style="transform-box:view-box"><ellipse rx="4.6" ry="5.4" fill="${c.peau}"/><path d="M-3.5 -2 Q-7 -1 -6 3" fill="none" stroke="${c.peau}" stroke-width="3" stroke-linecap="round"/><path d="M-2 -4.5 V-1 M0.3 -5 V-1 M2.6 -4.5 V-1" stroke="${c.ombre}" stroke-width=".9" stroke-linecap="round"/></g>
+    </g></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${echelle})" style="transform-box:view-box">
+    <ellipse class="ombre-saut" cx="0" cy="0" rx="20" ry="4.5" fill="#7A4A10" opacity=".25" style="animation-delay:${delai}s"/>
+    <g class="saute2" style="animation-delay:${delai}s">
+      ${jambes}${chaussure(-1)}${chaussure(1)}
+      <path d="M-14 -86 Q0 -91 14 -86 Q17 -70 15 -52 Q0 -48 -15 -52 Q-17 -70 -14 -86Z" fill="${c.haut}"/>
+      <path d="M6 -88 Q16 -84 15 -52 Q10 -50 6 -50 Q11 -70 6 -88Z" fill="${c.hautO}" opacity=".7"/>
+      <path d="M-14 -55 Q0 -51 15 -55" fill="none" stroke="${c.hautO}" stroke-width="2"/>
+      ${i % 2 ? `<path d="M-6 -80 l1.6 3.4 3.7 .5 -2.7 2.6 .7 3.7 -3.3 -1.8 -3.3 1.8 .7 -3.7 -2.7 -2.6 3.7 -.5Z" fill="#fff" opacity=".85" transform="translate(6 4)" style="transform-box:view-box"/>` : `<path d="M-15.5 -76 Q0 -72 15.8 -76 M-16 -66 Q0 -62 16 -66" fill="none" stroke="#fff" stroke-width="3.2" opacity=".85"/>`}
+      ${bras(-1)}${bras(1)}
+      <rect x="-4" y="-96" width="8" height="10" rx="3" fill="${c.ombre}"/>
+      <path d="M-6 -88 Q0 -84 6 -88" fill="none" stroke="${c.hautO}" stroke-width="2.4" stroke-linecap="round"/>
+      ${derriere}
+      <ellipse cx="-15.5" cy="-106" rx="3" ry="4" fill="${c.ombre}"/><ellipse cx="15.5" cy="-106" rx="3" ry="4" fill="${c.ombre}"/>
+      <ellipse cx="0" cy="-108" rx="15.5" ry="16.5" fill="${c.peau}"/>
+      <path d="M-15 -101 Q0 -88 15 -101 Q12 -92 0 -91.5 Q-12 -92 -15 -101Z" fill="${c.ombre}" opacity=".35"/>
+      ${devant}
+      <path d="M-9.5 -115 Q-6 -117.5 -2.5 -115.5 M2.5 -115.5 Q6 -117.5 9.5 -115" fill="none" stroke="${c.cheveux}" stroke-width="1.5" stroke-linecap="round"/>
+      ${oeil(-6)}${oeil(6)}
+      <path d="M-0.8 -105 Q0.6 -102.6 -1.2 -101.8" fill="none" stroke="${c.ombre}" stroke-width="1.3" stroke-linecap="round"/>
+      <ellipse cx="-10" cy="-101.5" rx="3.2" ry="2" fill="#F07C7C" opacity=".45"/><ellipse cx="10" cy="-101.5" rx="3.2" ry="2" fill="#F07C7C" opacity=".45"/>
+      <path d="M-5.5 -99.5 Q0 -98.5 5.5 -99.5 Q5 -93 0 -92.5 Q-5 -93 -5.5 -99.5Z" fill="#7A2230"/>
+      <path d="M-4.6 -99.2 Q0 -98.4 4.6 -99.2 L4.2 -97.6 Q0 -97 -4.2 -97.6Z" fill="#fff"/>
+      <path d="M-3 -93.6 Q0 -96.4 3 -93.6 Q0 -92.6 -3 -93.6Z" fill="#F08A96"/>
+    </g></g>`;
+}
+
 /* Voilier d'une équipe : la couleur de la voile dépend du nom. */
 const VOILES = ["#F2603F", "#FFC233", "#7B5CD6", "#2E8B57", "#E0489A", "#1F7ACF", "#F28C28", "#19A7A8"];
 export function couleurEquipe(nom) { let h = 0; for (const c of nom) h = (h * 31 + c.charCodeAt(0)) >>> 0; return VOILES[h % VOILES.length]; }
@@ -149,8 +212,8 @@ export const SCENE_VICTOIRE = () => {
       <path d="M-52 -44 V26 M52 -44 V26" stroke="#5B3412" stroke-width="6"/><path d="M-104 -12 H104" stroke="#C99A3B" stroke-width="6"/></g>
     <g class="couvercle"><g transform="translate(400 328)"><path d="M-104 0 L-104 -62 Q0 -120 104 -62 L104 0Z" fill="#B36B2C" stroke="#5B3412" stroke-width="5" transform="translate(0 -4) rotate(-6) translate(0 -28)"/></g></g>
     <g transform="translate(0 -6)">${tas}</g>${volantes}
-    ${enfant(0, 190, 262, { echelle: 1.5, classe: "saute", bras: "haut", delai: 0 })}${enfant(1, 285, 272, { echelle: 1.4, classe: "saute", bras: "haut", delai: .25 })}
-    ${enfant(2, 515, 272, { echelle: 1.4, classe: "saute", bras: "haut", delai: .12 })}${enfant(3, 610, 262, { echelle: 1.5, classe: "saute", bras: "haut", delai: .37 })}
+    ${enfantVictoire(0, 180, 394, { echelle: 1.45, delai: 0 })}${enfantVictoire(1, 282, 400, { echelle: 1.4, delai: .25 })}
+    ${enfantVictoire(2, 518, 400, { echelle: 1.4, delai: .12 })}${enfantVictoire(3, 620, 394, { echelle: 1.45, delai: .37 })}
     <g class="eclat" fill="#fff"><path d="M300 190 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5Z"/><path d="M500 170 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4Z"/><path d="M400 120 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6Z"/></g></svg>`;
 };
 

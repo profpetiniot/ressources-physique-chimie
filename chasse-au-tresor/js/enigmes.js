@@ -148,7 +148,7 @@ export const ENIGMES = [
     cartes: {
       A: { titre: "La balance", html:
         `<p>Masse de chaque pièce :</p>
-         ${tableau(["Pièce", "Masse"], [["1", "0,0386 kg"], ["2", "1560 cg"], ["3", "57,9 g"], ["4", "14 200 mg"], ["5", "96 500 mg"], ["6", "21,0 g"]])}` },
+         ${tableau(["Pièce", "Masse"], [["1", "0,0386 kg"], ["2", "15,6 g"], ["3", "0,0579 kg"], ["4", "14,2 g"], ["5", "0,0965 kg"], ["6", "21,0 g"]])}` },
       B: { titre: "L'éprouvette", html:
         `<p>Chaque pièce est plongée dans une éprouvette contenant de l'eau :</p>
          ${tableau(["Pièce", "Volume d'eau avant (mL)", "Volume d'eau après (mL)"], [["1", "50", "52"], ["2", "60", "62"], ["3", "40", "43"],

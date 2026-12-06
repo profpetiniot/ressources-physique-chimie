@@ -166,6 +166,9 @@ svg * { transform-box: fill-box; }
 .flocons { animation: neige 5s linear infinite; }
 .tourne { animation: tourne 30s linear infinite; transform-origin: 0 0; transform-box: view-box; }
 .saute { animation: saute .8s ease-in-out infinite; transform-origin: 50% 100%; }
+.saute2 { animation: saute2 1s ease-in-out infinite; transform-origin: 50% 100%; }
+.ombre-saut { animation: ombre-saut 1s ease-in-out infinite; transform-origin: center; }
+.agite { animation: agite .5s ease-in-out infinite alternate; } .agite.g { transform-origin: 100% 100%; } .agite.d { transform-origin: 0% 100%; }
 .brille { animation: scintille 1.4s ease-in-out infinite; }
 .jaillit { animation: jaillit 2.2s ease-out infinite; opacity: 0; }
 .j0 { --dx: -150px; --dy: -190px; } .j1 { --dx: -100px; --dy: -240px; } .j2 { --dx: -50px; --dy: -270px; } .j3 { --dx: -10px; --dy: -230px; }
@@ -188,6 +191,9 @@ svg * { transform-box: fill-box; }
 @keyframes neige { from { transform: translateY(-20px); } to { transform: translateY(30px); } }
 @keyframes tourne { to { transform: rotate(360deg); } }
 @keyframes saute { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-26px); } }
+@keyframes saute2 { 0%,100% { transform: translateY(0) scale(1.04, .95); } 15% { transform: translateY(0) scale(1); } 50% { transform: translateY(-24px) scale(.98, 1.03); } 85% { transform: translateY(0) scale(1); } }
+@keyframes ombre-saut { 0%,15%,85%,100% { transform: scale(1); opacity: .25; } 50% { transform: scale(.65); opacity: .12; } }
+@keyframes agite { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @keyframes jaillit { 0% { transform: translate(0,0) scale(.6); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(var(--dx), calc(var(--dy) + 150px)) scale(1) rotate(540deg); opacity: 0; } }
 @keyframes tombe { from { transform: translateY(-30px) rotate(0); } to { transform: translateY(430px) rotate(500deg); } }
 @keyframes secoue { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
