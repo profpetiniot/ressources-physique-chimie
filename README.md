@@ -34,9 +34,9 @@ Tous les fichiers d'un chapitre commencent par la référence du chapitre (A1, A
 
 Format : `RÉFÉRENCE-type-sujet-classe.html`, avec type = `carte-mentale`, `activite`, `quiz`, `exercices`, `animation` ou `simulation`. Les fichiers `quiz-engine.js` et `style-interactif.css` sont communs à toutes les pages et gardent leur nom.
 
-## Grandes parties (4e et 3e)
+## Grandes parties (6e, 4e et 3e)
 
-La page de 4e est découpée en quatre parties : Électricité, Chimie, Mécanique et Signaux. Chaque carte de 4e indique sa partie avec le champ `partie` dans `ressources.js` (par exemple `partie: "Chimie",`). Une partie sans carte affiche « Bientôt disponible ». La liste et l'ordre des parties se règlent au début de `script.js` (constante `PARTIES`), ce qui permet aussi de découper un autre niveau plus tard.
+La page de 6e est découpée en trois parties : Chimie, Mécanique et Électricité. La page de 4e est découpée en quatre parties : Électricité, Chimie, Mécanique et Signaux. Chaque carte de 4e indique sa partie avec le champ `partie` dans `ressources.js` (par exemple `partie: "Chimie",`). Une partie sans carte affiche « Bientôt disponible ». La liste et l'ordre des parties se règlent au début de `script.js` (constante `PARTIES`), ce qui permet aussi de découper un autre niveau plus tard.
 
 La page de 3e est découpée en cinq parties : Énergie, Climat et effet de serre, Électricité, Chimie et Mécanique.
 

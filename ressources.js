@@ -15,6 +15,7 @@
    - type        : "cours", "revisions", "video", "quiz", "simulation" ou "animation"
    - code        : le code du chapitre ("A1", "B2"...) ou "" s'il n'y en a pas
    - partie      : (facultatif) la grande partie du programme où ranger la carte.
+                   En 6e : "Chimie", "Mécanique" ou "Électricité".
                    En 4e : "Électricité", "Chimie", "Mécanique" ou "Signaux".
                    En 3e : "Énergie", "Climat et effet de serre", "Électricité", "Chimie" ou "Mécanique".
    - titre       : le titre affiché sur la carte
@@ -45,6 +46,7 @@ const RESSOURCES = [
     niveau: "6e",
     type: "cours",
     code: "A1",
+    partie: "Chimie",
     titre: "Les matériaux et leurs utilisations",
     description: "Chapitre A1 — propriétés de la matière : objets et matériaux, familles de matériaux, impact sur l'environnement et décomposition.",
     motsCles: "cours matériaux utilisations matière objet familles matériaux environnement décomposition",
@@ -61,6 +63,7 @@ const RESSOURCES = [
     niveau: "6e",
     type: "cours",
     code: "A2",
+    partie: "Chimie",
     titre: "Comment trier les matériaux ?",
     description: "Chapitre A2 : reconnaître et classer les matériaux grâce à leurs propriétés : magnétisme, conductivité électrique et élasticité.",
     motsCles: "cours trier matériaux propriétés aimant magnétisme conducteur isolant électrique élasticité élastique",
@@ -77,6 +80,7 @@ const RESSOURCES = [
     niveau: "6e",
     type: "cours",
     code: "A3",
+    partie: "Chimie",
     titre: "États physiques et changement d’état",
     description: "Chapitre A3 : les trois états de la matière, les changements d’état et l’évolution de la température lors d’un changement d’état d’un corps pur.",
     motsCles: "cours états physiques changement d'état solide liquide gaz fusion vaporisation solidification palier température corps pur mélange simulation solidification congélateur eau salée eau sucrée éthanol acide acétique",
@@ -94,6 +98,7 @@ const RESSOURCES = [
     niveau: "6e",
     type: "cours",
     code: "B1",
+    partie: "Chimie",
     titre: "Masse et volume",
     description: "Chapitre B1 : la masse et le volume, leurs unités, comment les mesurer (balance et tare, éprouvette graduée) et la masse volumique.",
     motsCles: "cours masse volume balance tare éprouvette graduée ménisque litre millilitre cm3 gramme kilogramme masse volumique proportionnalité simulation",
