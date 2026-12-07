@@ -46,3 +46,8 @@ dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dan
 
 - Dossier `chasse-au-tresor/`, lien dans l'encadré « Escape game » de l'accueil (`index.html`, section `id="explorer"`).
 - Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`). Ne jamais déposer le corrigé enseignant dans le dépôt (public).
+
+## Référencement
+
+- `index.html` porte la balise `google-site-verification` (Google Search Console) : ne pas la supprimer.
+- `sitemap.xml` liste les pages en accès libre (accueil, pages de niveau, cours PDF). Après l'ajout d'un cours PDF ou d'une page de niveau, y ajouter son adresse.
