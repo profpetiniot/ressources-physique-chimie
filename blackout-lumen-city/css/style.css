@@ -153,7 +153,7 @@ b, strong { font-weight: 700; }
 
 /* Résultat */
 .resultat-scene { border-radius: 24px; overflow: hidden; border: 1px solid var(--bord); }
-.resultat-scene svg { display: block; width: 100%; height: auto; aspect-ratio: 12 / 7; max-height: 76vh; }
+.resultat-scene svg { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 673; max-height: 78vh; }
 .bandeau { text-align: center; margin: 22px auto; max-width: 900px; }
 .bandeau.or h1 { background: linear-gradient(90deg, var(--cyan), var(--vert), #ffe14d); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .bandeau p { color: #c9d6f2; font-size: 18px; }

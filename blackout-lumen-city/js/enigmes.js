@@ -67,13 +67,13 @@ export const ENIGMES = [
          ${afficheur("A₀", "0,412", "A", "relevé n° 2 : interrupteur K fermé")}` },
       C: { titre: "Photo de l'écran de l'ampèremètre A₁", html:
         `<p>Relevé pris avec l'interrupteur K fermé :</p>
-         ${afficheur("A₁", "−0,128", "A", "interrupteur K fermé")}` },
+         ${afficheur("A₁", "0,128", "A", "branché entre les bornes 10A et COM, K fermé")}` },
       D: { titre: "Ampèremètre A₂ et règle du code", html:
         `${afficheur("A₂", "47", "mA", "branché entre les bornes mA et COM, K fermé")}
          <p class="regle"><b>Code</b> = l'intensité du courant dans le <b>moteur du tram</b>, en mA, suivie de l'intensité du courant dans la <b>DEL</b>, en mA.</p>` },
     },
     indices: [
-      "Un ampèremètre peut-il afficher une intensité négative ? Qu'est-ce que cela signifie ?",
+      "Parmi les deux relevés de A₀, lequel correspond au circuit en fonctionnement ?",
       "Le courant de la branche principale se partage entre les branches dérivées. Mettez d'abord toutes les valeurs en mA.",
     ],
   },
@@ -150,17 +150,18 @@ export const ENIGMES = [
          ${afficheur("V", "12,0", "V", "voltmètre aux bornes du moteur du ventilateur (hier soir)")}` },
       B: { titre: "La lampe témoin", html:
         `${lampeEffacee()}
-         <p>L'intensité est effacée sur le culot.</p>
-         <p>Hier soir, la lampe <b>brillait normalement</b>.</p>` },
+         <p>L'intensité est effacée sur le culot. Hier soir, la lampe <b>brillait normalement</b>.</p>
+         <p>Pour lire le catalogue de résistors, voici le code des couleurs :</p>
+         ${tableauCouleurs()}` },
       C: { titre: "Les ampèremètres (relevés d'hier soir)", html:
-        `${afficheur("A₀", "0,47", "A", "branche principale")}${afficheur("A<sub>M</sub>", "−220", "mA", "branche du ventilateur")}` },
+        `${afficheur("A₀", "0,47", "A", "branche principale")}${afficheur("A<sub>M</sub>", "220", "mA", "branche du ventilateur")}` },
       D: { titre: "Le catalogue et la règle du code", html:
         `<div class="resistors">${[["orange", "noir", "marron", "or"], ["marron", "bleu", "noir", "or"], ["orange", "bleu", "noir", "or"],
            ["orange", "noir", "noir", "or"], ["rouge", "rouge", "noir", "or"]].map((a, i) => resistor(a, i + 1)).join("")}</div>
          <p class="regle"><b>Code</b> = l'intensité du courant dans le moteur du ventilateur, <b>en mA</b>, suivie du <b>numéro</b> du bon résistor.</p>` },
     },
     indices: [
-      "Quelle intensité traverse vraiment la lampe ? Attention au relevé de A_M.",
+      "Quelle intensité traverse vraiment la lampe ? A₀ mesure le courant de la branche principale, qui se partage entre les deux branches.",
       "Tension du résistor = tension du générateur − tension de la lampe. Puis R = U_R ÷ I, avec I en ampères.",
     ],
   },

@@ -139,71 +139,51 @@ export function sceneRallumage(n) { return ville({ porte: n, allumes: n, decorAl
 export const SCENE_ATTENTE = () => ville({ porte: 0, allumes: 0, decor: false });
 export const SCENE_ACCUEIL = () => ville({ porte: 0, allumes: 0, decor: false });
 
-/* Victoire : la ville verte au lever du jour, éoliennes, passerelles, rivière, et un spectacle de drones. */
-function villeVerte(p, r, drones) {
-  let s = `<defs>
-   <linearGradient id="${p}aube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7fd8"/><stop offset=".45" stop-color="#9cc8f2"/><stop offset=".72" stop-color="#ffd7a8"/><stop offset="1" stop-color="#ffb28a"/></linearGradient>
-   <radialGradient id="${p}soleil" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d6"/><stop offset=".3" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb26b" stop-opacity="0"/></radialGradient>
-   <linearGradient id="${p}verre" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9f4ff"/><stop offset=".55" stop-color="#b9d6ef"/><stop offset="1" stop-color="#86aecf"/></linearGradient>
-   <linearGradient id="${p}riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3e8"/><stop offset="1" stop-color="#3b88c4"/></linearGradient>
-   <linearGradient id="${p}herbe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7bd389"/><stop offset="1" stop-color="#2f8f5b"/></linearGradient>
-   <filter id="${p}lueur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-   <filter id="${p}flou"><feGaussianBlur stdDeviation="3"/></filter></defs>
-   <rect width="${W}" height="${H}" fill="url(#${p}aube)"/>
-   <circle cx="860" cy="430" r="260" fill="url(#${p}soleil)" class="leve"/><circle cx="860" cy="430" r="48" fill="#fff3cf" class="leve"/>`;
-  s += `<g opacity=".5" filter="url(#${p}flou)">`;
-  for (let x = -20; x < W; x += 40 + r() * 30) { const h = 80 + r() * 150; s += `<rect x="${x.toFixed(0)}" y="${(470 - h).toFixed(0)}" width="${(28 + r() * 26).toFixed(0)}" height="${(h + 30).toFixed(0)}" rx="10" fill="#9fbad6"/>`; }
-  s += `</g>`;
-  [[90, 330], [1110, 300], [980, 360]].forEach(([x, y], i) => {
-    s += `<g transform="translate(${x} ${y})"><path d="M-3 0 L-6 ${470 - y} H6 L3 0Z" fill="#eef4fa"/><g>${rotation(7 + i * 1.5)}<path d="M0 0 L-4 -70 L0 -76 L4 -70Z M0 0 L62 33 L64 39 L58 40Z M0 0 L-58 40 L-64 39 L-62 33Z" fill="#fafcff"/></g><circle r="5" fill="#dfe8f2"/></g>`;
-  });
-  const tours = [[40, 260, 100], [170, 360, 90], [300, 300, 120], [450, 420, 100], [580, 330, 130], [740, 390, 100], [870, 280, 120], [1020, 350, 110]];
-  tours.forEach(([x, h, w]) => {
-    const y = 560 - h;
-    s += `<path d="M${x} 580 V${y + 34} Q${x} ${y} ${x + w / 2} ${y} Q${x + w} ${y} ${x + w} ${y + 34} V580Z" fill="url(#${p}verre)" stroke="#7fa3c4" stroke-width="1"/>`;
-    for (let k = y + 34; k < 560; k += 40) {
-      s += `<path d="M${x - 10} ${k} Q${x + w / 2} ${k + 16} ${x + w + 10} ${k}" stroke="#f4f8fb" stroke-width="5" fill="none"/>`;
-      for (let q = x - 4; q < x + w + 4; q += 11) s += `<circle cx="${(q + r() * 5).toFixed(1)}" cy="${(k - 5 - r() * 4).toFixed(1)}" r="${(5 + r() * 5).toFixed(1)}" fill="${["#3f9f5f", "#58b86c", "#2f7f4f", "#7ccf7a"][Math.floor(r() * 4)]}"/>`;
-    }
-  });
-  s += `<path d="M120 520 Q420 440 760 520" stroke="#f4f8fb" stroke-width="9" fill="none"/><path d="M380 470 Q700 400 1060 480" stroke="#f4f8fb" stroke-width="7" fill="none"/>`;
-  s += `<path d="M0 580 H${W} V${H} H0Z" fill="url(#${p}herbe)"/><path d="M0 640 C250 600 420 690 650 640 S1000 600 1200 640 V${H} H0Z" fill="url(#${p}riv)"/>`;
-  for (let i = 0; i < 30; i++) s += `<rect x="${(r() * W).toFixed(0)}" y="${(645 + r() * 50).toFixed(0)}" width="${(20 + r() * 50).toFixed(0)}" height="2" fill="#fff" opacity="${(.2 + r() * .4).toFixed(2)}"/>`;
-  for (let i = 0; i < 26; i++) { const x = r() * W, y = 590 + r() * 40; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(8 + r() * 10).toFixed(0)}" fill="${r() > .5 ? "#2f8f4f" : "#46a85e"}"/>`; }
-  s += `<path d="M0 600 C300 570 500 610 700 595 S1000 570 1200 600" stroke="#3cf0ff" stroke-width="3" fill="none" opacity=".8"/>` +
-    `<g class="roule"><rect x="380" y="582" width="180" height="22" rx="11" fill="#f4f8fb" stroke="#3cf0ff"/><rect x="392" y="587" width="156" height="7" rx="3" fill="#1d3b66"/></g>`;
-  if (drones) s += `<g id="${p}drones" class="essaim"></g>`;
-  return s;
-}
+/* Victoire et fin de partie : la ville verte de jour (image img/lumen-city-jour.jpg, fournie par l'enseignant). */
+const WJ = 1200, HJ = 673;   // proportions de l'image (740 × 415)
+const villeJour = (label, extra = "") => `<svg viewBox="0 0 ${WJ} ${HJ}" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+  <image href="img/lumen-city-jour.jpg" x="0" y="0" width="${WJ}" height="${HJ}" preserveAspectRatio="xMidYMid slice"/>${extra}</svg>`;
 
-export function SCENE_VICTOIRE() {
-  const p = "w" + (++compteur) + "-";
-  return `<svg class="svg-victoire" data-p="${p}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lumen City rallumée au lever du jour, des drones lumineux écrivent le nom de l'équipe">${villeVerte(p, graine(11), true)}</svg>`;
-}
-export function SCENE_FIN() {
-  const p = "f" + (++compteur) + "-";
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lumen City au lever du jour">${villeVerte(p, graine(5), false)}</svg>`;
-}
+export const SCENE_VICTOIRE = () => villeJour("Lumen City rallumée, en plein jour : des drones lumineux écrivent le nom de la brigade gagnante",
+  `<defs><filter id="nomlueur" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <g class="essaim"></g><g class="nom-equipe"></g>`);
+export const SCENE_FIN = () => villeJour("Lumen City rallumée, en plein jour");
 
-/* Spectacle de drones : des points lumineux partent du sol et viennent dessiner le nom de l'équipe. */
+/* Spectacle de drones : des points lumineux partent du sol et dessinent le nom de la brigade,
+   puis le nom s'affiche en toutes lettres, bien centré, sur un bandeau lisible. */
 export function lancerDrones(svg, nom) {
   if (!svg) return;
-  const essaim = svg.querySelector(".essaim"); if (!essaim) return;
+  const essaim = svg.querySelector(".essaim"), cadre = svg.querySelector(".nom-equipe");
+  if (!essaim || !cadre) return;
   const texte = String(nom).toUpperCase().slice(0, 24);
-  const c = document.createElement("canvas"), L = 1000, Hc = 150;
-  c.width = L; c.height = Hc;
-  const x = c.getContext("2d");
-  let taille = 120; x.font = `800 ${taille}px Inter, sans-serif`;
-  while (x.measureText(texte).width > L - 40 && taille > 30) { taille -= 4; x.font = `800 ${taille}px Inter, sans-serif`; }
+  const reduit = calme();
+  // taille du texte : la plus grande possible dans 980 unités de large
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  let taille = 62;
+  const police = (t) => `800 ${t}px Inter, sans-serif`;
+  x.font = police(taille);
+  while (x.measureText(texte).width > 900 && taille > 26) { taille -= 2; x.font = police(taille); }
+  const largeur = Math.ceil(x.measureText(texte).width), hBande = Math.round(taille * 1.6), cy = 84;
+  // points des drones : grille régulière sur les lettres (aucun trou aléatoire)
+  const L = largeur + 20, Hc = Math.round(taille * 1.3);
+  c.width = L; c.height = Hc; x.font = police(taille);
   x.fillStyle = "#000"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(texte, L / 2, Hc / 2);
-  const d = x.getImageData(0, 0, L, Hc).data, pts = [], pas = Math.max(6, Math.round(taille / 11));
-  for (let yy = 0; yy < Hc; yy += pas) for (let xx = 0; xx < L; xx += pas) if (d[(yy * L + xx) * 4 + 3] > 128) pts.push([xx + 100, yy + 70]);
-  const max = 420; while (pts.length > max) pts.splice(Math.floor(Math.random() * pts.length), 1);
-  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const couleurs = ["#3cf0ff", "#ff3df2", "#ffe14d", "#ffffff"];
-  essaim.innerHTML = pts.map(([px, py], i) => {
-    const sx = 100 + Math.random() * 1000, sy = 600 + Math.random() * 60;
-    const delai = (Math.random() * 1.6).toFixed(2);
-    return `<circle r="${(pas * .32).toFixed(1)}" fill="${couleurs[i % 4]}" style="--px:${px}px;--py:${py}px;--sx:${(sx - px).toFixed(0)}px;--sy:${(sy - py).toFixed(0)}px;${reduit ? "" : `animation:envol 3.2s ${delai}s cubic-bezier(.2,.7,.2,1) both`}"/>`;
+  const d = x.getImageData(0, 0, L, Hc).data;
+  let pas = Math.max(4, Math.round(taille / 16)), pts;
+  do {
+    pts = [];
+    for (let yy = 0; yy < Hc; yy += pas) for (let xx = 0; xx < L; xx += pas) if (d[(yy * L + xx) * 4 + 3] > 140) pts.push([WJ / 2 - L / 2 + xx, cy - Hc / 2 + yy]);
+    pas++;
+  } while (pts.length > 900);
+  pas--;
+  essaim.innerHTML = pts.map(([px, py]) => {
+    const sx = 100 + Math.random() * 1000, sy = HJ - 20 - Math.random() * 60, delai = (Math.random() * 1.4).toFixed(2);
+    return `<circle r="${(pas * .36).toFixed(1)}" fill="#bff8ff" style="--px:${px}px;--py:${py}px;--sx:${(sx - px).toFixed(0)}px;--sy:${(sy - py).toFixed(0)}px;${reduit ? "" : `animation:envol 2.8s ${delai}s cubic-bezier(.2,.7,.2,1) both`}"/>`;
   }).join("");
+  // le nom en toutes lettres, centré, sur un bandeau sombre : il apparaît quand les drones sont en place
+  const lb = largeur + 90;
+  cadre.innerHTML = `<rect x="${(WJ - lb) / 2}" y="${cy - hBande / 2}" width="${lb}" height="${hBande}" rx="${hBande / 2}" fill="#071230" fill-opacity=".72" stroke="#3cf0ff" stroke-opacity=".8" stroke-width="2"/>
+    <text x="${WJ / 2}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-weight="800" font-size="${taille}" letter-spacing="1" fill="#ffffff" filter="url(#nomlueur)">${texte.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]))}</text>`;
+  cadre.style.opacity = reduit ? "1" : "0";
+  if (!reduit) setTimeout(() => { cadre.style.transition = "opacity 1.2s"; cadre.style.opacity = "1"; essaim.style.transition = "opacity 1.5s"; essaim.style.opacity = ".35"; }, 4300);
 }
