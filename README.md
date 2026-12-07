@@ -43,3 +43,12 @@ La page de 3e est découpée en cinq parties : Énergie, Climat et effet de serr
 ## Fiches méthodes
 
 Les fiches de la section « Méthodes » de l'accueil sont dans `methodes/` (`methode-01-…html` à `methode-04-…html`). Elles utilisent `interactif/style-interactif.css` et `methodes/methodes.css`. Les liens sont écrits directement dans `index.html` (section `id="methodes"`).
+
+## Escape games
+
+Deux jeux d'évasion en équipe, liés depuis l'encadré « Escape game » de l'accueil (section `id="explorer"` de `index.html`) :
+
+- `chasse-au-tresor/` : « La chasse au trésor des sciences » (6e) ;
+- `blackout-lumen-city/` : « Blackout sur Lumen City » (4e, électricité, chapitres E1 à E4).
+
+Chaque jeu se règle dans son seul fichier `js/config.js` (mode `demo` ou `firebase`). Les deux jeux partagent le même projet Firebase ; le blackout range ses données sous la clé `blackout/`. Le fichier de règles à publier dans Firebase est `blackout-lumen-city/database.rules.json` (règles des deux jeux fusionnées). Les corrigés enseignants ne sont jamais déposés dans le dépôt.

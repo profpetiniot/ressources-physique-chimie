@@ -1,0 +1,20 @@
+© 2026 Claude PETINIOT – Tous droits réservés
+
+BLACKOUT SUR LUMEN CITY – jeu d'évasion pour la 4e (électricité : chapitres E1 à E4)
+
+Contenu du dossier
+  index.html           accueil : création et choix de la brigade
+  jeu.html             plateau de jeu (5 portes, cartes A à D, carte de la ville en direct)
+  resultat.html        page de victoire / page de félicitations
+  prof.html            espace enseignant (démarrer, suivre, réinitialiser, carte à projeter)
+  test-connexion.html  test pas à pas de l'installation
+  database.rules.json  règles de sécurité FUSIONNÉES (chasse au trésor + blackout) à coller dans Firebase
+  css/ et js/          mise en page, illustrations, énigmes et connexion
+  js/config.js         LE SEUL FICHIER À MODIFIER (mode et réglages Firebase)
+
+Le jeu utilise le même projet Firebase que « La chasse au trésor des sciences ».
+Ses données sont rangées sous la clé « blackout » : les deux jeux ne se mélangent jamais.
+
+Pour passer en temps réel : suivre le « Guide d'installation » (document Word fourni séparément).
+Ne pas déposer le « Corrigé enseignant » dans le dépôt : il contient les solutions.
+Polices Inter (SIL Open Font License) et JetBrains Mono (licence indiquée dans css/fonts).

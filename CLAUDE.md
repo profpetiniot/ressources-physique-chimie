@@ -21,11 +21,11 @@ Avant d'ajouter un PDF, vérifier que le bas à droite des pages est libre (la m
 
 ## Accès réservé — OBLIGATOIRE pour toute nouvelle page interactive
 
-Seuls les cours PDF sont en accès libre. Toutes les pages de `interactif/`, `methodes/` et `chasse-au-tresor/`
+Seuls les cours PDF sont en accès libre. Toutes les pages de `interactif/`, `methodes/`, `chasse-au-tresor/` et `blackout-lumen-city/`
 (méthodes, activités, quiz, exercices, animations, simulations, cartes mentales) sont
 verrouillées par un code (géré par `acces.js`, qui ne contient que l'empreinte SHA-256 du code).
 
-Après avoir ajouté une page dans `interactif/`, `methodes/` ou `chasse-au-tresor/`, lancer :
+Après avoir ajouté une page dans `interactif/`, `methodes/`, `chasse-au-tresor/` ou `blackout-lumen-city/`, lancer :
 
     python3 outils/acces.py
 
@@ -42,10 +42,15 @@ dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dan
 - Cache : après une modification de `ressources.js`, `script.js` ou `style.css`, augmenter le numéro `?v=` correspondant dans `index.html` et les pages `classe-*.html`.
 - Icônes : en cas de changement d'icône, augmenter le numéro `?v=` dans toutes les pages (Safari garde les icônes en cache).
 
-## Escape game « La chasse au trésor » (6e)
+## Escape games
 
-- Dossier `chasse-au-tresor/`, lien dans l'encadré « Escape game » de l'accueil (`index.html`, section `id="explorer"`).
-- Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`). Ne jamais déposer le corrigé enseignant dans le dépôt (public).
+Liens dans l'encadré « Escape game » de l'accueil (`index.html`, section `id="explorer"`). Ne jamais déposer un corrigé enseignant dans le dépôt (public).
+
+- **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
+- **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.
+  Il utilise le même projet Firebase que la chasse au trésor, avec ses données sous la clé `blackout/`.
+- Règles Firebase : `blackout-lumen-city/database.rules.json` est le fichier **fusionné** (règles de la chasse au trésor à l'identique + celles du blackout). C'est lui qu'il faut publier dans Firebase ; ne plus republier l'ancien fichier `chasse-au-tresor/database.rules.json`, qui effacerait les règles du blackout.
+- Les jeux d'évasion ne figurent pas dans `sitemap.xml` (pages réservées).
 
 ## Référencement
 

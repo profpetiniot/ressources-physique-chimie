@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackout sur Lumen City : espace enseignant</title>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1630">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="bandeau-demo" class="mode-demo cache">Mode démonstration : en démo, le mot de passe est « demo ».</div>
+<header class="barre"><a class="marque" href="index.html">Blackout · <b>Lumen City</b></a><span class="equipe">Espace enseignant</span><span class="droite"><span class="chrono cache" id="chrono">45:00</span></span></header>
+<main>
+  <p id="erreur" class="alerte erreur cache" role="alert"></p>
+  <section id="connexion" class="panneau" style="max-width:30rem;margin:1rem auto">
+    <h2>Connexion</h2>
+    <form id="form-connexion">
+      <label class="champ"><span>Adresse de connexion</span><input id="email" type="email" required autocomplete="username"></label>
+      <label class="champ"><span>Mot de passe</span><input id="mdp" type="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Me connecter</button>
+    </form>
+  </section>
+  <section id="tableau" class="cache">
+    <div class="prof-controles">
+      <label class="champ"><span>Durée de la partie (minutes)</span><input id="duree" type="number" min="5" max="120" value="45" style="width:8rem"></label>
+      <button class="btn alt" id="b-demarrer">Démarrer la partie</button>
+      <button class="btn danger" id="b-terminer">Terminer la partie</button>
+      <button class="btn discret" id="b-reset">Tout réinitialiser</button>
+      <button class="btn discret" id="b-deconnexion">Me déconnecter</button>
+      <span>État : <span class="etat" id="etat">en attente</span></span>
+    </div>
+    <div class="carte-bloc" style="margin-top:0"><h2>La carte de la ville <small>À projeter pendant la partie : elle n'affiche aucun code.</small></h2><div id="carte-ville"></div></div>
+    <h2 style="margin-top:26px">Les brigades</h2>
+    <div class="panneau" style="overflow-x:auto;padding:10px 14px"><table class="prof-tab"><thead><tr><th>Brigade</th><th>Porte 1</th><th>Porte 2</th><th>Porte 3</th><th>Porte 4</th><th>Porte 5</th><th>Indices</th><th>Actions</th></tr></thead><tbody id="lignes"></tbody></table>
+    <p class="vide" id="aucune">Aucune brigade pour le moment.</p></div>
+    <p style="margin-top:.8rem;font-size:.92rem;color:var(--dim)">Les durées indiquées sont celles de chaque porte (minutes:secondes) : elles servent à ajuster la difficulté d'une séance à l'autre. Une 🏆 marque la brigade gagnante.</p>
+  </section>
+</main>
+<footer class="pied">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+<script type="module" src="js/page-prof.js?v=1"></script>
+</body>
+</html>

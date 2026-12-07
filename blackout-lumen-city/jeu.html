@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackout sur Lumen City : le jeu</title>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="theme-color" content="#0a1630">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="bandeau-demo" class="mode-demo cache">Mode démonstration : ce jeu ne fonctionne que dans ce navigateur.</div>
+<header class="barre">
+  <a class="marque" href="index.html">Blackout · <b>Lumen City</b></a>
+  <span class="equipe">Brigade <b id="h-equipe">…</b> · élève <b id="h-lettre">?</b> · code <b id="h-code">----</b></span>
+  <span class="droite"><span class="portes" id="portes" aria-label="Portes ouvertes"></span>
+    <span class="batterie" id="batterie"><span>Batteries de secours</span><i></i></span>
+    <span class="chrono cache" id="chrono" role="timer" aria-label="Temps restant">45:00</span></span>
+</header>
+<main>
+  <p id="erreur" class="alerte erreur cache" role="alert"></p>
+
+  <section id="attente" class="attente cache">
+    <div class="scene" id="scene-attente"></div>
+    <h1>Le centre de contrôle est prêt</h1>
+    <p>Attendez le signal de votre professeur. Quand la partie commencera, la première porte s'ouvrira ici.</p>
+    <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+
+  <section id="partie" class="cache">
+    <div class="jeu-grille">
+      <div>
+        <div class="scene"><div id="scene-zone"></div><div class="legende"><small id="zone-info"></small><h2 id="zone-titre"></h2></div></div>
+        <p class="histoire" id="histoire"></p>
+        <div class="panneau cadenas">
+          <h3 id="question"></h3>
+          <form id="form-code" autocomplete="off"><div class="chiffres" id="chiffres"></div>
+            <button class="btn" type="submit" id="valider">Ouvrir la porte</button></form>
+          <p class="message" id="message" role="status" aria-live="polite"></p>
+          <div class="indices">
+            <button class="btn indice" id="btn-indice" type="button">Demander un indice</button>
+            <div id="liste-indices"></div>
+          </div>
+        </div>
+      </div>
+      <article class="panneau carte-joueur" aria-labelledby="carte-titre">
+        <header><div class="sceau" id="carte-lettre">?</div><div><h3 id="carte-titre"></h3>
+          <p class="consigne">Cette carte est la vôtre. Les autres élèves de la brigade ont les trois autres.</p></div></header>
+        <div class="contenu" id="carte-contenu"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="carte-bloc cache" id="carte-bloc">
+    <h2>La carte de la ville <small>Les brigades avancent en direct, sans jamais voir vos codes.</small></h2>
+    <div id="carte-ville"></div>
+  </section>
+</main>
+<div class="voile-noir cache" id="voile"><div class="boite" id="voile-boite"></div></div>
+<footer class="pied">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+<script type="module" src="js/page-jeu.js?v=1"></script>
+</body>
+</html>
