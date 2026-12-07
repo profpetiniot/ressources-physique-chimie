@@ -16,8 +16,8 @@
                    ("escape" = escape game : il n'est pas compté dans le nombre de chapitres)
    - code        : le code du chapitre ("A1", "B2"...) ou "" s'il n'y en a pas
    - partie      : (facultatif) la grande partie du programme où ranger la carte.
-                   En 6e : "Chimie", "Mécanique", "Électricité" ou "Escape Game de fin de séquence".
-                   En 4e : "Électricité", "Chimie", "Mécanique", "Signaux" ou "Escape Game de fin de séquence".
+                   En 6e : "Chimie", "Mécanique" ou "Électricité".
+                   En 4e : "Électricité", "Chimie", "Mécanique" ou "Signaux".
                    En 3e : "Énergie", "Climat et effet de serre", "Électricité", "Chimie" ou "Mécanique".
    - titre       : le titre affiché sur la carte
    - description : une ou deux phrases
@@ -308,12 +308,14 @@ const RESSOURCES = [
     niveau: "6e",
     type: "escape",
     code: "",
-    partie: "Escape Game de fin de séquence",
-    titre: "La chasse au trésor des sciences",
-    description: "Escape game en équipes de 4 (45 minutes) : 5 énigmes pour réviser les chapitres A1, A2, A3 et B1 en mettant ses connaissances en commun.",
+    partie: "Chimie",
+    titre: "Escape Game de fin de séquence",
+    description: "La chasse au trésor des sciences : escape game en équipes de 4 (45 minutes), 5 énigmes pour réviser les chapitres A1, A2, A3 et B1 en mettant ses connaissances en commun.",
     motsCles: "escape game jeu d'évasion chasse au trésor énigmes équipe révisions fin de séquence matériaux états de la matière masse volume",
     liens: {
-      escape: "chasse-au-tresor/"
+      escape: [
+        { texte: "Lancer la chasse au trésor des sciences", url: "chasse-au-tresor/" }
+      ]
     }
   },
 
@@ -321,12 +323,14 @@ const RESSOURCES = [
     niveau: "4e",
     type: "escape",
     code: "",
-    partie: "Escape Game de fin de séquence",
-    titre: "Blackout sur Lumen City",
-    description: "Escape game en équipes de 4 (45 minutes) : rallumer une ville plongée dans le noir en résolvant 5 énigmes sur les chapitres E1 à E4 d'électricité.",
+    partie: "Électricité",
+    titre: "Escape Game de fin de séquence",
+    description: "Blackout sur Lumen City : escape game en équipes de 4 (45 minutes), rallumer une ville plongée dans le noir en résolvant 5 énigmes sur les chapitres E1 à E4.",
     motsCles: "escape game jeu d'évasion blackout Lumen City énigmes équipe révisions fin de séquence électricité circuit intensité tension résistance loi d'Ohm",
     liens: {
-      escape: "blackout-lumen-city/"
+      escape: [
+        { texte: "Lancer Blackout sur Lumen City", url: "blackout-lumen-city/" }
+      ]
     }
   }
 

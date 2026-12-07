@@ -178,8 +178,8 @@ function creerCarte(r) {
    Chaque ressource choisit sa partie avec le champ « partie » dans ressources.js.
    Un niveau absent de cette liste affiche ses cartes sans découpage. */
 const PARTIES = {
-  '6e': ['Chimie', 'Mécanique', 'Électricité', 'Escape Game de fin de séquence'],
-  '4e': ['Électricité', 'Chimie', 'Mécanique', 'Signaux', 'Escape Game de fin de séquence'],
+  '6e': ['Chimie', 'Mécanique', 'Électricité'],
+  '4e': ['Électricité', 'Chimie', 'Mécanique', 'Signaux'],
   '3e': ['Énergie', 'Climat et effet de serre', 'Électricité', 'Chimie', 'Mécanique']
 };
 
