@@ -44,7 +44,7 @@ dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dan
 
 ## Escape games
 
-Liens dans l'encadré « Escape game » de l'accueil (`index.html`, section `id="explorer"`). Ne jamais déposer un corrigé enseignant dans le dépôt (public).
+Liens dans l'encadré « Escape game » de l'accueil (`index.html`, section `id="explorer"`) et cartes de type `escape` dans la partie « Escape Game de fin de séquence » des pages de 6e et de 4e (`ressources.js`). Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
 
 - **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
 - **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.

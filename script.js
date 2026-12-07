@@ -119,7 +119,8 @@ const TYPES = {
   video:      { etiquette: 'VIDÉO',      icone: '▶',   classe: 'video-icon' },
   quiz:       { etiquette: 'QUIZ',       icone: '?',   classe: 'quiz-icon' },
   simulation: { etiquette: 'SIMULATION', icone: '⌁',   classe: 'sim-icon' },
-  animation:  { etiquette: 'ANIMATION',  icone: '✳',   classe: 'animation-icon' }
+  animation:  { etiquette: 'ANIMATION',  icone: '✳',   classe: 'animation-icon' },
+  escape:     { etiquette: 'ESCAPE GAME', icone: '⚑',  classe: 'escape-icon' }
 };
 
 const LIENS = {
@@ -130,7 +131,8 @@ const LIENS = {
   exercices:  'Exercices résolus',
   video:      'Voir la vidéo',
   simulation: 'Lancer la simulation',
-  animation:  'Voir l’animation'
+  animation:  'Voir l’animation',
+  escape:     'Lancer l’escape game'
 };
 
 /* Petit outil : crée un élément HTML avec une classe et un texte */
@@ -176,8 +178,8 @@ function creerCarte(r) {
    Chaque ressource choisit sa partie avec le champ « partie » dans ressources.js.
    Un niveau absent de cette liste affiche ses cartes sans découpage. */
 const PARTIES = {
-  '6e': ['Chimie', 'Mécanique', 'Électricité'],
-  '4e': ['Électricité', 'Chimie', 'Mécanique', 'Signaux'],
+  '6e': ['Chimie', 'Mécanique', 'Électricité', 'Escape Game de fin de séquence'],
+  '4e': ['Électricité', 'Chimie', 'Mécanique', 'Signaux', 'Escape Game de fin de séquence'],
   '3e': ['Énergie', 'Climat et effet de serre', 'Électricité', 'Chimie', 'Mécanique']
 };
 
@@ -186,9 +188,9 @@ const NIVEAU = document.body.dataset.niveau || null;
 const ressourcesOk = typeof RESSOURCES !== 'undefined';
 if (!ressourcesOk) console.error('ressources.js est introuvable ou contient une erreur de syntaxe.');
 
-/* Nombre de chapitres d'un niveau, écrit en toutes lettres */
+/* Nombre de chapitres d'un niveau, écrit en toutes lettres (les escape games ne sont pas des chapitres) */
 function compte(niveau) {
-  const n = ressourcesOk ? RESSOURCES.filter(r => r.niveau === niveau).length : 0;
+  const n = ressourcesOk ? RESSOURCES.filter(r => r.niveau === niveau && r.type !== 'escape').length : 0;
   return n === 0 ? 'Bientôt disponible' : n + (n > 1 ? ' chapitres disponibles' : ' chapitre disponible');
 }
 

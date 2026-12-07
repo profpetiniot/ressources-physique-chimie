@@ -12,17 +12,18 @@
 
    LES CHAMPS :
    - niveau      : "6e", "4e" ou "3e" (exactement, avec les guillemets)
-   - type        : "cours", "revisions", "video", "quiz", "simulation" ou "animation"
+   - type        : "cours", "revisions", "video", "quiz", "simulation", "animation" ou "escape"
+                   ("escape" = escape game : il n'est pas compté dans le nombre de chapitres)
    - code        : le code du chapitre ("A1", "B2"...) ou "" s'il n'y en a pas
    - partie      : (facultatif) la grande partie du programme où ranger la carte.
-                   En 6e : "Chimie", "Mécanique" ou "Électricité".
-                   En 4e : "Électricité", "Chimie", "Mécanique" ou "Signaux".
+                   En 6e : "Chimie", "Mécanique", "Électricité" ou "Escape Game de fin de séquence".
+                   En 4e : "Électricité", "Chimie", "Mécanique", "Signaux" ou "Escape Game de fin de séquence".
                    En 3e : "Énergie", "Climat et effet de serre", "Électricité", "Chimie" ou "Mécanique".
    - titre       : le titre affiché sur la carte
    - description : une ou deux phrases
    - motsCles    : mots que la barre de recherche doit reconnaître (séparés par des espaces)
    - liens       : les boutons de la carte. Clés possibles :
-                   pdf, carte, activite, quiz, exercices, video, simulation, animation
+                   pdf, carte, activite, quiz, exercices, video, simulation, animation, escape
                    Le texte du bouton est créé automatiquement.
                    Pour mettre PLUSIEURS boutons du même type (ex. deux
                    simulations), remplace l'adresse par une liste :
@@ -300,6 +301,32 @@ const RESSOURCES = [
       animation: [
         { texte: "Animation : l’effet de serre", url: "interactif/C2-animation-effet-de-serre-3e.html" }
       ]
+    }
+  },
+
+  {
+    niveau: "6e",
+    type: "escape",
+    code: "",
+    partie: "Escape Game de fin de séquence",
+    titre: "La chasse au trésor des sciences",
+    description: "Escape game en équipes de 4 (45 minutes) : 5 énigmes pour réviser les chapitres A1, A2, A3 et B1 en mettant ses connaissances en commun.",
+    motsCles: "escape game jeu d'évasion chasse au trésor énigmes équipe révisions fin de séquence matériaux états de la matière masse volume",
+    liens: {
+      escape: "chasse-au-tresor/"
+    }
+  },
+
+  {
+    niveau: "4e",
+    type: "escape",
+    code: "",
+    partie: "Escape Game de fin de séquence",
+    titre: "Blackout sur Lumen City",
+    description: "Escape game en équipes de 4 (45 minutes) : rallumer une ville plongée dans le noir en résolvant 5 énigmes sur les chapitres E1 à E4 d'électricité.",
+    motsCles: "escape game jeu d'évasion blackout Lumen City énigmes équipe révisions fin de séquence électricité circuit intensité tension résistance loi d'Ohm",
+    liens: {
+      escape: "blackout-lumen-city/"
     }
   }
 
