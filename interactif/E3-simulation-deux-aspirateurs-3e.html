@@ -18,7 +18,9 @@ h2{font-size:1.1rem;margin:0 0 6px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;min-width:0}
 .app{border-top:6px solid var(--c)}
 .app h2{color:var(--c)}
-svg{display:block;width:100%;height:auto}
+.visuel{position:relative;display:flex;justify-content:center;background:linear-gradient(#f3f4f7,#e7eaef);border-radius:10px;padding:8px 0}
+.visuel img{display:block;width:auto;height:240px;max-width:100%;object-fit:contain}
+.plaque{position:absolute;top:10px;right:10px;background:#fff;border:2px solid var(--c);color:var(--c);border-radius:8px;padding:2px 10px;font:700 1.1rem ui-monospace,Consolas,monospace}
 .ctl{display:grid;gap:4px;margin-top:8px}
 label{font-weight:600;font-size:.95rem}
 label output{font-family:ui-monospace,Consolas,monospace;background:var(--cbg);border-radius:6px;padding:1px 7px;margin-left:4px}
@@ -37,9 +39,6 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-off
 button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
 .note{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:14px}
 .note p{margin:.25em 0}
-.rot{animation:tourne var(--v,1s) linear infinite;transform-box:fill-box;transform-origin:center}
-@keyframes tourne{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.rot{animation:none}}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}.bar{grid-template-columns:90px 1fr}}
 </style><link rel="icon" href="../favicon.ico?v=5" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=5">
@@ -56,50 +55,24 @@ button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--
 <div class="grid2">
 <section class="card app" style="--c:var(--a);--cbg:var(--abg)" aria-labelledby="ta">
   <h2 id="ta">Aspirateur A</h2>
-  <svg viewBox="0 0 300 150" role="img" aria-label="Aspirateur A : dessin d'un aspirateur traîneau">
-   <path d="M62 110 C40 100 30 70 48 52 C60 40 84 46 92 60" fill="none" stroke="#26435a" stroke-width="5" stroke-linecap="round"/>
-   <path d="M62 110 L42 128 H14" fill="none" stroke="#26435a" stroke-width="6" stroke-linecap="round"/>
-   <rect x="6" y="124" width="40" height="12" rx="4" fill="#26435a"/>
-   <rect x="92" y="52" width="150" height="74" rx="34" fill="var(--c)" stroke="#26435a" stroke-width="3"/>
-   <rect x="196" y="40" width="34" height="16" rx="6" fill="#26435a"/>
-   <circle cx="135" cy="128" r="12" fill="#26435a"/><circle cx="215" cy="128" r="12" fill="#26435a"/>
-   <circle cx="160" cy="89" r="24" fill="#fff" stroke="#26435a" stroke-width="3"/>
-   <g class="rot" id="rota"><path d="M160 89 L160 69 A20 20 0 0 1 177 79 Z M160 89 L177 99 A20 20 0 0 1 143 99 Z M160 89 L143 79 A20 20 0 0 1 160 69 Z" fill="#26435a" opacity=".75" transform="rotate(0 160 89)"/></g>
-   <path d="M242 89 C262 89 266 70 282 70" fill="none" stroke="#26435a" stroke-width="3" stroke-dasharray="4 5"/>
-   <path d="M242 89 H290" fill="none" stroke="#26435a" stroke-width="3"/>
-   <rect x="284" y="80" width="12" height="18" rx="3" fill="#26435a"/>
-   <text x="167" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c)" id="plaquea"></text>
-  </svg>
+  <div class="visuel"><img src="../images/E3-aspirateur-bleu-3e.webp" width="1200" height="1500" alt="Aspirateur A : aspirateur balai bleu"><span class="plaque" id="plaquea"></span></div>
   <div class="ctl">
    <label for="Pa">Puissance P <output id="Pva" for="Pa"></output></label>
    <input id="Pa" type="range" min="200" max="2400" step="50" value="800">
    <label for="tamin">Durée d'utilisation t <output id="tva" for="tamin"></output></label>
-   <input id="tamin" type="range" min="0" max="180" step="1" value="60">
+   <input id="tamin" type="range" min="0" max="180" step="5" value="60">
   </div>
   <div class="lcd" aria-live="polite"><small>Énergie consommée</small><span id="EJa"></span><br><span id="EKa"></span></div>
   <div class="detail" id="deta"></div>
  </section>
 <section class="card app" style="--c:var(--b);--cbg:var(--bbg)" aria-labelledby="tb">
   <h2 id="tb">Aspirateur B</h2>
-  <svg viewBox="0 0 300 150" role="img" aria-label="Aspirateur B : dessin d'un aspirateur traîneau">
-   <path d="M62 110 C40 100 30 70 48 52 C60 40 84 46 92 60" fill="none" stroke="#26435a" stroke-width="5" stroke-linecap="round"/>
-   <path d="M62 110 L42 128 H14" fill="none" stroke="#26435a" stroke-width="6" stroke-linecap="round"/>
-   <rect x="6" y="124" width="40" height="12" rx="4" fill="#26435a"/>
-   <rect x="92" y="52" width="150" height="74" rx="34" fill="var(--c)" stroke="#26435a" stroke-width="3"/>
-   <rect x="196" y="40" width="34" height="16" rx="6" fill="#26435a"/>
-   <circle cx="135" cy="128" r="12" fill="#26435a"/><circle cx="215" cy="128" r="12" fill="#26435a"/>
-   <circle cx="160" cy="89" r="24" fill="#fff" stroke="#26435a" stroke-width="3"/>
-   <g class="rot" id="rotb"><path d="M160 89 L160 69 A20 20 0 0 1 177 79 Z M160 89 L177 99 A20 20 0 0 1 143 99 Z M160 89 L143 79 A20 20 0 0 1 160 69 Z" fill="#26435a" opacity=".75" transform="rotate(0 160 89)"/></g>
-   <path d="M242 89 C262 89 266 70 282 70" fill="none" stroke="#26435a" stroke-width="3" stroke-dasharray="4 5"/>
-   <path d="M242 89 H290" fill="none" stroke="#26435a" stroke-width="3"/>
-   <rect x="284" y="80" width="12" height="18" rx="3" fill="#26435a"/>
-   <text x="167" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c)" id="plaqueb"></text>
-  </svg>
+  <div class="visuel"><img src="../images/E3-aspirateur-rouge-3e.webp" width="1200" height="1500" alt="Aspirateur B : aspirateur balai rouge"><span class="plaque" id="plaqueb"></span></div>
   <div class="ctl">
    <label for="Pb">Puissance P <output id="Pvb" for="Pb"></output></label>
    <input id="Pb" type="range" min="200" max="2400" step="50" value="2000">
    <label for="tbmin">Durée d'utilisation t <output id="tvb" for="tbmin"></output></label>
-   <input id="tbmin" type="range" min="0" max="180" step="1" value="20">
+   <input id="tbmin" type="range" min="0" max="180" step="5" value="20">
   </div>
   <div class="lcd" aria-live="polite"><small>Énergie consommée</small><span id="EJb"></span><br><span id="EKb"></span></div>
   <div class="detail" id="detb"></div>
@@ -134,9 +107,6 @@ function maj(){
   $("Pv"+k).textContent=P+" W";$("tv"+k).textContent=duree(m);$("plaque"+k).textContent=P+" W";
   $("EJ"+k).textContent="E = "+nb(E)+" J";$("EK"+k).textContent="E = "+kwh(E)+" kWh";
   $("det"+k).innerHTML="<p>t = "+m+" min = "+m+" × 60 = "+nb(t)+" s</p><p>E = P × t = "+P+" × "+nb(t)+" = <strong>"+nb(E)+" J</strong></p><p>E = "+nb(E)+" / 3 600 000 = <strong>"+kwh(E)+" kWh</strong></p>";
-  /* vitesse de rotation du moteur liée à la puissance */
-  $("rot"+k).style.setProperty("--v",(1.6-P/2400*1.35).toFixed(2)+"s");
-  $("rot"+k).style.animationPlayState=m>0?"running":"paused";
  }
  const max=Math.max(r.a,r.b,1);
  for(const k of ["a","b"]){const f=$("bar"+k.toUpperCase());f.style.width=(r[k]/max*100)+"%";f.textContent=r[k]>0?kwh(r[k])+" kWh":"";}
