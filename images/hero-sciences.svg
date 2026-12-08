@@ -129,8 +129,12 @@
 <path d="M104.0,306.0 L104,247 Q104,239.5 110,241.7 L165.8,261.9" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M165.8,261.9 L205.2,276.3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
 <ellipse cx="100" cy="304" rx="27" ry="11" fill="#fff" fill-opacity=".2"/>
-<rect x="97.7" y="198" width="3.6" height="41" rx="1.8" fill="#fff" fill-opacity=".85" stroke="#7fb0be" stroke-width=".9"/>
+<rect x="97.7" y="182" width="3.6" height="57" rx="1.8" fill="#fff" fill-opacity=".85" stroke="#7fb0be" stroke-width=".9"/>
 <rect x="98.7" y="225" width="1.6" height="16" fill="#e8695a"/><circle cx="99.5" cy="241.2" r="3.9" fill="#e8695a" stroke="#7fb0be" stroke-width=".9"/><circle cx="98.4" cy="240" r="1.2" fill="#fff" fill-opacity=".7"/>
+<line x1="101.9" y1="186.6" x2="105.4" y2="186.6" stroke="#51697a" stroke-width=".9"/>
+<line x1="101.9" y1="190.2" x2="104.2" y2="190.2" stroke="#51697a" stroke-width=".9"/>
+<line x1="101.9" y1="193.8" x2="105.4" y2="193.8" stroke="#51697a" stroke-width=".9"/>
+<line x1="101.9" y1="197.4" x2="104.2" y2="197.4" stroke="#51697a" stroke-width=".9"/>
 <line x1="101.9" y1="201" x2="105.4" y2="201" stroke="#51697a" stroke-width=".9"/>
 <line x1="101.9" y1="204.6" x2="104.2" y2="204.6" stroke="#51697a" stroke-width=".9"/>
 <line x1="101.9" y1="208.2" x2="105.4" y2="208.2" stroke="#51697a" stroke-width=".9"/>
