@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices résolus — Énergie et puissance électriques | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<style>
+.exo{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 24px;overflow:hidden;border-left:6px solid var(--nc)}
+.exo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px 0}
+.exo-head h2{font-size:1.15rem;margin:0}
+.badge{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--nc);background:var(--nbg);border-radius:999px;padding:4px 12px}
+.exo-body{padding:10px 22px 20px}
+.enonce{background:var(--paper);border-radius:8px;padding:10px 14px;margin:6px 0 12px;color:var(--ink)}
+.questions{margin:0;padding-left:22px}
+.questions li{margin:8px 0}
+.reveal{margin-top:14px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;background:var(--nbg);color:var(--nc);border:2px solid var(--nc);border-radius:8px;padding:9px 16px;cursor:pointer}
+.reveal:hover{filter:brightness(.97)}
+.reveal:focus-visible{outline:3px solid var(--ink-soft);outline-offset:2px}
+.correction{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.correction[hidden]{display:none}
+.correction h3{font-size:1rem;margin:0 0 6px;color:var(--nc)}
+.correction ol{margin:0;padding-left:22px}
+.correction li{margin:8px 0}
+.correction ul,.correction ol ol{margin:4px 0;padding-left:20px}
+.astuce{color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 20px}
+@media print{.reveal{display:none}.correction[hidden]{display:block}}
+</style>
+<link rel="icon" href="../favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="https://profpetiniot.github.io/ressources-physique-chimie/images/icons/apple-touch-icon.png?v=5">
+<link rel="manifest" href="../site.webmanifest?v=5">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=5" color="#2f62d6">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../classe-3e.html#ressources">← Retour aux ressources de 3e</a>
+  <span class="tag">Chapitre E3 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Exercices résolus</p>
+  <h1>Énergie et puissance électriques</h1>
+  <p>Trois exercices de difficulté croissante. Cherche d'abord seul, puis vérifie avec la correction.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <p class="astuce">Conseil : écris tes réponses sur ton cahier avant de cliquer sur « Révéler la correction ».</p>
+
+  <article class="exo" style="--nc:#1d6b3d;--nbg:#e1f5e8" aria-labelledby="t1">
+    <div class="exo-head"><span class="badge">Facile</span><h2 id="t1">Exercice 1 · Les bonnes formules et les bonnes unités</h2></div>
+    <div class="exo-body">
+      
+      <ol class="questions"><li>Écris la relation entre l'énergie électrique E consommée par un appareil, sa puissance P et sa durée de fonctionnement t. Précise l'unité de chaque grandeur.</li><li>Que représente la puissance nominale d'un appareil ? Où peut-on la lire ?</li><li>Convertis : 2,5 kW en W ; 3 kWh en J ; 7 200 000 J en kWh.</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c1">Révéler la correction</button>
+      <div class="correction" id="c1" hidden>
+        <h3>Correction</h3>
+        <ol><li><strong>E = P × t</strong>, avec E en <strong>joules (J)</strong>, P en <strong>watts (W)</strong> et t en <strong>secondes (s)</strong>.</li><li>C'est la quantité d'énergie électrique que l'appareil reçoit et transforme <strong>chaque seconde</strong>. Elle est indiquée en watts sur la <strong>plaque collée sur l'appareil</strong>.</li><li>2,5 kW = 2,5 × 1000 = <strong>2500 W</strong>.<br>3 kWh = 3 × 3 600 000 = <strong>10 800 000 J</strong>.<br>7 200 000 J = 7 200 000 / 3 600 000 = <strong>2 kWh</strong>.</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#8a5a00;--nbg:#f8ecd2" aria-labelledby="t2">
+    <div class="exo-head"><span class="badge">Medium</span><h2 id="t2">Exercice 2 · La bouilloire et le radiateur</h2></div>
+    <div class="exo-body">
+      <div class="enonce">Une bouilloire de 2200 W fonctionne pendant 3 minutes. Un radiateur de 1,5 kW fonctionne pendant 2 h 30 min.</div>
+      <ol class="questions"><li>Calcule l'énergie consommée par la bouilloire, en J.</li><li>Calcule l'énergie consommée par le radiateur, en J puis en kWh.</li><li>Quel appareil a consommé le plus d'énergie ? Est-ce pourtant le plus puissant ?</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c2">Révéler la correction</button>
+      <div class="correction" id="c2" hidden>
+        <h3>Correction</h3>
+        <ol><li>P = 2200 W ; t = 3 min = 3 × 60 = 180 s.<br>E = P × t = 2200 × 180 = <strong>396 000 J</strong>.</li><li>P = 1,5 kW = 1500 W ; t = 2 h 30 min = 2 × 3600 + 30 × 60 = 9000 s.<br>E = P × t = 1500 × 9000 = <strong>13 500 000 J</strong>.<br>En kWh : 13 500 000 / 3 600 000 = <strong>3,75 kWh</strong>.</li><li>Le <strong>radiateur</strong> a consommé beaucoup plus d'énergie (13 500 000 J contre 396 000 J), alors qu'il est <strong>moins puissant</strong> que la bouilloire. L'énergie consommée dépend de la puissance <strong>et</strong> de la durée de fonctionnement.</li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="exo" style="--nc:#a8301f;--nbg:#fde9e6" aria-labelledby="t3">
+    <div class="exo-head"><span class="badge">Costaud</span><h2 id="t3">Exercice 3 · Le sèche-cheveux</h2></div>
+    <div class="exo-body">
+      <div class="enonce">Un sèche-cheveux est branché sur le secteur (U = 230 V). Il est traversé par un courant d'intensité I = 8 A. Il est utilisé 10 minutes par jour pendant 30 jours.</div>
+      <ol class="questions"><li>Calcule la puissance du sèche-cheveux.</li><li>Calcule sa durée totale de fonctionnement en secondes sur les 30 jours.</li><li>Calcule l'énergie consommée sur les 30 jours, en J puis en kWh.</li></ol>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="c3">Révéler la correction</button>
+      <div class="correction" id="c3" hidden>
+        <h3>Correction</h3>
+        <ol><li>P = U × I = 230 × 8 = <strong>1840 W</strong>.</li><li>t = 30 × 10 min = 300 min = 300 × 60 = <strong>18 000 s</strong>.</li><li>E = P × t = 1840 × 18 000 = <strong>33 120 000 J</strong>.<br>En kWh : 33 120 000 / 3 600 000 = <strong>9,2 kWh</strong>.</li></ol>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — exercices d'entraînement, pas un contrôle noté.<br>© 2026 Claude PETINIOT – Tous droits réservés</footer>
+
+<script>
+document.querySelectorAll('.reveal').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var box=document.getElementById(btn.getAttribute('aria-controls'));
+    var open=btn.getAttribute('aria-expanded')==='true';
+    box.hidden=open;
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.textContent=open?'Révéler la correction':'Masquer la correction';
+  });
+});
+</script>
+</body>
+</html>

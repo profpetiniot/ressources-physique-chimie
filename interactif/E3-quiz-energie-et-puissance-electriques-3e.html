@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Énergie et puissance électriques | 3e</title>
+<link rel="stylesheet" href="style-interactif.css">
+<link rel="icon" href="../favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="https://profpetiniot.github.io/ressources-physique-chimie/images/icons/apple-touch-icon.png?v=5">
+<link rel="manifest" href="../site.webmanifest?v=5">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=5" color="#2f62d6">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../classe-3e.html#ressources">← Retour aux ressources de 3e</a>
+  <span class="tag">Chapitre E3 · 3e</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Quiz de révision</p>
+  <h1>Énergie et puissance électriques</h1>
+  <p>12 questions pour vérifier que le chapitre est bien acquis avant le contrôle.</p>
+</header>
+
+<main id="contenu" class="wrap">
+  <div class="quiz-card" id="quizCard"></div>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — auto-évaluation, le résultat n'est pas transmis à l'enseignant.<br>© 2026 Claude PETINIOT – Tous droits réservés</footer>
+
+<script>
+const questions=[
+  {"q": "Quelle relation permet de calculer l'énergie électrique consommée par un appareil ?", "options": ["E = P / t", "E = P × t", "E = U × I", "E = P + t"], "correct": 1, "explain": "L'énergie consommée est égale au produit de la puissance par la durée de fonctionnement : E = P × t."},
+  {"q": "Dans E = P × t, quelles sont les unités à utiliser ?", "options": ["E en kWh, P en W, t en min", "E en J, P en W, t en s", "E en W, P en J, t en h", "E en V, P en A, t en s"], "correct": 1, "explain": "E en joules (J), P en watts (W) et t en secondes (s)."},
+  {"q": "À quoi correspond 1 kWh ?", "options": ["À l'énergie consommée par un appareil de 1 kW qui fonctionne 1 h", "À une puissance de 1000 W", "À 1000 J", "À une intensité de 1 A pendant 1 h"], "correct": 0, "explain": "Le kilowattheure est l'énergie consommée par un appareil de 1 kW de puissance qui fonctionne pendant 1 h."},
+  {"q": "Combien de joules y a-t-il dans 1 kWh ?", "options": ["1000 J", "3600 J", "3 600 000 J", "60 000 J"], "correct": 2, "explain": "1 kWh = 1000 W × 3600 s = 3 600 000 J."},
+  {"q": "Comment convertit-on une énergie de J en kWh ?", "options": ["On multiplie par 3 600 000", "On divise par 3 600 000", "On divise par 1000", "On multiplie par 3600"], "correct": 1, "explain": "J → kWh : on divise par 3 600 000. kWh → J : on multiplie par 3 600 000."},
+  {"q": "Que mesure le compteur électrique d'une maison ?", "options": ["La tension du secteur", "L'intensité du courant", "L'énergie électrique consommée", "La fréquence"], "correct": 2, "explain": "Le compteur électrique mesure la consommation d'énergie électrique du foyer."},
+  {"q": "Où trouve-t-on la puissance nominale d'un appareil ?", "options": ["Sur la plaque collée sur l'appareil", "Sur le compteur électrique", "Sur la prise de courant", "Nulle part, il faut la mesurer"], "correct": 0, "explain": "La puissance nominale, en watts, est indiquée sur la plaque collée sur l'appareil."},
+  {"q": "Que représente la puissance nominale d'un appareil ?", "options": ["L'énergie totale qu'il consomme dans sa vie", "L'énergie électrique qu'il reçoit et transforme chaque seconde", "La tension à ses bornes", "Sa durée de fonctionnement"], "correct": 1, "explain": "La puissance est la quantité d'énergie électrique reçue et transformée chaque seconde."},
+  {"q": "Combien vaut 1 MW ?", "options": ["1000 W", "1 000 000 W", "1 000 000 000 W", "0,001 W"], "correct": 1, "explain": "1 MW (mégawatt) = 1 000 000 W. Rappel : 1 kW = 1000 W et 1 GW = 1 000 000 000 W."},
+  {"q": "Quelle relation relie la puissance, la tension et l'intensité ?", "options": ["P = U / I", "P = U + I", "P = U × I", "P = I / U"], "correct": 2, "explain": "P = U × I, avec P en W, U en V et I en A."},
+  {"q": "Un four de 3500 W est branché sur le secteur (230 V). Quelle est l'intensité du courant ?", "options": ["Environ 15,2 A", "805 000 A", "0,066 A", "3270 A"], "correct": 0, "explain": "I = P / U = 3500 / 230 ≈ 15,2 A."},
+  {"q": "Un appareil de 2000 W fonctionne pendant 30 minutes. Quelle énergie consomme-t-il ?", "options": ["60 000 J", "3 600 000 J", "60 kWh", "2000 kWh"], "correct": 1, "explain": "On convertit d'abord la durée : t = 30 min = 1800 s. E = 2000 × 1800 = 3 600 000 J, soit 1 kWh."}
+];
+</script>
+<script src="quiz-engine.js"></script>
+</body>
+</html>

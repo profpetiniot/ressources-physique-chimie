@@ -266,6 +266,24 @@ const RESSOURCES = [
   {
     niveau: "3e",
     type: "cours",
+    code: "E3",
+    partie: "Électricité",
+    titre: "Énergie et puissance électriques",
+    description: "Chapitre E3 : énergie électrique consommée E = P × t, joule et kilowattheure, puissance nominale, compteur électrique et relation P = U × I.",
+    motsCles: "cours énergie puissance électrique joule kilowattheure kWh watt kW MW GW puissance nominale plaque signalétique compteur électrique P = U × I E = P × t intensité tension conversion aspirateur simulation",
+    liens: {
+      pdf: "pdf/E3-energie-et-puissance-electriques-3e.pdf",
+      carte: "interactif/E3-carte-mentale-energie-et-puissance-electriques-3e.html",
+      activite: "interactif/E3-activite-energie-et-puissance-electriques-3e.html",
+      quiz: "interactif/E3-quiz-energie-et-puissance-electriques-3e.html",
+      exercices: "interactif/E3-exercices-energie-et-puissance-electriques-3e.html",
+      simulation: "interactif/E3-simulation-deux-aspirateurs-3e.html"
+    }
+  },
+
+  {
+    niveau: "3e",
+    type: "cours",
     code: "C1",
     partie: "Climat et effet de serre",
     titre: "Le dioxyde de carbone (CO2)",

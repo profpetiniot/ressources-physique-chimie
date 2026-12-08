@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<script src="../acces.js" data-protege></script>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3 · Simulation : l'énergie consommée par deux aspirateurs</title>
+<style>
+:root{--bg:#f4f9f8;--fg:#26435a;--mut:#53697c;--card:#fff;--bd:#cfe3e4;--ac:#1d727c;--acbg:#c9ebe7;--a:#2f6fd0;--abg:#e3edfb;--b:#c4501f;--bbg:#fbe9e0;--lcdbg:#d6e8c8;--lcdfg:#15301a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:1000px;margin:auto;padding:16px}
+a.back{color:var(--fg);font-size:.9rem}
+h1{font-size:1.4rem;margin:.4em 0 .2em}
+h2{font-size:1.1rem;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;min-width:0}
+.app{border-top:6px solid var(--c)}
+.app h2{color:var(--c)}
+svg{display:block;width:100%;height:auto}
+.ctl{display:grid;gap:4px;margin-top:8px}
+label{font-weight:600;font-size:.95rem}
+label output{font-family:ui-monospace,Consolas,monospace;background:var(--cbg);border-radius:6px;padding:1px 7px;margin-left:4px}
+input[type=range]{width:100%;accent-color:var(--c);margin:0 0 6px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.lcd{background:var(--lcdbg);color:var(--lcdfg);border:2px solid var(--fg);border-radius:8px;padding:8px 12px;margin-top:8px;font:700 1.15rem ui-monospace,Consolas,monospace;text-align:right;line-height:1.35}
+.lcd small{display:block;font:600 .75rem system-ui,sans-serif;text-align:left;color:#2f5a33}
+.detail{font-size:.9rem;background:var(--cbg);border-radius:8px;padding:8px 10px;margin-top:8px}
+.detail p{margin:.15em 0}
+.bars{display:grid;gap:10px;margin:8px 0}
+.bar{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font-size:.92rem;font-weight:600}
+.track{background:#edf3f4;border-radius:8px;height:30px;overflow:hidden}
+.fill{height:100%;border-radius:8px;background:var(--c);transition:width .25s;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;color:#fff;font-size:.85rem;white-space:nowrap;min-width:0}
+.verdict{font-weight:700;margin:8px 0 0;min-height:1.5em}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
+.note{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:14px}
+.note p{margin:.25em 0}
+.rot{animation:tourne var(--v,1s) linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rot{animation:none}}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.bar{grid-template-columns:90px 1fr}}
+</style><link rel="icon" href="../favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="https://profpetiniot.github.io/ressources-physique-chimie/images/icons/apple-touch-icon.png?v=5">
+<link rel="manifest" href="../site.webmanifest?v=5">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=5" color="#2f62d6">
+</head>
+<body><main>
+<a class="back" href="../classe-3e.html#ressources">← Retour aux ressources de 3e</a>
+<h1>E3 · Simulation : l'énergie consommée par deux aspirateurs</h1>
+<p class="lead">Règle la puissance et la durée d'utilisation de chaque aspirateur. L'énergie consommée E = P × t s'affiche aussitôt, en joules et en kilowattheures.</p>
+
+<div class="grid2">
+<section class="card app" style="--c:var(--a);--cbg:var(--abg)" aria-labelledby="ta">
+  <h2 id="ta">Aspirateur A</h2>
+  <svg viewBox="0 0 300 150" role="img" aria-label="Aspirateur A : dessin d'un aspirateur traîneau">
+   <path d="M62 110 C40 100 30 70 48 52 C60 40 84 46 92 60" fill="none" stroke="#26435a" stroke-width="5" stroke-linecap="round"/>
+   <path d="M62 110 L42 128 H14" fill="none" stroke="#26435a" stroke-width="6" stroke-linecap="round"/>
+   <rect x="6" y="124" width="40" height="12" rx="4" fill="#26435a"/>
+   <rect x="92" y="52" width="150" height="74" rx="34" fill="var(--c)" stroke="#26435a" stroke-width="3"/>
+   <rect x="196" y="40" width="34" height="16" rx="6" fill="#26435a"/>
+   <circle cx="135" cy="128" r="12" fill="#26435a"/><circle cx="215" cy="128" r="12" fill="#26435a"/>
+   <circle cx="160" cy="89" r="24" fill="#fff" stroke="#26435a" stroke-width="3"/>
+   <g class="rot" id="rota"><path d="M160 89 L160 69 A20 20 0 0 1 177 79 Z M160 89 L177 99 A20 20 0 0 1 143 99 Z M160 89 L143 79 A20 20 0 0 1 160 69 Z" fill="#26435a" opacity=".75" transform="rotate(0 160 89)"/></g>
+   <path d="M242 89 C262 89 266 70 282 70" fill="none" stroke="#26435a" stroke-width="3" stroke-dasharray="4 5"/>
+   <path d="M242 89 H290" fill="none" stroke="#26435a" stroke-width="3"/>
+   <rect x="284" y="80" width="12" height="18" rx="3" fill="#26435a"/>
+   <text x="167" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c)" id="plaquea"></text>
+  </svg>
+  <div class="ctl">
+   <label for="Pa">Puissance P <output id="Pva" for="Pa"></output></label>
+   <input id="Pa" type="range" min="200" max="2400" step="50" value="800">
+   <label for="tamin">Durée d'utilisation t <output id="tva" for="tamin"></output></label>
+   <input id="tamin" type="range" min="0" max="180" step="1" value="60">
+  </div>
+  <div class="lcd" aria-live="polite"><small>Énergie consommée</small><span id="EJa"></span><br><span id="EKa"></span></div>
+  <div class="detail" id="deta"></div>
+ </section>
+<section class="card app" style="--c:var(--b);--cbg:var(--bbg)" aria-labelledby="tb">
+  <h2 id="tb">Aspirateur B</h2>
+  <svg viewBox="0 0 300 150" role="img" aria-label="Aspirateur B : dessin d'un aspirateur traîneau">
+   <path d="M62 110 C40 100 30 70 48 52 C60 40 84 46 92 60" fill="none" stroke="#26435a" stroke-width="5" stroke-linecap="round"/>
+   <path d="M62 110 L42 128 H14" fill="none" stroke="#26435a" stroke-width="6" stroke-linecap="round"/>
+   <rect x="6" y="124" width="40" height="12" rx="4" fill="#26435a"/>
+   <rect x="92" y="52" width="150" height="74" rx="34" fill="var(--c)" stroke="#26435a" stroke-width="3"/>
+   <rect x="196" y="40" width="34" height="16" rx="6" fill="#26435a"/>
+   <circle cx="135" cy="128" r="12" fill="#26435a"/><circle cx="215" cy="128" r="12" fill="#26435a"/>
+   <circle cx="160" cy="89" r="24" fill="#fff" stroke="#26435a" stroke-width="3"/>
+   <g class="rot" id="rotb"><path d="M160 89 L160 69 A20 20 0 0 1 177 79 Z M160 89 L177 99 A20 20 0 0 1 143 99 Z M160 89 L143 79 A20 20 0 0 1 160 69 Z" fill="#26435a" opacity=".75" transform="rotate(0 160 89)"/></g>
+   <path d="M242 89 C262 89 266 70 282 70" fill="none" stroke="#26435a" stroke-width="3" stroke-dasharray="4 5"/>
+   <path d="M242 89 H290" fill="none" stroke="#26435a" stroke-width="3"/>
+   <rect x="284" y="80" width="12" height="18" rx="3" fill="#26435a"/>
+   <text x="167" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c)" id="plaqueb"></text>
+  </svg>
+  <div class="ctl">
+   <label for="Pb">Puissance P <output id="Pvb" for="Pb"></output></label>
+   <input id="Pb" type="range" min="200" max="2400" step="50" value="2000">
+   <label for="tbmin">Durée d'utilisation t <output id="tvb" for="tbmin"></output></label>
+   <input id="tbmin" type="range" min="0" max="180" step="1" value="20">
+  </div>
+  <div class="lcd" aria-live="polite"><small>Énergie consommée</small><span id="EJb"></span><br><span id="EKb"></span></div>
+  <div class="detail" id="detb"></div>
+ </section>
+</div>
+
+<section class="card" style="margin-top:14px">
+ <h2>Comparaison des énergies consommées</h2>
+ <div class="bars">
+  <div class="bar" style="--c:var(--a)"><span>Aspirateur A</span><div class="track"><div class="fill" id="barA"></div></div></div>
+  <div class="bar" style="--c:var(--b)"><span>Aspirateur B</span><div class="track"><div class="fill" id="barB"></div></div></div>
+ </div>
+ <p class="verdict" id="verdict" aria-live="polite"></p>
+ <div class="row"><button type="button" id="ex1">Exemple : le moins puissant consomme plus</button><button type="button" id="ex2">Exemple : même durée</button><button type="button" id="ex3">Exemple : même énergie</button></div>
+</section>
+
+<div class="note">
+ <p><strong>À retenir :</strong> l'énergie électrique consommée par un appareil est <strong>E = P × t</strong>, avec E en joules (J), P en watts (W) et t en secondes (s).</p>
+ <p>Pour passer des joules aux kilowattheures, on divise par <strong>3 600 000</strong> (1 kWh = 3 600 000 J).</p>
+ <p>L'énergie consommée dépend de la puissance <strong>et</strong> de la durée : un aspirateur moins puissant utilisé plus longtemps peut consommer davantage.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const nb=(x,d=0)=>(+(+x).toFixed(d)).toLocaleString("fr-FR",{maximumFractionDigits:d});
+const kwh=x=>{const v=x/3600000;return v===0?"0":nb(v,v<0.01?4:3)};
+const duree=m=>{const h=Math.floor(m/60),r=m%60;return m+" min"+(h?" ("+h+" h"+(r?" "+String(r).padStart(2,"0"):"")+")":"")};
+function maj(){
+ const r={};
+ for(const k of ["a","b"]){
+  const P=+$("P"+k).value,m=+$("t"+k+"min").value,t=m*60,E=P*t;r[k]=E;
+  $("Pv"+k).textContent=P+" W";$("tv"+k).textContent=duree(m);$("plaque"+k).textContent=P+" W";
+  $("EJ"+k).textContent="E = "+nb(E)+" J";$("EK"+k).textContent="E = "+kwh(E)+" kWh";
+  $("det"+k).innerHTML="<p>t = "+m+" min = "+m+" × 60 = "+nb(t)+" s</p><p>E = P × t = "+P+" × "+nb(t)+" = <strong>"+nb(E)+" J</strong></p><p>E = "+nb(E)+" / 3 600 000 = <strong>"+kwh(E)+" kWh</strong></p>";
+  /* vitesse de rotation du moteur liée à la puissance */
+  $("rot"+k).style.setProperty("--v",(1.6-P/2400*1.35).toFixed(2)+"s");
+  $("rot"+k).style.animationPlayState=m>0?"running":"paused";
+ }
+ const max=Math.max(r.a,r.b,1);
+ for(const k of ["a","b"]){const f=$("bar"+k.toUpperCase());f.style.width=(r[k]/max*100)+"%";f.textContent=r[k]>0?kwh(r[k])+" kWh":"";}
+ let v;
+ if(r.a===r.b)v=r.a===0?"Aucun aspirateur n'a fonctionné : aucune énergie consommée.":"Les deux aspirateurs consomment la même énergie : "+nb(r.a)+" J.";
+ else{const g=r.a>r.b?"A":"B",p=g==="A"?"B":"A",eg=Math.max(r.a,r.b),ep=Math.min(r.a,r.b);
+  v="L'aspirateur "+g+" consomme le plus : "+nb(eg-ep)+" J de plus ("+kwh(eg-ep)+" kWh)";
+  if(ep>0)v+=", soit "+nb(eg/ep,2)+" fois plus que l'aspirateur "+p;
+  v+=".";
+  const Pg=+$("P"+g.toLowerCase()).value,Pp=+$("P"+p.toLowerCase()).value;
+  if(Pg<Pp)v+=" Pourtant, il est moins puissant : il fonctionne plus longtemps.";}
+ $("verdict").textContent=v;
+}
+function regle(pa,ta,pb,tb){$("Pa").value=pa;$("tamin").value=ta;$("Pb").value=pb;$("tbmin").value=tb;maj();}
+["Pa","tamin","Pb","tbmin"].forEach(id=>$(id).addEventListener("input",maj));
+$("ex1").onclick=()=>regle(800,60,2000,20);
+$("ex2").onclick=()=>regle(700,30,1800,30);
+$("ex3").onclick=()=>regle(1000,60,2000,30);
+maj();
+</script>
+</main><footer class="copyright" style="text-align:center;font-size:.8rem;color:#53697c;padding:14px 16px 26px;margin:0">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+</body></html>
