@@ -163,7 +163,7 @@ export function lancerDrones(svg, nom) {
   const police = (t) => `800 ${t}px Inter, sans-serif`;
   x.font = police(taille);
   while (x.measureText(texte).width > 900 && taille > 26) { taille -= 2; x.font = police(taille); }
-  const largeur = Math.ceil(x.measureText(texte).width), hBande = Math.round(taille * 1.6), cy = 84;
+  const largeur = Math.ceil(x.measureText(texte).width), cy = 168;
   // points des drones : grille régulière sur les lettres (aucun trou aléatoire)
   const L = largeur + 20, Hc = Math.round(taille * 1.3);
   c.width = L; c.height = Hc; x.font = police(taille);
@@ -181,8 +181,12 @@ export function lancerDrones(svg, nom) {
     return `<circle r="${(pas * .36).toFixed(1)}" fill="#bff8ff" style="--px:${px}px;--py:${py}px;--sx:${(sx - px).toFixed(0)}px;--sy:${(sy - py).toFixed(0)}px;${reduit ? "" : `animation:envol 2.8s ${delai}s cubic-bezier(.2,.7,.2,1) both`}"/>`;
   }).join("");
   // le nom en toutes lettres, centré, sur un bandeau sombre : il apparaît quand les drones sont en place
-  const lb = largeur + 90;
-  cadre.innerHTML = `<rect x="${(WJ - lb) / 2}" y="${cy - hBande / 2}" width="${lb}" height="${hBande}" rx="${hBande / 2}" fill="#071230" fill-opacity=".72" stroke="#3cf0ff" stroke-opacity=".8" stroke-width="2"/>
+  /* bandeau : « BRAVO VOUS AVEZ GAGNÉ !!! » puis, juste en dessous, le nom de la brigade */
+  const TITRE = "BRAVO VOUS AVEZ GAGNÉ !!!", tT = 46;
+  x.font = police(tT); const lt = Math.ceil(x.measureText(TITRE).width);
+  const lb = Math.max(largeur, lt) + 100, haut = 30, bas = cy + Math.round(taille * .75) + 22;
+  cadre.innerHTML = `<rect x="${(WJ - lb) / 2}" y="${haut}" width="${lb}" height="${bas - haut}" rx="30" fill="#071230" fill-opacity=".8" stroke="#3cf0ff" stroke-opacity=".8" stroke-width="2"/>
+    <text x="${WJ / 2}" y="${haut + 52}" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-weight="800" font-size="${tT}" letter-spacing="1" fill="#3cf0ff">${TITRE}</text>
     <text x="${WJ / 2}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-weight="800" font-size="${taille}" letter-spacing="1" fill="#ffffff" filter="url(#nomlueur)">${texte.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]))}</text>`;
   cadre.style.opacity = reduit ? "1" : "0";
   if (!reduit) setTimeout(() => { cadre.style.transition = "opacity 1.2s"; cadre.style.opacity = "1"; essaim.style.transition = "opacity 1.5s"; essaim.style.opacity = ".35"; }, 4300);

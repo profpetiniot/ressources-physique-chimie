@@ -31,7 +31,7 @@ async function rendre() {
   if (etat === "victoire") {
     $("#scene").innerHTML = SCENE_VICTOIRE();
     bandeau.className = "bandeau or";
-    bandeau.innerHTML = `<h1>Vous avez trouvé le trésor !</h1><p>L'équipe « ${esc(id.nom)} » arrive la première au coffre. Bravo, les chasseurs de trésor !</p>`;
+    bandeau.innerHTML = `<h1>BRAVO VOUS AVEZ GAGNÉ !!!</h1><div class="nom-gagnant">${esc(equipe.name || id.nom)}</div><p>Vous avez trouvé le trésor ! L'équipe « ${esc(id.nom)} » arrive la première au coffre. Bravo, les chasseurs de trésor !</p>`;
   } else {
     $("#scene").innerHTML = SCENE_FIN();
     bandeau.className = "bandeau";

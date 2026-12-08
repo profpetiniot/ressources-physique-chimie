@@ -134,6 +134,7 @@ main { width: min(1180px, 100%); margin: 0 auto; padding: 1.2rem; flex: 1; }
 .bandeau h1 { font-size: 2.6rem; color: var(--nuit); }
 .bandeau.or h1 { background: var(--soleil); display: inline-block; padding: .1em .5em; border-radius: 18px; border: 4px solid var(--nuit); transform: rotate(-1.5deg); animation: rebond 1.4s ease-in-out infinite; }
 .bandeau p { font-size: 1.2rem; }
+.nom-gagnant { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; line-height: 1.1; color: var(--nuit); margin: .5rem 0 .2rem; overflow-wrap: anywhere; }
 
 /* Espace enseignant */
 .prof-controles { display: flex; gap: .8rem; flex-wrap: wrap; align-items: end; margin-bottom: 1rem; }
