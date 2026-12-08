@@ -7,7 +7,7 @@
                      Il utilise le MÊME projet Firebase que « La chasse au trésor des sciences » ;
                      ses données sont rangées à part, sous la clé « neovia » (à part de la chasse au trésor et de Blackout). */
 export const CONFIG = {
-  MODE: "demo",
+  MODE: "firebase",
 
   firebase: {
     apiKey: "AIzaSyDUPHxZKpoZ4ou2hrnKR8Z58ZfWpwzHK4Y",
