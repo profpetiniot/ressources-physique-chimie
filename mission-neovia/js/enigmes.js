@@ -16,23 +16,23 @@ export const ENIGMES = [
     chiffres: 5, hash: "9deae97e6f07179511a0c2529030221290eba956b0c503a2d124945cdaacd0d0",
     titre: "Le gestionnaire d'énergie de la maison",
     histoire: "La maison pilote de Néovia teste quatre appareils. Son gestionnaire d'énergie ne garde que les appareils efficaces et veut savoir combien d'énergie les autres gaspillent.",
-    question: "Trouvez l'énergie totale « perdue » par les appareils écartés. Quel est le code à 5 chiffres ?",
+    question: "Trouvez l'énergie totale « perdue » par les appareils écartés, en joules. Quel est le code à 5 chiffres ?",
     cartes: {
       A: { titre: "Relevé du compteur de chaque appareil", html:
         `<p>Énergie électrique reçue pendant le test :</p>
-         ${tableau(["Appareil", "Énergie reçue"], [["Lampe DEL du salon", "40 kJ"], ["Moteur du volet roulant", "15 kJ"], ["Ventilateur de la chambre", "25 000 J"], ["Pompe de l'eau de pluie", "30 kJ"]], [1])}
+         ${tableau(["Appareil", "Énergie reçue"], [["Lampe DEL du salon", "40 kJ"], ["Moteur du volet roulant", "15 kJ"], ["Ventilateur de la chambre", "25 kJ"], ["Pompe de l'eau de pluie", "30 kJ"]], [1])}
          <p class="note">Chaque appareil ne reçoit que de l'énergie électrique.</p>` },
       B: { titre: "Capteurs du salon et de la chambre", html:
-        `${tableau(["Appareil", "Mesure du capteur"], [["Lampe DEL", "énergie rayonnante émise (lumière) : <b>13 600 J</b>"], ["Ventilateur", "énergie thermique dégagée (il chauffe un peu) : <b>8 750 J</b>"]])}` },
+        `${tableau(["Appareil", "Mesure du capteur"], [["Lampe DEL", "énergie rayonnante émise (lumière) : <b>13,6 kJ</b>"], ["Ventilateur", "énergie thermique dégagée (il chauffe un peu) : <b>8,75 kJ</b>"]])}` },
       C: { titre: "Capteurs du garage et du jardin", html:
-        `${tableau(["Appareil", "Mesure du capteur"], [["Moteur du volet roulant", "énergie mécanique fournie (mouvement du volet) : <b>11 250 J</b>"], ["Pompe de l'eau de pluie", "énergie thermique dégagée : <b>6 000 J</b>"]])}` },
+        `${tableau(["Appareil", "Mesure du capteur"], [["Moteur du volet roulant", "énergie mécanique fournie (mouvement du volet) : <b>11,25 kJ</b>"], ["Pompe de l'eau de pluie", "énergie thermique dégagée : <b>6 kJ</b>"]])}` },
       D: { titre: "La règle du gestionnaire d'énergie", html:
         `<ul class="liste"><li>Chaque appareil convertit l'énergie électrique reçue en <b>une seule</b> énergie utile et <b>une seule</b> énergie « perdue ».</li>
           <li>Le gestionnaire <b>garde</b> les appareils dont le rendement atteint <b>au moins 70 %</b>. Les autres sont écartés.</li></ul>
          <p class="regle"><b>Code</b> = l'énergie totale « perdue » par les appareils écartés, <b>en joules</b>.</p>` },
     },
     indices: [
-      "Convertissez d'abord toutes les énergies en joules.",
+      "Faites vos calculs en kJ, puis convertissez le résultat en joules : 1 kJ = 1 000 J.",
       "Énergie reçue = énergie utile + énergie « perdue ». Le rendement est l'énergie utile divisée par l'énergie reçue.",
     ],
   },
