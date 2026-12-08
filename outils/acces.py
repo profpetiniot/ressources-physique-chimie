@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Ajoute le verrou « accès réservé » (acces.js) sur les pages réservées :
-toutes les pages HTML des dossiers interactif/, methodes/, chasse-au-tresor/ et blackout-lumen-city/.
+toutes les pages HTML des dossiers interactif/, methodes/, chasse-au-tresor/, blackout-lumen-city/ et mission-neovia/.
 Les cours PDF restent en accès libre. Le script peut être relancé sans risque :
 une page déjà protégée n'est pas modifiée.
 
@@ -14,7 +14,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BALISE = '<script src="../acces.js" data-protege></script>'
 
 n = 0
-for dossier in ("interactif", "methodes", "chasse-au-tresor", "blackout-lumen-city"):
+for dossier in ("interactif", "methodes", "chasse-au-tresor", "blackout-lumen-city", "mission-neovia"):
     for chemin in sorted(glob.glob(os.path.join(RACINE, dossier, "*.html"))):
         s = open(chemin, encoding="utf-8").read()
         if "acces.js" in s:

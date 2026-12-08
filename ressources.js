@@ -350,6 +350,21 @@ const RESSOURCES = [
         { texte: "Lancer Blackout sur Lumen City", url: "blackout-lumen-city/" }
       ]
     }
+  },
+
+  {
+    niveau: "3e",
+    type: "escape",
+    code: "",
+    partie: "Électricité",
+    titre: "Escape Game de fin de séquence",
+    description: "Mission Néovia 2050 : escape game en équipes de 4 (45 minutes), convertir une vallée à l'objectif zéro carbone en résolvant 5 énigmes sur les chapitres En1, C1, C2, E1 et E3.",
+    motsCles: "escape game jeu d'évasion Mission Néovia 2050 zéro carbone climat énigmes équipe révisions fin de séquence énergie conservation rendement centrale alternateur combustion dioxyde de carbone effet de serre puissance électrique kWh",
+    liens: {
+      escape: [
+        { texte: "Lancer Mission Néovia 2050", url: "mission-neovia/" }
+      ]
+    }
   }
 
 ];

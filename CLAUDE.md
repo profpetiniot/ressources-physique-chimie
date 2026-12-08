@@ -21,11 +21,11 @@ Avant d'ajouter un PDF, vérifier que le bas à droite des pages est libre (la m
 
 ## Accès réservé — OBLIGATOIRE pour toute nouvelle page interactive
 
-Seuls les cours PDF sont en accès libre. Toutes les pages de `interactif/`, `methodes/`, `chasse-au-tresor/` et `blackout-lumen-city/`
+Seuls les cours PDF sont en accès libre. Toutes les pages de `interactif/`, `methodes/`, `chasse-au-tresor/`, `blackout-lumen-city/` et `mission-neovia/`
 (méthodes, activités, quiz, exercices, animations, simulations, cartes mentales) sont
 verrouillées par un code (géré par `acces.js`, qui ne contient que l'empreinte SHA-256 du code).
 
-Après avoir ajouté une page dans `interactif/`, `methodes/`, `chasse-au-tresor/` ou `blackout-lumen-city/`, lancer :
+Après avoir ajouté une page dans `interactif/`, `methodes/`, `chasse-au-tresor/`, `blackout-lumen-city/` ou `mission-neovia/`, lancer :
 
     python3 outils/acces.py
 
@@ -44,12 +44,14 @@ dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dan
 
 ## Escape games
 
-Liens dans l'encadré « Escape game » de l'accueil (`index.html`, section `id="explorer"`) et cartes de type `escape` intitulées « Escape Game de fin de séquence » (`ressources.js`) : partie Chimie en 6e, partie Électricité en 4e. Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
+Liens dans l'encadré « Escape game » de l'accueil (`index.html`, section `id="explorer"`) et cartes de type `escape` intitulées « Escape Game de fin de séquence » (`ressources.js`) : partie Chimie en 6e, partie Électricité en 4e et en 3e. Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
 
 - **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
 - **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.
   Il utilise le même projet Firebase que la chasse au trésor, avec ses données sous la clé `blackout/`.
-- Règles Firebase : `blackout-lumen-city/database.rules.json` est le fichier **fusionné** (règles de la chasse au trésor à l'identique + celles du blackout). C'est lui qu'il faut publier dans Firebase ; ne plus republier l'ancien fichier `chasse-au-tresor/database.rules.json`, qui effacerait les règles du blackout.
+- **« Mission Néovia 2050 : objectif zéro carbone » (3e, chapitres En1, C1, C2, E1, E3 — pas E2, volontairement)** : dossier `mission-neovia/`. Seul `mission-neovia/js/config.js` se règle.
+  Même projet Firebase, données sous la clé `neovia/`. Photos libres de droits fournies par l'enseignant dans `mission-neovia/img/`.
+- Règles Firebase : `mission-neovia/database.rules.json` est le fichier **fusionné** (règles de la chasse au trésor et du blackout à l'identique + celles de Néovia). C'est lui qu'il faut publier dans Firebase ; ne plus republier `chasse-au-tresor/database.rules.json` ni `blackout-lumen-city/database.rules.json`, qui effaceraient les règles des autres jeux.
 - Les jeux d'évasion ne figurent pas dans `sitemap.xml` (pages réservées).
 
 ## Référencement

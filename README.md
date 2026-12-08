@@ -50,5 +50,6 @@ Deux jeux d'évasion en équipe, liés depuis l'encadré « Escape game » de l'
 
 - `chasse-au-tresor/` : « La chasse au trésor des sciences » (6e) ;
 - `blackout-lumen-city/` : « Blackout sur Lumen City » (4e, électricité, chapitres E1 à E4).
+- `mission-neovia/` : « Mission Néovia 2050 : objectif zéro carbone » (3e, chapitres En1, C1, C2, E1 et E3).
 
-Chaque jeu se règle dans son seul fichier `js/config.js` (mode `demo` ou `firebase`). Les deux jeux partagent le même projet Firebase ; le blackout range ses données sous la clé `blackout/`. Le fichier de règles à publier dans Firebase est `blackout-lumen-city/database.rules.json` (règles des deux jeux fusionnées). Les corrigés enseignants ne sont jamais déposés dans le dépôt.
+Chaque jeu se règle dans son seul fichier `js/config.js` (mode `demo` ou `firebase`). Les trois jeux partagent le même projet Firebase ; le blackout range ses données sous la clé `blackout/`, Néovia sous la clé `neovia/`. Le fichier de règles à publier dans Firebase est `mission-neovia/database.rules.json` (règles des trois jeux fusionnées). Les corrigés enseignants ne sont jamais déposés dans le dépôt.

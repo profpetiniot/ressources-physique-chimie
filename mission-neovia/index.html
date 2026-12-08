@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Néovia 2050</title>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="theme-color" content="#12324a">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="bandeau-demo" class="mode-demo cache">Mode démonstration : ce jeu ne fonctionne que dans ce navigateur.</div>
+<header class="barre"><a class="marque" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2fbf71"/><path d="M12 26c0-9 7-14 16-14-1 9-6 15-14 15" fill="#fff"/><path d="M13 27c4-5 8-8 12-10" stroke="#2fbf71" stroke-width="2" fill="none"/></svg><span>Mission Néovia 2050<small>objectif zéro carbone</small></span></a><span class="droite"><a class="btn discret" href="prof.html">Espace enseignant</a></span></header>
+<main>
+  <section class="accueil-haut">
+    <div id="scene-accueil"></div>
+    <div class="titre"><div class="surtitre">Néovia · 2050 · objectif zéro carbone</div>
+      <h1>Convertissez la vallée avant la fin du sommet pour le climat !</h1>
+      <p>La vallée de Néovia s'est engagée à atteindre zéro émission de CO₂. Votre équipe d'ingénieurs de la transition doit débloquer les 5 sites du plan climat, un par un : énergie, électricité, matière et climat.</p></div>
+  </section>
+
+  <section class="accueil-grille" id="choix">
+    <div class="panneau">
+      <h2>Vous êtes le premier de l'équipe ?</h2>
+      <form id="form-creer" autocomplete="off">
+        <label class="champ"><span>Le nom de votre équipe</span><input id="nom-equipe" maxlength="24" required placeholder="Les Éoliennes"></label>
+        <p class="alerte"><b>Attention :</b> n'écrivez ni nom, ni prénom dans le nom de l'équipe.</p>
+        <p><button class="btn" type="submit">Créer mon équipe</button></p>
+      </form>
+    </div>
+    <div class="panneau">
+      <h2>Votre équipe existe déjà ?</h2>
+      <form id="form-rejoindre" autocomplete="off">
+        <label class="champ"><span>Le code de l'équipe (4 lettres)</span><input id="code-equipe" class="code" maxlength="4" required placeholder="ABCD"></label>
+        <button class="btn alt" type="submit">Rejoindre mon équipe</button>
+      </form>
+    </div>
+    <p id="erreur" class="alerte erreur cache" role="alert" style="grid-column:1/-1"></p>
+  </section>
+
+  <section class="accueil-grille cache" id="lettre">
+    <div class="panneau">
+      <h2>Équipe « <span id="nom-final"></span> »</h2>
+      <p>Donnez ce code aux autres élèves de l'équipe, pour qu'ils vous rejoignent :</p>
+      <div class="code-equipe" id="code-affiche">----</div>
+      <p><b>Choisissez votre lettre.</b> Chaque élève de l'équipe prend une lettre différente : A, B, C ou D.</p>
+      <div class="lettres" id="lettres" role="group" aria-label="Choisir sa lettre">
+        <button type="button" data-l="A" aria-pressed="false">A</button><button type="button" data-l="B" aria-pressed="false">B</button>
+        <button type="button" data-l="C" aria-pressed="false">C</button><button type="button" data-l="D" aria-pressed="false">D</button>
+      </div>
+      <button class="btn" id="embarquer" disabled>Entrer dans la salle du plan climat</button>
+    </div>
+    <div class="panneau">
+      <h2>Les règles du jeu</h2>
+      <ol class="regles">
+        <li>Il y a <b>5 sites</b> à convertir dans la vallée. Chaque site se débloque avec un code.</li>
+        <li>Chaque élève a une carte différente. Pour trouver le code, <b>mettez vos 4 cartes en commun</b> : aucune ne suffit seule.</li>
+        <li>Cahier, cours et calculatrice sont autorisés.</li>
+        <li>Après 3 erreurs, il faut attendre un peu avant de réessayer.</li>
+        <li>Vous avez 2 indices par site. Chaque indice impose une minute de réflexion à toute l'équipe.</li>
+        <li>Suivez les autres équipes sur <b>la carte de la vallée</b>. La première à convertir les 5 sites gagne !</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="pied">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+<script type="module" src="js/page-accueil.js?v=1"></script>
+</body>
+</html>

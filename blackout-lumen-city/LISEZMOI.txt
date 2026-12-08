@@ -8,7 +8,7 @@ Contenu du dossier
   resultat.html        page de victoire / page de félicitations
   prof.html            espace enseignant (démarrer, suivre, réinitialiser, carte à projeter)
   test-connexion.html  test pas à pas de l'installation
-  database.rules.json  règles de sécurité FUSIONNÉES (chasse au trésor + blackout) à coller dans Firebase
+  database.rules.json  ancienne version des règles : publier désormais mission-neovia/database.rules.json (3 jeux)
   css/ et js/          mise en page, illustrations, énigmes et connexion
   js/config.js         LE SEUL FICHIER À MODIFIER (mode et réglages Firebase)
 

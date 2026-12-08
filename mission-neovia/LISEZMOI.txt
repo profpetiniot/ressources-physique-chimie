@@ -1,0 +1,22 @@
+© 2026 Claude PETINIOT – Tous droits réservés
+
+MISSION NÉOVIA 2050 : OBJECTIF ZÉRO CARBONE – jeu d'évasion pour la 3e
+(chapitres En1, C1, C2, E1 et E3)
+
+Contenu du dossier
+  index.html           accueil : création de l'équipe et choix de la carte (A, B, C ou D)
+  jeu.html             plateau de jeu (5 sites, cartes A à D, carte de la vallée en direct)
+  resultat.html        page de victoire / page de félicitations
+  prof.html            espace enseignant (démarrer, suivre, réinitialiser, carte à projeter)
+  test-connexion.html  test pas à pas de l'installation
+  database.rules.json  règles de sécurité FUSIONNÉES (chasse au trésor + Blackout + Néovia) à coller dans Firebase
+  img/                 photographies libres de droits fournies par l'enseignant (plaque et logos floutés)
+  css/ et js/          mise en page, illustrations, énigmes et connexion
+  js/config.js         LE SEUL FICHIER À MODIFIER (mode et réglages Firebase)
+
+Le jeu utilise le même projet Firebase que « La chasse au trésor des sciences » et « Blackout sur Lumen City ».
+Ses données sont rangées sous la clé « neovia » : les trois jeux ne se mélangent jamais.
+
+Pour passer en temps réel : suivre le « Guide d'installation » (document Word fourni séparément).
+Ne pas déposer le « Corrigé enseignant » dans le dépôt : il contient les solutions.
+Polices Inter (SIL Open Font License) et JetBrains Mono (licence indiquée dans css/fonts).

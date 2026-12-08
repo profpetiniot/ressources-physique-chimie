@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Néovia 2050 : espace enseignant</title>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12324a">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="bandeau-demo" class="mode-demo cache">Mode démonstration : en démo, le mot de passe est « demo ».</div>
+<header class="barre"><a class="marque" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2fbf71"/><path d="M12 26c0-9 7-14 16-14-1 9-6 15-14 15" fill="#fff"/><path d="M13 27c4-5 8-8 12-10" stroke="#2fbf71" stroke-width="2" fill="none"/></svg><span>Mission Néovia 2050<small>objectif zéro carbone</small></span></a><span class="equipe">Espace enseignant</span><span class="droite"><span class="chrono cache" id="chrono">45:00</span></span></header>
+<main>
+  <p id="erreur" class="alerte erreur cache" role="alert"></p>
+  <section id="connexion" class="panneau" style="max-width:30rem;margin:1rem auto">
+    <h2>Connexion</h2>
+    <form id="form-connexion">
+      <label class="champ"><span>Adresse de connexion</span><input id="email" type="email" required autocomplete="username"></label>
+      <label class="champ"><span>Mot de passe</span><input id="mdp" type="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Me connecter</button>
+    </form>
+  </section>
+  <section id="tableau" class="cache">
+    <div class="panneau prof-controles">
+      <label class="champ"><span>Durée de la partie (minutes)</span><input id="duree" type="number" min="5" max="120" value="45" style="width:8rem"></label>
+      <button class="btn alt" id="b-demarrer">Démarrer la partie</button>
+      <button class="btn danger" id="b-terminer">Terminer la partie</button>
+      <button class="btn discret" id="b-reset">Tout réinitialiser</button>
+      <button class="btn discret" id="b-deconnexion">Me déconnecter</button>
+      <span>État : <span class="etat" id="etat">en attente</span></span>
+    </div>
+    <div class="carte-bloc" style="margin-top:0"><h2>La carte de la vallée <small>À projeter pendant la partie : elle n'affiche aucun code.</small></h2><div id="carte-ville"></div></div>
+    <div class="panneau" style="margin-top:22px;padding:18px 20px"><h2>Les équipes</h2><div class="defile"><table class="prof-tab"><thead><tr><th>Équipe</th><th>Site 1</th><th>Site 2</th><th>Site 3</th><th>Site 4</th><th>Site 5</th><th>Indices</th><th>Actions</th></tr></thead><tbody id="lignes"></tbody></table></div>
+    <p class="vide" id="aucune">Aucune équipe pour le moment.</p>
+    <p style="margin:.8rem 0 0;font-size:.92rem;color:var(--dim)">Les durées indiquées sont celles de chaque site (minutes:secondes) : elles servent à ajuster la difficulté d'une séance à l'autre. Une 🏆 marque l'équipe gagnante.</p></div>
+  </section>
+</main>
+<footer class="pied">© 2026 Claude PETINIOT – Tous droits réservés</footer>
+<script type="module" src="js/page-prof.js?v=1"></script>
+</body>
+</html>
