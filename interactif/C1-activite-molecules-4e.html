@@ -80,7 +80,7 @@
 
   <section class="bench">
     <h2>3. Lire un schéma de molécules</h2>
-    <p class="instructions">Observe le schéma (chaque boule représente une molécule), puis réponds aux deux questions.</p>
+    <p class="instructions">Observe le schéma, puis réponds aux deux questions. Une molécule d'eau est représentée par une sphère rouge et deux sphères blanches ; une sphère bleue représente une molécule d'une autre sorte (du sucre, par exemple).</p>
     <div class="schema-box"><svg id="schema" viewBox="0 0 240 180" role="img" aria-label="Schéma de molécules dans un récipient"></svg>
     <div class="schema-q">
       <label for="qEtat">État physique :</label><select id="qEtat"><option value="">— choisir —</option><option value="solide">Solide</option><option value="liquide">Liquide</option><option value="gaz">Gaz</option></select>
@@ -163,14 +163,16 @@ tri(document.getElementById('tri2'),[{"label": "Eau distillée", "zone": "0"}, {
  const svg=document.getElementById('schema'),R=8.5;let cur,n=0,g=0;
  const COUL=['#3b7dd8','#e0127a'];
  function dessin(etat,pur){
-  const pts=[];const W=240,H=180,bas=170,gauche=12,droite=228;
-  if(etat==='solide'){for(let r=0;r<5;r++)for(let c=0;c<7;c++)pts.push([66+c*18,bas-R-r*18])}
-  else if(etat==='liquide'){for(let r=0;r<3;r++)for(let c=0;c<12;c++)pts.push([gauche+R+c*18+(Math.random()-.5)*5+(r%2)*6,bas-R-r*16+(Math.random()-.5)*4]);
+  const pts=[];const W=240,H=180,bas=174.5,gauche=12,droite=228;   /* bas : face intérieure du fond du récipient */
+  if(etat==='solide'){for(let r=0;r<5;r++)for(let c=0;c<7;c++)pts.push([66+c*18,bas-5.6-r*18])}
+  else if(etat==='liquide'){for(let r=0;r<3;r++)for(let c=0;c<11;c++)pts.push([gauche+R+1+c*19.6+(Math.random()-.5)*2+(r%2)*7,bas-8.2-r*17+(r?(Math.random()-.5)*2:0)]);
    for(let i=pts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pts[i],pts[j]]=[pts[j],pts[i]]}}
-  else{let essais=0;while(pts.length<12&&essais++<3000){const p=[gauche+R+Math.random()*(droite-gauche-2*R),14+R+Math.random()*(bas-14-2*R)];if(pts.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>2.8*R))pts.push(p)}}
-  let s='<rect x="6" y="6" width="228" height="170" rx="6" fill="#f4faf9" stroke="#9fb4c2" stroke-width="2"/>';
-  if(etat==='liquide')s+='<line x1="10" y1="'+(bas-3*16-2)+'" x2="230" y2="'+(bas-3*16-2)+'" stroke="#9fb4c2" stroke-dasharray="4 4"/>';
-  pts.forEach((p,i)=>{const c=pur?COUL[0]:COUL[(i%3===0)?1:0];s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(pur||i%3?R:R*0.8)+'" fill="'+c+'" stroke="#26435a" stroke-width="1"/>'});
+  else{let essais=0;while(pts.length<12&&essais++<3000){const p=[gauche+R+Math.random()*(droite-gauche-2*R),14+R+Math.random()*(bas-9-14-R)];if(pts.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>2.8*R))pts.push(p)}}
+  let s='<defs><radialGradient id="sgO" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".45" stop-color="#e2412f"/><stop offset="1" stop-color="#8e170c"/></radialGradient><radialGradient id="sgH" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e9ee"/><stop offset="1" stop-color="#9aa9b5"/></radialGradient></defs><radialGradient id="sgS" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#cfe7ff"/><stop offset=".45" stop-color="#2f7fe0"/><stop offset="1" stop-color="#123f8a"/></radialGradient><rect x="6" y="6" width="228" height="170" rx="6" fill="#f4faf9" stroke="#9fb4c2" stroke-width="2"/>';
+  if(etat==='liquide')s+='<line x1="10" y1="'+(bas-8.2-2*17-8)+'" x2="230" y2="'+(bas-8.2-2*17-8)+'" stroke="#9fb4c2" stroke-dasharray="4 4"/>';
+  /* corps pur : uniquement des molécules d'eau ; mélange : une molécule sur trois est d'une autre sorte (sphère bleue) */
+  pts.forEach((p,i)=>{const eau=pur||i%3!==0;const a=etat==='solide'?0:Math.floor(Math.random()*360);
+   s+=eau?'<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') rotate('+a+')"><circle cx="-5" cy="1.9" r="3.5" fill="url(#sgH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="5" cy="1.9" r="3.5" fill="url(#sgH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="0" cy="-2" r="5.5" fill="url(#sgO)" stroke="#7a1a10" stroke-width=".6"/></g>':'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(R-0.5)+'" fill="url(#sgS)" stroke="#0f3270" stroke-width=".8"/>'});
   svg.innerHTML=s;
  }
  function next(){cur={etat:pick(['solide','liquide','gaz']),pur:Math.random()<.5};

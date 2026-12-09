@@ -44,11 +44,11 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 <body><main>
 <a class="back" href="../classe-4e.html#ressources">← Retour aux ressources de 4e</a>
 <h1>Les molécules dans les trois états</h1>
-<p class="lead">Chaque boule représente une molécule. Choisis un état, ou chauffe et refroidis pour observer les changements d'état.</p>
+<p class="lead">Chaque molécule d'eau est représentée par une sphère rouge (l'oxygène) et deux sphères blanches (les hydrogènes). Choisis un état, ou chauffe et refroidis pour observer les changements d'état.</p>
 
 <div class="grid2">
  <div class="stage">
-  <svg id="svg" viewBox="0 0 480 320" role="img" aria-label="Récipient fermé contenant 40 molécules, organisées selon l'état choisi : solide, liquide ou gaz."></svg>
+  <svg id="svg" viewBox="0 0 480 320" role="img" aria-label="Récipient fermé contenant 40 molécules d'eau (une sphère rouge et deux blanches), organisées selon l'état choisi : solide, liquide ou gaz."></svg>
   <div class="ctl" role="group" aria-label="État physique">
    <button class="etat" type="button" data-etat="solide">🧊 Solide</button>
    <button class="etat" type="button" data-etat="liquide">💧 Liquide</button>
@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 
 <script>
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
-const N=40,R=9,X1=20,X2=460,Y1=20,Y2=300;
+const N=40,R=9,X1=20,X2=460,Y1=20,Y2=300,FOND=Y2+2.5;   /* FOND : face intérieure du fond du récipient */
 const INFO={
  solide:{t:"État solide",d:["Molécules <strong>compactes et ordonnées</strong>.","Elles sont <strong>très liées</strong> entre elles : elles vibrent sur place.","Le solide garde sa <strong>forme propre</strong>."]},
  liquide:{t:"État liquide",d:["Molécules <strong>compactes mais désordonnées</strong>.","Elles sont <strong>peu liées</strong> : elles glissent les unes sur les autres.","Le liquide prend la forme du récipient ; sa <strong>surface libre</strong> est plane et horizontale."]},
@@ -88,18 +88,19 @@ const ORDRE=['solide','liquide','gaz'];
 const NOMS={'solide>liquide':'Fusion','liquide>gaz':'Vaporisation','gaz>liquide':'Liquéfaction','liquide>solide':'Solidification'};
 let etat='solide',mol=[],slotsLiq=[],swapT=0,autoT=null;
 /* emplacements */
-function slotsSolide(){const s=[];const cols=8,rows=5,e=2*R+1.5,x0=240-(cols-1)*e/2;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s.push([x0+c*e,Y2-R-r*e]);return s}
-function slotsLiquide(){const s=[];const cols=20,e=(X2-X1-2*R)/(cols-1);for(let r=0;r<2;r++)for(let c=0;c<cols;c++)s.push([X1+R+c*e+(r?e/2:0)*(c<cols-1?1:0),Y2-R-r*(2*R-1.5)]);return s}
+function slotsSolide(){const s=[];const cols=8,rows=5,e=2*R+1.5,x0=240-(cols-1)*e/2;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s.push([x0+c*e,FOND-5.6-r*e]);return s}
+function slotsLiquide(){const s=[];const cols=20,e=(X2-X1-2*R)/(cols-1);for(let r=0;r<2;r++)for(let c=0;c<cols;c++)s.push([X1+R+c*e+(r?e/2:0)*(c<cols-1?1:0),FOND-8-r*(2*R-1.5)]);return s}
 const SOL=slotsSolide();
 function init(){
  const g=document.createElementNS(NS,'g');
- let s='<rect x="'+(X1-4)+'" y="'+(Y1-4)+'" width="'+(X2-X1+8)+'" height="'+(Y2-Y1+8)+'" rx="10" fill="#f4faf9" stroke="#5f8fa3" stroke-width="3"/>';
+ let s='<defs><radialGradient id="gO" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".45" stop-color="#e2412f"/><stop offset="1" stop-color="#8e170c"/></radialGradient><radialGradient id="gH" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e9ee"/><stop offset="1" stop-color="#9aa9b5"/></radialGradient></defs><rect x="'+(X1-4)+'" y="'+(Y1-4)+'" width="'+(X2-X1+8)+'" height="'+(Y2-Y1+8)+'" rx="10" fill="#f4faf9" stroke="#5f8fa3" stroke-width="3"/>';
  s+='<line id="surf" x1="'+X1+'" x2="'+X2+'" y1="0" y2="0" stroke="#2f8fb0" stroke-dasharray="6 5" opacity="0"/>';
  s+='<text id="surfT" x="'+(X2-6)+'" y="0" text-anchor="end" font-size="12" fill="#2f8fb0" opacity="0">surface libre</text>';
  s+='<text x="'+(X1+6)+'" y="'+(Y1+14)+'" font-size="12" fill="#53697c">récipient fermé</text>';
  $('svg').innerHTML=s;$('svg').appendChild(g);
- for(let i=0;i<N;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',R);c.setAttribute('fill','#3b7dd8');c.setAttribute('stroke','#26435a');c.setAttribute('stroke-width','1.2');g.appendChild(c);
-  mol.push({el:c,x:SOL[i][0],y:SOL[i][1],vx:0,vy:0,slot:i,ph:Math.random()*6.28})}
+ /* molécule d'eau : sphère rouge (oxygène) au centre, deux sphères blanches (hydrogène) sur les côtés */
+ for(let i=0;i<N;i++){const c=document.createElementNS(NS,'g');c.innerHTML='<circle cx="-5" cy="1.9" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="5" cy="1.9" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="0" cy="-2" r="5.5" fill="url(#gO)" stroke="#7a1a10" stroke-width=".6"/>';g.appendChild(c);
+  mol.push({el:c,x:SOL[i][0],y:SOL[i][1],vx:0,vy:0,slot:i,ph:Math.random()*6.28,a:0,w:(Math.random()<.5?-1:1)*(25+Math.random()*45)})}
  slotsLiq=slotsLiquide();
 }
 function setEtat(e,depuis){
@@ -121,12 +122,14 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  mol.forEach(m=>{
   if(etat==='gaz'){m.x+=m.vx*dt;m.y+=m.vy*dt;
    if(m.x<X1+R){m.x=X1+R;m.vx=Math.abs(m.vx)}if(m.x>X2-R){m.x=X2-R;m.vx=-Math.abs(m.vx)}
-   if(m.y<Y1+R){m.y=Y1+R;m.vy=Math.abs(m.vy)}if(m.y>Y2-R){m.y=Y2-R;m.vy=-Math.abs(m.vy)}}
+   if(m.y<Y1+R){m.y=Y1+R;m.vy=Math.abs(m.vy)}if(m.y>FOND-8){m.y=FOND-8;m.vy=-Math.abs(m.vy)}}
   else{const tg=etat==='solide'?SOL[m.slot]:slotsLiq[m.slot],k=Math.min(1,dt*(etat==='solide'?3:2.2));
    const jx=etat==='solide'?1.4*Math.sin(t*14+m.ph):2.5*Math.sin(t*3+m.ph),jy=etat==='solide'?1.4*Math.cos(t*13+m.ph):1.5*Math.cos(t*2.6+m.ph);
-   m.x+=(tg[0]+jx-m.x)*k;m.y+=(tg[1]+jy-m.y)*k}
-  m.el.setAttribute('cx',m.x.toFixed(1));m.el.setAttribute('cy',m.y.toFixed(1))});
- const yS=Y2-2*R-(2*R-1.5)+1;const showS=etat==='liquide'?1:0;
+   m.x+=(tg[0]+jx-m.x)*k;m.y+=(tg[1]+Math.min(jy,FOND-6-tg[1]-(etat==='solide'?0:2.4))-m.y)*k}
+  /* orientation : identique et fixe dans le solide (ordre), lente rotation dans le liquide, rapide dans le gaz */
+  if(etat==='solide'){let d=((-m.a%360)+540)%360-180;m.a+=d*Math.min(1,dt*3)}else m.a+=m.w*dt*(etat==='gaz'?3.5:1);
+  m.el.setAttribute('transform','translate('+m.x.toFixed(1)+' '+m.y.toFixed(1)+') rotate('+m.a.toFixed(0)+')')});
+ const yS=FOND-8-(2*R-1.5)-8.85+2.5;   /* la surface libre effleure la rangée du haut */const showS=etat==='liquide'?1:0;
  $('surf').setAttribute('y1',yS-2);$('surf').setAttribute('y2',yS-2);$('surf').setAttribute('opacity',showS);
  $('surfT').setAttribute('y',yS-7);$('surfT').setAttribute('opacity',showS);
  requestAnimationFrame(frame)}
