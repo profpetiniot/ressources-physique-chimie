@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--
 button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 input[type=range]{flex:1;min-width:160px;accent-color:var(--ac)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 4px 0;font-size:.9rem;color:var(--mut)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
 .sw{display:inline-block;width:22px;height:4px;border-radius:2px}
 .retenir{background:#f8f0dc;border-left:4px solid #c89b3c;border-radius:8px;padding:10px 14px;margin-top:16px}
 .retenir p{margin:.2em 0}
@@ -37,12 +37,13 @@ input[type=range]{flex:1;min-width:160px;accent-color:var(--ac)}
 <a class="back" href="../classe-3e.html#ressources">← Retour aux ressources de 3e</a>
 <h1>L'effet de serre en 5 étapes</h1>
 <div class="stage">
-<svg id="svg" viewBox="0 0 800 450" role="img" aria-label="Animation de 30 secondes en 5 étapes : la lumière du Soleil traverse l'atmosphère et réchauffe le sol ; le sol émet un rayonnement infrarouge ; les gaz à effet de serre captent une partie de ce rayonnement et renvoient de la chaleur vers le sol, la température moyenne passant d'environ −20 °C à environ +15 °C ; enfin l'activité humaine ajoute du CO2, davantage d'infrarouges sont piégés et la température augmente.">
+<svg id="svg" viewBox="0 0 800 450" role="img" aria-label="Animation de 30 secondes en 5 étapes : la lumière du Soleil traverse l'atmosphère et réchauffe le sol ; le sol émet un rayonnement infrarouge ; les gaz à effet de serre (vapeur d'eau, dioxyde de carbone, méthane, représentés par des modèles moléculaires) captent une partie de ce rayonnement et renvoient de la chaleur vers le sol, la température moyenne passant d'environ −20 °C à environ +15 °C ; enfin l'activité humaine ajoute du CO2, davantage d'infrarouges sont piégés et la température augmente.">
 <defs>
  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
   <stop offset="0" stop-color="#0f2236"/><stop offset=".42" stop-color="#1d3d5c"/><stop offset=".62" stop-color="#7fb4d9"/><stop offset="1" stop-color="#cfe8f5"/>
  </linearGradient>
  <radialGradient id="sunG"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#f5b700"/><stop offset="1" stop-color="#f5b700" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gO" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".45" stop-color="#e2412f"/><stop offset="1" stop-color="#8e170c"/></radialGradient><radialGradient id="gH" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e9ee"/><stop offset="1" stop-color="#9aa9b5"/></radialGradient><radialGradient id="gC" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9aa1a8"/><stop offset=".45" stop-color="#34383e"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient>
  <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></linearGradient>
 </defs>
 <rect width="800" height="450" fill="url(#sky)"/>
@@ -86,7 +87,10 @@ input[type=range]{flex:1;min-width:160px;accent-color:var(--ac)}
 <div class="legend">
  <span><i class="sw" style="background:var(--sun)"></i>Lumière du Soleil</span>
  <span><i class="sw" style="background:var(--ir)"></i>Rayonnement infrarouge (invisible en réalité)</span>
- <span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--mol)"></i>Molécule de gaz à effet de serre (taille très exagérée)</span>
+ <span><svg width="30" height="20" viewBox="-15 -10 30 20" aria-hidden="true"><defs><radialGradient id="lO" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".45" stop-color="#e2412f"/><stop offset="1" stop-color="#8e170c"/></radialGradient><radialGradient id="lH" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e9ee"/><stop offset="1" stop-color="#9aa9b5"/></radialGradient><radialGradient id="lC" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9aa1a8"/><stop offset=".45" stop-color="#34383e"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient></defs><circle cx="-5" cy="1.9" r="3.5" fill="url(#lH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="5" cy="1.9" r="3.5" fill="url(#lH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="0" cy="-2" r="5.5" fill="url(#lO)" stroke="#7a1a10" stroke-width=".6"/></svg><span>vapeur d'eau H<sub>2</sub>O</span></span>
+ <span><svg width="30" height="20" viewBox="-15 -10 30 20" aria-hidden="true"><defs><radialGradient id="lO" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".45" stop-color="#e2412f"/><stop offset="1" stop-color="#8e170c"/></radialGradient><radialGradient id="lH" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e9ee"/><stop offset="1" stop-color="#9aa9b5"/></radialGradient><radialGradient id="lC" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9aa1a8"/><stop offset=".45" stop-color="#34383e"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient></defs><circle cx="-9.6" cy="0" r="5" fill="url(#lO)" stroke="#7a1a10" stroke-width=".6"/><circle cx="9.6" cy="0" r="5" fill="url(#lO)" stroke="#7a1a10" stroke-width=".6"/><circle cx="0" cy="0" r="5.6" fill="url(#lC)" stroke="#000" stroke-width=".6"/></svg><span>dioxyde de carbone CO<sub>2</sub></span></span>
+ <span><svg width="30" height="20" viewBox="-15 -12 30 24" aria-hidden="true"><defs><radialGradient id="lO" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".45" stop-color="#e2412f"/><stop offset="1" stop-color="#8e170c"/></radialGradient><radialGradient id="lH" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e3e9ee"/><stop offset="1" stop-color="#9aa9b5"/></radialGradient><radialGradient id="lC" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9aa1a8"/><stop offset=".45" stop-color="#34383e"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient></defs><circle cx="0" cy="-8.4" r="3.5" fill="url(#lH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="-7.6" cy="3.4" r="3.5" fill="url(#lH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="7.6" cy="3.4" r="3.5" fill="url(#lH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="0" cy="0" r="5.6" fill="url(#lC)" stroke="#000" stroke-width=".6"/><circle cx="1.6" cy="5.8" r="3.5" fill="url(#lH)" stroke="#6b7a86" stroke-width=".6"/></svg><span>méthane CH<sub>4</sub></span></span>
+ <span>(molécules de gaz à effet de serre, taille très exagérée)</span>
 </div>
 <div class="retenir">
  <p><strong>À retenir :</strong> l'effet de serre est un phénomène <strong>naturel</strong> et <strong>indispensable</strong> à la vie : sans lui, il ferait environ −20 °C sur Terre ; avec lui, environ +15 °C.</p>
@@ -99,18 +103,28 @@ const CAP=[
  [0,"Étape 1 sur 5","La lumière du Soleil traverse l'atmosphère et arrive jusqu'au sol."],
  [5,"Étape 2 sur 5","Le sol absorbe cette lumière et se réchauffe."],
  [11,"Étape 3 sur 5","Le sol chaud émet à son tour un rayonnement infrarouge, invisible, vers l'atmosphère."],
- [17,"Étape 4 sur 5","Les gaz à effet de serre (vapeur d'eau, CO₂…) captent une partie des infrarouges et renvoient de la chaleur vers le sol : on passe d'environ −20 °C à environ +15 °C."],
- [23,"Étape 5 sur 5","L'Homme rejette de plus en plus de CO₂ : davantage d'infrarouges sont piégés et la température moyenne augmente. C'est le réchauffement climatique."]
+ [17,"Étape 4 sur 5","Les gaz à effet de serre (vapeur d'eau, CO₂, méthane…) captent une partie des infrarouges et renvoient de la chaleur vers le sol : on passe d'environ −20 °C à environ +15 °C."],
+ [23,"Étape 5 sur 5","L'Homme rejette de plus en plus de CO₂ (et de méthane) : davantage d'infrarouges sont piégés et la température moyenne augmente. C'est le réchauffement climatique."]
 ];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a));
 function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
 /* pseudo-aléatoire reproductible */
 let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
 
-/* molécules : naturelles puis ajoutées par l'Homme */
-const M1=[],M2=[];
-for(let i=0;i<16;i++)M1.push(mk("circle",{cx:(40+i*44+rnd()*20).toFixed(0),cy:(180+rnd()*65).toFixed(0),r:5.5,fill:"#5f7d95",stroke:"#d1453b","stroke-width":0},$("mols")));
-for(let i=0;i<14;i++)M2.push(mk("circle",{cx:(60+i*46+rnd()*20).toFixed(0),cy:(178+rnd()*70).toFixed(0),r:5.5,fill:"#3d4f5e",stroke:"#d1453b","stroke-width":0,opacity:0},$("mols2")));
+/* molécules de gaz à effet de serre (modèles en sphères) : naturelles puis ajoutées par l'Homme
+   vapeur d'eau H2O : une sphère rouge et deux blanches ; dioxyde de carbone CO2 : rouge-noire-rouge alignées ;
+   méthane CH4 : une sphère noire au centre et quatre blanches aux sommets d'une pyramide */
+const MODELES={eau:'<circle cx="-5" cy="1.9" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="5" cy="1.9" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="0" cy="-2" r="5.5" fill="url(#gO)" stroke="#7a1a10" stroke-width=".6"/>',co2:'<circle cx="-9.6" cy="0" r="5" fill="url(#gO)" stroke="#7a1a10" stroke-width=".6"/><circle cx="9.6" cy="0" r="5" fill="url(#gO)" stroke="#7a1a10" stroke-width=".6"/><circle cx="0" cy="0" r="5.6" fill="url(#gC)" stroke="#000" stroke-width=".6"/>',ch4:'<circle cx="0" cy="-8.4" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="-7.6" cy="3.4" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="7.6" cy="3.4" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="0" cy="0" r="5.6" fill="url(#gC)" stroke="#000" stroke-width=".6"/><circle cx="1.6" cy="5.8" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/>'};
+const M1=[],M2=[],PLACES=[];
+function place(){let p,essais=0;do{p=[30+rnd()*650,180+rnd()*66];essais++}while(essais<400&&(PLACES.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<32)||(p[0]<140&&p[1]<200)))   /* pas sur le mot « atmosphère » */;PLACES.push(p);return p}
+function molecule(type,parent,cache){const [x,y]=place();const g=mk("g",{opacity:cache?0:1},parent);
+ const halo=mk("circle",{r:type==='co2'?17:13,fill:"#ff7a4a",opacity:0},g);const corps=mk("g",{},g);corps.innerHTML=MODELES[type];
+ return {g,halo,corps,x,y,a:rnd()*360,w:(rnd()<.5?-1:1)*(15+rnd()*30)}}
+/* atmosphère naturelle : surtout de la vapeur d'eau, du CO2 et un peu de méthane */
+['eau','co2','eau','ch4','eau','co2','eau','eau','co2','eau','ch4','eau','co2','eau','eau','co2'].forEach(ty=>M1.push(molecule(ty,$("mols"),false)));
+/* activités humaines : surtout du CO2, et du méthane (élevage, rizières, décharges, fuites de gaz) */
+['co2','co2','ch4','co2','co2','co2','ch4','co2','co2','co2','ch4','co2','co2','ch4'].forEach(ty=>M2.push(molecule(ty,$("mols2"),true)));
+function poser(m,t){m.g.setAttribute("transform","translate("+m.x.toFixed(1)+","+m.y.toFixed(1)+")");m.corps.setAttribute("transform","rotate("+(m.a+m.w*t).toFixed(1)+")")}
 
 /* rayons solaires : petits traits jaunes du Soleil vers le sol */
 const SR=[];
@@ -147,10 +161,10 @@ function render(t){
   p.g.setAttribute("opacity",(irOn*fade).toFixed(2));
  });
  /* molécules qui « captent » */
- const glow=t>=17?(2+1.5*Math.sin(t*6)):0;
- M1.forEach(m=>m.setAttribute("stroke-width",glow.toFixed(2)));
+ const glow=t>=17?(0.28+0.2*Math.sin(t*6)):0;   /* halo : la molécule capte des infrarouges */
+ M1.forEach(m=>{poser(m,t);m.halo.setAttribute("opacity",glow.toFixed(2))});
  const add=seg(t,23,26);
- M2.forEach((m,i)=>{m.setAttribute("opacity",clamp(add*14-i).toFixed(2));m.setAttribute("stroke-width",(glow*(add>0?1:0)).toFixed(2))});
+ M2.forEach((m,i)=>{poser(m,t);m.g.setAttribute("opacity",clamp(add*14-i).toFixed(2));m.halo.setAttribute("opacity",(glow*(add>0?1:0)).toFixed(2))});
  /* fumée de l'usine et des activités humaines */
  SM.forEach((s,i)=>{const u=(t*0.25+i/8)%1;s.setAttribute("cx",(607+Math.sin(u*6+i)*10+u*30).toFixed(1));s.setAttribute("cy",(300-u*90).toFixed(1));s.setAttribute("r",(6+u*14).toFixed(1));s.setAttribute("opacity",(seg(t,23,24)*0.7*(1-u)).toFixed(2))});
  /* thermomètre : −20 °C → +15 °C (étape 4) puis au-dessus (étape 5) */
