@@ -62,7 +62,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
   <p class="texte" id="texte"></p>
   <div class="compteur">
    <div class="c-eau">Molécules d'eau<strong id="nE">40</strong></div>
-   <div class="c-sucre">Molécules de sucre<strong id="nS">10</strong></div>
+   <div class="c-sucre">Molécules de sucre<strong id="nS">8</strong></div>
    <div class="c-masse">Masse totale<strong id="m">110,0 g</strong></div>
   </div>
  </div>
@@ -76,20 +76,21 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 
 <script>
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
-const R=8,RE=9.7,NE=40,NS_=10;   /* R : rayon d'une molécule de sucre ; RE : encombrement d'une molécule d'eau */
+const R=8,RE=8.85,NE=40,NS_=8;   /* R : rayon d'une molécule de sucre ; RE : encombrement d'une molécule d'eau */
 /* bécher : intérieur de x 152 à 298, fond à y 268 */
-const BX1=152,BX2=298,BY=268,E=18,PY=15.6;
-/* emplacements dans le liquide : empilement compact, rangées de 8 et de 7 molécules en alternance.
-   On prend juste assez de rangées ; les places libres sont réparties au hasard dans les rangées du dessous,
-   pour que la rangée du haut soit complète et que la surface libre (pointillés) effleure plusieurs molécules.
+const BX1=152,BX2=298,BY=268,FOND=BY+6.5,PY=16.8,DX=2.2;   /* FOND : face intérieure du fond du bécher */
+/* emplacements dans le liquide : rangées de 8 molécules légèrement décalées l'une par rapport à l'autre,
+   sans place vide (40 molécules d'eau = 5 rangées ; 40 + 8 molécules de sucre = 6 rangées).
+   La rangée du bas repose sur le fond ; la rangée du haut est complète : la surface libre l'effleure.
+   Un petit décalage au hasard de chaque emplacement donne l'aspect désordonné d'un liquide.
    interdits : places réservées (bloc de sucre). */
-function slots(n,interdits){interdits=interdits||[];const x0=BX1+(BX2-BX1-7*E)/2;const tout=[],rangee=[];
- for(let r=0;tout.length<n+interdits.length;r++){const nb=r%2?7:8;for(let c=0;c<nb;c++){tout.push([x0+c*E+(r%2?E/2:0),BY-RE+1-r*PY]);rangee.push(r)}}
- const haut=rangee[rangee.length-1];const libres=tout.length-n-interdits.length;
- const bas=tout.map((_,k)=>k).filter(k=>rangee[k]<haut&&!interdits.includes(k)).sort(()=>Math.random()-.5);
- const trous=new Set(bas.slice(0,libres));return {tout,ok:tout.map((_,k)=>k).filter(k=>!trous.has(k)&&!interdits.includes(k))}}
+function slots(n,interdits){interdits=interdits||[];const N=8,rangs=Math.ceil((n+interdits.length)/N);
+ const pas=(BX2-BX1-2*RE-4-2*DX)/(N-1),x0=BX1+RE+2+DX;const tout=[];
+ for(let r=0;r<rangs;r++)for(let c=0;c<N;c++)tout.push([x0+c*pas+(r%2?DX:-DX)+(Math.random()-.5)*2,FOND-8.2-r*PY+(r?(Math.random()-.5)*2:0),r===0]);
+ return {tout,ok:tout.map((_,k)=>k).filter(k=>!interdits.includes(k))}}
 /* coupelle de sucre (solide : compact et ordonné) */
-const CUP=[];for(let r=0;r<2;r++)for(let c=0;c<5;c++)CUP.push([392+c*2*R+(r?R:0),234-r*(2*R-2)]);
+/* 5 molécules posées au fond de la coupelle, 3 au-dessus */
+const CUP=[];for(let c=0;c<5;c++)CUP.push([395+c*2*R,264.5-R]);for(let c=0;c<3;c++)CUP.push([411+c*2*R,264.5-R-14]);
 let mE=[],mS=[],phase=0,swapT=0;
 function dessinFixe(){
  let s='';
@@ -114,18 +115,18 @@ function dessinFixe(){
 function cercle(){const e=document.createElementNS(NS,'circle');e.setAttribute('r',R);e.setAttribute('fill','url(#gS)');e.setAttribute('stroke','#0f3270');e.setAttribute('stroke-width','.8');$('mols').appendChild(e);return e}
 /* molécule d'eau : une sphère rouge (oxygène) au centre, deux sphères blanches (hydrogène) sur les côtés, angle d'environ 105° */
 function eau(){const g=document.createElementNS(NS,'g');
- g.innerHTML='<circle cx="-5.54" cy="2.1" r="3.9" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="5.54" cy="2.1" r="3.9" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="0" cy="-2.2" r="6.1" fill="url(#gO)" stroke="#7a1a10" stroke-width=".6"/>';
+ g.innerHTML='<circle cx="-5" cy="1.9" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="5" cy="1.9" r="3.5" fill="url(#gH)" stroke="#6b7a86" stroke-width=".6"/><circle cx="0" cy="-2" r="5.5" fill="url(#gO)" stroke="#7a1a10" stroke-width=".6"/>';
  $('mols').appendChild(g);return g}
 const TXT=[
  ["Étape 1 sur 3","Au départ : deux corps purs","Le bécher contient de l'eau pure : une seule sorte de molécule (une sphère rouge et deux blanches). La coupelle contient du sucre : une seule sorte de molécule (sphère bleue). La balance affiche 110,0 g."],
  ["Étape 2 sur 3","Le sucre est versé dans l'eau","Le sucre est au fond du bécher : ses molécules sont encore regroupées, compactes et ordonnées. La masse n'a pas changé : 110,0 g."],
- ["Étape 3 sur 3","La dissolution : un mélange","Les molécules de sucre se sont dispersées entre les molécules d'eau. On obtient un mélange : de l'eau sucrée. Il y a toujours 40 molécules d'eau et 10 de sucre : la masse se conserve, 110,0 g."]];
+ ["Étape 3 sur 3","La dissolution : un mélange","Les molécules de sucre se sont dispersées entre les molécules d'eau. On obtient un mélange : de l'eau sucrée. Il y a toujours 40 molécules d'eau et 8 de sucre : la masse se conserve, 110,0 g."]];
 function texte(){$('etape').textContent=TXT[phase][0];$('titre').textContent=TXT[phase][1];$('texte').textContent=TXT[phase][2]}
 let cibles;
 function placer(){
  if(phase===0){const s=slots(NE);mE.forEach((m,i)=>m.t=s.tout[s.ok[i]]);mS.forEach((m,i)=>m.t=CUP[i])}
  if(phase===1){/* le sucre forme un petit bloc au fond, l'eau se place au-dessus et autour */
-  const bloc=[1,2,3,4,5,9,10,11,12,13];const s=slots(NE,bloc);
+  const bloc=[2,3,4,5,10,11,12,13];const s=slots(NE,bloc);
   mS.forEach((m,i)=>m.t=s.tout[bloc[i]]);mE.forEach((m,i)=>m.t=s.tout[s.ok[i]])}
  if(phase===2){const s=slots(NE+NS_);const idx=s.ok.slice().sort(()=>Math.random()-.5);[...mE,...mS].forEach((m,i)=>m.t=s.tout[idx[i]])}
  cibles=[...mE,...mS];
@@ -137,11 +138,11 @@ function init(){dessinFixe();mE=[];mS=[];phase=0;
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
  /* agitation : dans le liquide, des molécules voisines échangent leur place (désordre) */
- swapT+=dt;if(swapT>.15){swapT=0;const liq=phase===2?[...mE,...mS]:mE;const a=liq[Math.floor(Math.random()*liq.length)],b=liq[Math.floor(Math.random()*liq.length)];
-  if(a&&b&&Math.hypot(a.t[0]-b.t[0],a.t[1]-b.t[1])<2.2*E){const s=a.t;a.t=b.t;b.t=s}}
+ swapT+=dt;if(swapT>.35){swapT=0;const liq=phase===2?[...mE,...mS]:mE;const a=liq[Math.floor(Math.random()*liq.length)],b=liq[Math.floor(Math.random()*liq.length)];
+  if(a&&b&&Math.hypot(a.t[0]-b.t[0],a.t[1]-b.t[1])<23){const s=a.t;a.t=b.t;b.t=s}}
  [...mE,...mS].forEach(m=>{const solide=mS.includes(m)&&phase<2;const k=Math.min(1,dt*2.5);
-  const jx=solide?1*Math.sin(t*14+m.ph):2*Math.sin(t*3+m.ph),jy=solide?1*Math.cos(t*13+m.ph):1.3*Math.cos(t*2.7+m.ph);
-  m.x+=(m.t[0]+jx-m.x)*k;m.y+=(m.t[1]+jy-m.y)*k;
+  const jx=solide?1*Math.sin(t*14+m.ph):2*Math.sin(t*3+m.ph),jy=solide?1*Math.cos(t*13+m.ph):1.3*Math.cos(t*2.7+m.ph);const jy2=m.t[2]?-Math.abs(jy):jy;
+  m.x+=(m.t[0]+jx-m.x)*k;m.y+=(m.t[1]+jy2-m.y)*k;
   if(m.eau){m.a+=m.w*dt;m.el.setAttribute('transform','translate('+m.x.toFixed(1)+' '+m.y.toFixed(1)+') rotate('+m.a.toFixed(0)+')')}
   else{m.el.setAttribute('cx',m.x.toFixed(1));m.el.setAttribute('cy',m.y.toFixed(1))}});
  /* surface libre : elle effleure les molécules de la rangée du haut */
