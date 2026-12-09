@@ -119,11 +119,16 @@ const M1=[],M2=[],PLACES=[];
 function place(){let p,essais=0;do{p=[30+rnd()*650,180+rnd()*66];essais++}while(essais<400&&(PLACES.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<32)||(p[0]<140&&p[1]<200)))   /* pas sur le mot « atmosphère » */;PLACES.push(p);return p}
 function molecule(type,parent,cache){const [x,y]=place();const g=mk("g",{opacity:cache?0:1},parent);
  const halo=mk("circle",{r:type==='co2'?17:13,fill:"#ff7a4a",opacity:0},g);const corps=mk("g",{},g);corps.innerHTML=MODELES[type];
- return {g,halo,corps,x,y,a:rnd()*360,w:(rnd()<.5?-1:1)*(15+rnd()*30)}}
+ return {type,g,halo,corps,x,y,a:rnd()*360,w:(rnd()<.5?-1:1)*(15+rnd()*30)}}
 /* atmosphère naturelle : surtout de la vapeur d'eau, du CO2 et un peu de méthane */
 ['eau','co2','eau','ch4','eau','co2','eau','eau','co2','eau','ch4','eau','co2','eau','eau','co2'].forEach(ty=>M1.push(molecule(ty,$("mols"),false)));
 /* activités humaines : surtout du CO2, et du méthane (élevage, rizières, décharges, fuites de gaz) */
 ['co2','co2','ch4','co2','co2','co2','ch4','co2','co2','co2','ch4','co2','co2','ch4'].forEach(ty=>M2.push(molecule(ty,$("mols2"),true)));
+/* étape 5 : chaque molécule ajoutée part du sol et monte dans l'atmosphère.
+   CO2 : cheminées de l'usine et immeubles (combustions) ; méthane : depuis le sol (élevage, rizières, décharges) */
+const SOURCES_CO2=[[607,300],[580,312],[607,300],[443,340],[471,325],[501,348]];
+M2.forEach((m,i)=>{m.src=m.type==='co2'?SOURCES_CO2[i%SOURCES_CO2.length]:[60+rnd()*320,372];m.t0=23+i*0.34;m.vol=2.3});
+const lisse=u=>1-Math.pow(1-u,3);
 function poser(m,t){m.g.setAttribute("transform","translate("+m.x.toFixed(1)+","+m.y.toFixed(1)+")");m.corps.setAttribute("transform","rotate("+(m.a+m.w*t).toFixed(1)+")")}
 
 /* rayons solaires : petits traits jaunes du Soleil vers le sol */
@@ -163,8 +168,11 @@ function render(t){
  /* molécules qui « captent » */
  const glow=t>=17?(0.28+0.2*Math.sin(t*6)):0;   /* halo : la molécule capte des infrarouges */
  M1.forEach(m=>{poser(m,t);m.halo.setAttribute("opacity",glow.toFixed(2))});
- const add=seg(t,23,26);
- M2.forEach((m,i)=>{poser(m,t);m.g.setAttribute("opacity",clamp(add*14-i).toFixed(2));m.halo.setAttribute("opacity",(glow*(add>0?1:0)).toFixed(2))});
+ M2.forEach(m=>{const u=seg(t,m.t0,m.t0+m.vol),e=lisse(u);
+  const x=m.src[0]+(m.x-m.src[0])*e+Math.sin(u*9+m.a)*6*(1-u),y=m.src[1]+(m.y-m.src[1])*e;
+  m.g.setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+")");m.corps.setAttribute("transform","rotate("+(m.a+m.w*t).toFixed(1)+")");
+  m.g.setAttribute("opacity",(t<m.t0?0:Math.min(1,(t-m.t0)/0.25)).toFixed(2));
+  m.halo.setAttribute("opacity",(u>=1?glow:0).toFixed(2))});
  /* fumée de l'usine et des activités humaines */
  SM.forEach((s,i)=>{const u=(t*0.25+i/8)%1;s.setAttribute("cx",(607+Math.sin(u*6+i)*10+u*30).toFixed(1));s.setAttribute("cy",(300-u*90).toFixed(1));s.setAttribute("r",(6+u*14).toFixed(1));s.setAttribute("opacity",(seg(t,23,24)*0.7*(1-u)).toFixed(2))});
  /* thermomètre : −20 °C → +15 °C (étape 4) puis au-dessus (étape 5) */
