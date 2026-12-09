@@ -272,35 +272,70 @@ document.querySelectorAll('.class-card').forEach(card => {
   if (c) c.textContent = compte(card.dataset.level);
 });
 
-/* Accueil : listes automatiques de toutes les simulations et de toutes les animations
-   (encadrés « Simulations interactives » et « Animations »), construites à partir de ressources.js */
-function remplirListe(idListe, type, prefixe) {
-  const liste = document.getElementById(idListe);
-  if (!liste || !ressourcesOk) return;
-  const ordre = ['6e', '4e', '3e'];
+/* « Pour aller plus loin » : escape games, simulations et animations, construits à partir de ressources.js.
+   - accueil : nombre de ressources sur chaque cadre (le cadre ouvre la page de la rubrique) ;
+   - escape-games.html, simulations.html, animations.html : trois colonnes 6ème / 4ème / 3ème. */
+const RUBRIQUES = {
+  escape:     { prefixe: /^Lancer\s+/i,                  un: 'escape game', plusieurs: 'escape games' },
+  simulation: { prefixe: /^Simulation\s*:\s*/i,          un: 'simulation',  plusieurs: 'simulations' },
+  animation:  { prefixe: /^Animation\s*:\s*/i,           un: 'animation',   plusieurs: 'animations' }
+};
+const NIVEAUX = [['6e', '6ème'], ['4e', '4ème'], ['3e', '3ème']];
+function collecter(type) {
+  if (!ressourcesOk || !RUBRIQUES[type]) return [];
   const items = [];
   RESSOURCES.forEach(r => {
     const v = r.liens && r.liens[type];
     if (!v) return;
     /* une adresse seule : on affiche le titre du chapitre ; une liste : le texte de chaque bouton */
-    const l2 = Array.isArray(v) ? v.map(l => ({ nom: (l.texte || r.titre).replace(prefixe, ''), url: l.url }))
-                                : [{ nom: r.titre, url: v }];
-    l2.forEach(l => items.push({ niveau: r.niveau, code: r.code, nom: l.nom, url: l.url }));
+    const liste = Array.isArray(v) ? v.map(l => ({ nom: (l.texte || r.titre).replace(RUBRIQUES[type].prefixe, ''), url: l.url }))
+                                   : [{ nom: r.titre, url: v }];
+    liste.forEach(l => items.push({ niveau: r.niveau, code: r.code, chapitre: r.titre, nom: l.nom.charAt(0).toUpperCase() + l.nom.slice(1), url: l.url }));
   });
-  items.sort((a, b) => ordre.indexOf(a.niveau) - ordre.indexOf(b.niveau));
-  items.forEach(it => {
-    const li = el('li', 'sim-item');
-    li.dataset.level = it.niveau;
-    li.appendChild(el('span', 'sim-level', it.niveau));
-    const a = el('a', '', (it.code ? it.code + ' · ' : '') + it.nom.charAt(0).toUpperCase() + it.nom.slice(1) + ' ↗');
-    a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
-    li.appendChild(a);
-    liste.appendChild(li);
-  });
-  if (!items.length) liste.appendChild(el('li', '', 'Bientôt disponible.'));
+  return items;
 }
-remplirListe('simList', 'simulation', /^Simulation\s*:\s*/i);
-remplirListe('animList', 'animation', /^Animation\s*:\s*/i);
+function nombre(n, type) { return n + ' ' + (n > 1 ? RUBRIQUES[type].plusieurs : RUBRIQUES[type].un); }
+
+document.querySelectorAll('.explore-more[data-compte]').forEach(s => {
+  const n = collecter(s.dataset.compte).length;
+  s.textContent = n ? 'Voir les ' + nombre(n, s.dataset.compte) + ' par niveau →' : 'Bientôt disponible';
+});
+
+const explorerType = document.body.dataset.explorer;
+const explorerCols = document.getElementById('explorerCols');
+if (explorerType && explorerCols) {
+  const items = collecter(explorerType);
+  const compteur = document.getElementById('explorerCount');
+  if (compteur) compteur.textContent = items.length ? nombre(items.length, explorerType) + ' en tout' : 'Bientôt disponible';
+  NIVEAUX.forEach(([niv, nom]) => {
+    const col = el('section', 'explorer-col');
+    col.dataset.level = niv;
+    const h = el('h2', 'explorer-col-titre');
+    h.appendChild(el('span', 'explorer-col-badge', niv));
+    h.appendChild(document.createTextNode(nom));
+    col.appendChild(h);
+    const du = items.filter(it => it.niveau === niv);
+    if (!du.length) {
+      col.appendChild(el('p', 'explorer-vide', 'Bientôt disponible.'));
+    } else {
+      const ul = el('ul', 'explorer-liste');
+      du.forEach(it => {
+        const li = el('li');
+        const a = el('a', 'explorer-item');
+        a.href = it.url;                       /* s'ouvre dans la même page */
+        if (it.code) a.appendChild(el('span', 'explorer-code', it.code));
+        const txt = el('span', 'explorer-nom', it.nom);
+        a.appendChild(txt);
+        if (it.code && it.nom !== it.chapitre) a.appendChild(el('span', 'explorer-chapitre', it.chapitre));
+        a.appendChild(el('span', 'explorer-fleche', '→'));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      col.appendChild(ul);
+    }
+    explorerCols.appendChild(col);
+  });
+}
 
 /* Accueil : cadenas sur les liens fixes vers les ressources réservées */
 if (!accesOuvert()) {

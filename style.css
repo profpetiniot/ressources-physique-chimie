@@ -196,3 +196,49 @@ body[data-niveau] .parts-pill:hover{background:var(--cn);border-color:var(--cn);
 .about-avatar{width:120px;height:120px;box-shadow:0 0 0 8px #e3f4f2}
 .about-card{gap:40px}
 @media(max-width:560px){.about-avatar{width:91px;height:91px}.about-card{gap:18px}}
+
+/* ---------- « Pour aller plus loin » : cadres cliquables de l'accueil ---------- */
+.explore-card{position:relative;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.explore-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px #00000052}
+.explore-link{color:inherit;text-decoration:none}
+.explore-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.explore-link:focus-visible{outline:none}
+.explore-card:focus-within{outline:3px solid #7fe6de;outline-offset:3px}
+.explore-more{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:800;color:var(--teal-dark)}
+.explore-card:nth-child(2) .explore-more{color:var(--c4)}
+.explore-card:nth-child(3) .explore-more{color:#c4472a}
+/* ---------- pages escape-games.html, simulations.html, animations.html ---------- */
+.explorer-hero{padding:34px max(calc((100% - 1160px)/2),5.5%) 40px;color:#fff;background:radial-gradient(circle at 85% 10%,#3b3a9a 0,transparent 45%),linear-gradient(150deg,#14284f,#2b2370)}
+.explorer-hero .breadcrumb,.explorer-hero .level-switch{color:#d4d8f5}
+.explorer-hero .eyebrow{color:#7fe6de;margin-bottom:6px}
+.explorer-hero h1{font:800 clamp(30px,4vw,48px)/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 10px}
+.explorer-hero .level-lead{color:#e3e6fb;max-width:640px}
+.explorer-hero .level-count{color:#7fe6de}
+.explorer-hero-inner{display:flex;align-items:center;gap:30px}
+.explorer-symbol-big{flex:none;width:96px;height:96px;border-radius:24px;display:grid;place-items:center;font-size:48px;background:#ffffff1a;border:1px solid #ffffff33;color:#7fe6de}
+.explorer-pill{display:inline-block;margin:4px 6px 0 0;padding:6px 14px;border-radius:30px;font-size:12px;font-weight:700;color:#fff;background:#ffffff1f;border:1px solid #ffffff40}
+.explorer-pill:hover{background:#ffffff33}
+.explorer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.explorer-col{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c6);border-radius:12px;padding:20px;box-shadow:0 12px 26px #15364b12}
+.explorer-col[data-level="4e"]{border-top-color:var(--c4)}
+.explorer-col[data-level="3e"]{border-top-color:var(--c3)}
+.explorer-col-titre{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:800 22px Manrope,sans-serif;color:var(--ink)}
+.explorer-col-badge{display:inline-grid;place-items:center;min-width:40px;height:30px;padding:0 8px;border-radius:8px;font-size:14px;color:#fff;background:var(--c6)}
+.explorer-col[data-level="4e"] .explorer-col-badge{background:var(--c4)}
+.explorer-col[data-level="3e"] .explorer-col-badge{background:var(--c3)}
+.explorer-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.explorer-item{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"code nom fleche" "code chap fleche";column-gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--pale);color:var(--ink);transition:background .15s,border-color .15s,transform .15s}
+.explorer-item:hover,.explorer-item:focus-visible{background:#fff;border-color:var(--teal);transform:translateX(2px)}
+.explorer-code{grid-area:code;font:800 12px Manrope,sans-serif;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.explorer-nom{grid-area:nom;font-size:13.5px;font-weight:700;line-height:1.3}
+.explorer-chapitre{grid-area:chap;font-size:11.5px;color:var(--muted);line-height:1.3}
+.explorer-fleche{grid-area:fleche;font-weight:800;color:var(--teal-dark)}
+.explorer-item:not(:has(.explorer-code)){grid-template-columns:1fr auto;grid-template-areas:"nom fleche" "chap fleche"}
+.explorer-item.lien-verrou .explorer-fleche{font-size:0}
+.explorer-item.lien-verrou .explorer-fleche::after{content:"🔒";font-size:13px}
+.explorer-vide{margin:0;color:var(--muted);font-size:13px;font-style:italic}
+@media(max-width:800px){.explorer-cols{grid-template-columns:1fr}}
+@media(max-width:560px){.explorer-hero{padding:28px 6% 32px}.explorer-hero-inner{flex-direction:column;align-items:flex-start;gap:12px}.explorer-symbol-big{width:64px;height:64px;font-size:32px;border-radius:16px}}
+.explorer-section{padding-top:44px}
+.explorer-item:not(:has(.explorer-chapitre)){grid-template-areas:"code nom fleche"}
+.explorer-item:not(:has(.explorer-code)):not(:has(.explorer-chapitre)){grid-template-areas:"nom fleche"}

@@ -37,6 +37,7 @@ dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dan
 
 - `ressources.js` : la liste des cartes (seul fichier à modifier pour ajouter un chapitre). Champ `partie` pour la 6e, la 4e et la 3e (liste des parties : constante `PARTIES` dans `script.js`).
 - `classe-6e.html`, `classe-4e.html`, `classe-3e.html` : pages de niveau (cartes générées par `script.js`).
+- `escape-games.html`, `simulations.html`, `animations.html` : pages « Pour aller plus loin » ouvertes depuis les trois cadres de l'accueil ; leurs colonnes 6ème / 4ème / 3ème sont générées par `script.js` à partir de `ressources.js` (liens `escape`, `simulation`, `animation`). Rien à modifier à la main.
 - `pdf/` : les cours ; `interactif/` : cartes mentales, activités, quiz, exercices, animations, simulations.
 - Nommage : `RÉFÉRENCE-type-sujet-classe.html` (voir `README.md`).
 - Cache : après une modification de `ressources.js`, `script.js` ou `style.css`, augmenter le numéro `?v=` correspondant dans `index.html` et les pages `classe-*.html`.
@@ -44,7 +45,7 @@ dans `EMPREINTE` au début de `acces.js`. Ne jamais écrire le code en clair dan
 
 ## Escape games
 
-Liens dans l'encadré « Escape game » de l'accueil (`index.html`, section `id="explorer"`) et cartes de type `escape` intitulées « Escape Game de fin de séquence » (`ressources.js`) : partie Chimie en 6e, partie Électricité en 4e et en 3e. Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
+Les escape games apparaissent automatiquement dans la page `escape-games.html` (ouverte depuis le cadre « Escape game » de l'accueil, section `id="explorer"`) à partir des cartes de type `escape` intitulées « Escape Game de fin de séquence » (`ressources.js`) : partie Chimie en 6e, partie Électricité en 4e et en 3e. Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
 
 - **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
 - **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.
