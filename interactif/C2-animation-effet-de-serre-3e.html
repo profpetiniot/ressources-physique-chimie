@@ -104,7 +104,7 @@ input[type=range]{flex:1;min-width:160px;accent-color:var(--ac)}
 <text x="300" y="30" fill="#e8f4fb" font-size="15" font-weight="700" id="espace">espace</text>
 <rect x="0" y="128" width="800" height="248" fill="url(#atmoG)"/>
 <path d="M0 146 Q200 138 400 142 T800 140" fill="none" stroke="#bfe3ff" stroke-opacity=".35" stroke-width="3"/>
-<text x="14" y="160" fill="#f2f8ff" font-size="15" font-weight="700">atmosphère</text>
+<text x="690" y="162" text-anchor="end" fill="#f2f8ff" font-size="15" font-weight="700">atmosphère</text>
 <g opacity=".55" transform="translate(250,290) scale(1)"><ellipse cx="0" cy="0" rx="34" ry="9" fill="#fff"/><ellipse cx="-12" cy="-6" rx="14" ry="9" fill="#fff"/><ellipse cx="9" cy="-8" rx="16" ry="11" fill="#fff"/></g>
 <g opacity=".55" transform="translate(520,160) scale(0.8)"><ellipse cx="0" cy="0" rx="34" ry="9" fill="#fff"/><ellipse cx="-12" cy="-6" rx="14" ry="9" fill="#fff"/><ellipse cx="9" cy="-8" rx="16" ry="11" fill="#fff"/></g>
 <!-- molécules GES -->
@@ -251,9 +251,10 @@ M2.forEach((m,i)=>{m.src=m.type==='co2'?SOURCES_CO2[i%SOURCES_CO2.length]:[30+rn
 const lisse=u=>1-Math.pow(1-u,3);
 function poser(m,t){m.g.setAttribute("transform","translate("+m.x.toFixed(1)+","+m.y.toFixed(1)+")");m.corps.setAttribute("transform","rotate("+(m.a+m.w*t).toFixed(1)+")")}
 
-/* rayons solaires : petits traits jaunes du Soleil vers le sol */
-const SR=[];
-for(let i=0;i<9;i++){const x2=120+i*62;const l=mk("line",{stroke:"#f5b700","stroke-width":4,"stroke-linecap":"round"},$("sunrays"));SR.push({l,x2,off:i/9})}
+/* rayons solaires : douze rayons droits, séparés de 5°, du Soleil jusqu'au sol */
+{const X0=80,Y0=68,RS=36,SOL=372;for(let i=0;i<12;i++){const a=(10+5*i)*Math.PI/180;   /* angle compté depuis la verticale */
+ const dx=Math.sin(a),dy=Math.cos(a),k=(SOL-Y0)/dy;
+ mk("line",{x1:(X0+RS*dx).toFixed(1),y1:(Y0+RS*dy).toFixed(1),x2:(X0+k*dx).toFixed(1),y2:SOL,stroke:"#ffc21a","stroke-width":3,"stroke-linecap":"round",opacity:.9},$("sunrays"))}}
 
 /* paquets infrarouges : flèches droites rouges */
 const IR=[];
@@ -274,10 +275,6 @@ const VOIT=[];
  VOIT.push({g,d,sens})});
 
 function render(t){
- /* soleil : toujours actif */
- SR.forEach(s=>{const u=(t*0.55+s.off)%1;const x1=80,y1=68,y2=372;const xa=x1+(s.x2-x1)*u,ya=y1+(y2-y1)*u,xb=x1+(s.x2-x1)*Math.min(1,u+.08),yb=y1+(y2-y1)*Math.min(1,u+.08);
-  s.l.setAttribute("x1",xa.toFixed(1));s.l.setAttribute("y1",ya.toFixed(1));s.l.setAttribute("x2",xb.toFixed(1));s.l.setAttribute("y2",yb.toFixed(1));
-  s.l.setAttribute("opacity",(t<0.4?seg(t,0,.4):1)*(u>.9?(1-u)*10:1))});
  /* sol qui chauffe */
  $("warmov").setAttribute("opacity",(0.42*seg(t,5,9)+0.3*seg(t,23,29)).toFixed(2));
  /* infrarouges */
