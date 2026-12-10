@@ -42,7 +42,7 @@ La page de 3e est découpée en cinq parties : Énergie, Climat et effet de serr
 
 ## Fiches méthodes
 
-Les fiches de la section « Méthodes » de l'accueil sont dans `methodes/` (`methode-01-…html` à `methode-04-…html`). Elles utilisent `interactif/style-interactif.css` et `methodes/methodes.css`. Les liens sont écrits directement dans `index.html` (section `id="methodes"`).
+Les fiches de la section « Méthodes » de l'accueil sont dans `methodes/` (`methode-01-…html` à `methode-05-…html`). Elles utilisent `interactif/style-interactif.css` et `methodes/methodes.css`. Les liens sont écrits directement dans `index.html` (section `id="methodes"`).
 
 ## Escape games
 
