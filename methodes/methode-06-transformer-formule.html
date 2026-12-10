@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../acces.js" data-protege></script>
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode 6 — Transformer une formule du type A = B x C</title>
+<link rel="stylesheet" href="../interactif/style-interactif.css">
+<link rel="stylesheet" href="methodes.css">
+<link rel="icon" href="../favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="https://profpetiniot.github.io/ressources-physique-chimie/images/icons/apple-touch-icon.png?v=5">
+<link rel="manifest" href="../site.webmanifest?v=5">
+<link rel="mask-icon" href="../images/icons/mask-icon.svg?v=5" color="#2f62d6">
+<style>
+body,button{font-feature-settings:"calt" 0}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.etapes{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin:10px 0}
+.etapes .eq{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;white-space:nowrap}
+.etapes .com{color:var(--muted,#555);font-size:.95rem}
+.barre{text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.cherche{background:var(--gold-bg);border-radius:4px;padding:0 .2em}
+table.conv th[scope="row"]{text-align:left;padding-left:10px;white-space:nowrap}
+table.conv td{white-space:nowrap}
+.ex-titre{font-family:'Space Grotesk',sans-serif;font-weight:700;margin:18px 0 4px}
+.ex-bloc{border-top:1px solid var(--line);padding-top:6px;margin-top:14px}
+.ex-bloc:first-of-type{border-top:0}
+.sources li{margin:.4em 0}
+@media (max-width:560px){.etapes{grid-template-columns:1fr;gap:2px}.etapes .com{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <a class="back" href="../index.html#methodes">← Retour aux méthodes</a>
+  <span class="tag">Méthode 06 · cycle 4</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Fiche méthode</p>
+  <h1>Transformer une formule du type A = B x C</h1>
+  <p>En physique-chimie, beaucoup de formules s'écrivent A = B x C. Pour calculer B ou C, on transforme la formule en B = A / C ou en C = A / B. Cette fiche explique pourquoi c'est juste et comment le faire sans se tromper.</p>
+</header>
+
+<main id="contenu" class="wrap">
+
+  <section class="card">
+    <h2><span class="num">1</span>Lire la formule A = B x C</h2>
+    <p class="formula">A = B x C</p>
+    <ul>
+      <li>Le signe « = » sépare la formule en deux <strong>membres</strong> : le membre de gauche (A) et le membre de droite (B x C). Les deux membres ont la même valeur.</li>
+      <li>B x C est un <strong>produit</strong> ; B et C sont les deux <strong>facteurs</strong> de ce produit.</li>
+      <li>Chaque lettre représente une <strong>grandeur</strong>, avec son unité.</li>
+    </ul>
+    <div class="example">
+      <p><strong>Exemple : la loi d'Ohm</strong> U = R x I</p>
+      <p>U est la tension (en volts, V), R la résistance (en ohms, Ω) et I l'intensité (en ampères, A). La tension est le produit de la résistance par l'intensité.</p>
+    </div>
+    <div class="tip">Dans cette fiche, le signe de la multiplication est toujours écrit « x ». La barre « / » (ou le trait de fraction) signifie « divisé par ».</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>Comprendre avec une multiplication à trou</h2>
+    <p>Commençons avec des nombres. Quel nombre faut-il écrire dans la case ?</p>
+    <p class="formula">12 = … x 3</p>
+    <p>On cherche le nombre qui, <strong>multiplié par 3, donne 12</strong>. C'est 4, et on l'obtient en <strong>divisant</strong> : 12 / 3 = 4. La division est l'opération inverse de la multiplication.</p>
+    <p>En mathématiques, on définit le quotient ainsi :</p>
+    <div class="tip"><strong>Définition du quotient.</strong> Si C n'est pas égal à 0, le quotient <span class="frac"><span>A</span><span>C</span></span> (on écrit aussi A / C) est <strong>le nombre qui, multiplié par C, donne A</strong>. Autrement dit : <span class="frac"><span>A</span><span>C</span></span> x C = A.</div>
+    <p>Appliquons cette définition à la formule A = B x C :</p>
+    <ul>
+      <li>B est le nombre qui, multiplié par C, donne A. Donc <strong>B = A / C</strong>.</li>
+      <li>C'est aussi le nombre qui, multiplié par B, donne A (car B x C = C x B). Donc <strong>C = A / B</strong>.</li>
+    </ul>
+    <p class="formula">A = B x C &nbsp;⟺&nbsp; B = <span class="frac"><span>A</span><span>C</span></span> &nbsp;⟺&nbsp; C = <span class="frac"><span>A</span><span>B</span></span></p>
+    <p>Ces trois écritures disent la même chose : on ne change pas la relation entre les grandeurs, on l'écrit seulement en commençant par la grandeur que l'on cherche.</p>
+    <div class="warn"><strong>Attention :</strong> on ne divise jamais par 0. Dans une formule de physique, la grandeur par laquelle on divise (C ou B) n'est jamais nulle quand on fait le calcul.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>La méthode, étape par étape</h2>
+    <p>Pour isoler une grandeur, on utilise cette propriété des égalités : <strong>si on divise les deux membres d'une égalité par un même nombre non nul, on obtient encore une égalité.</strong></p>
+    <p>Exemple : on veut exprimer <span class="cherche">B</span> en fonction de A et de C.</p>
+    <div class="etapes">
+      <span class="eq">A = <span class="cherche">B</span> x C</span>
+      <span class="com">① On repère la grandeur cherchée (B) et le facteur qui l'accompagne (C).</span>
+      <span class="eq"><span class="frac"><span>A</span><span>C</span></span> = <span class="frac"><span><span class="cherche">B</span> x C</span><span>C</span></span></span>
+      <span class="com">② On divise les deux membres par C (C ≠ 0).</span>
+      <span class="eq"><span class="frac"><span>A</span><span>C</span></span> = <span class="cherche">B</span> x <span class="frac"><span class="barre">C</span><span class="barre">C</span></span></span>
+      <span class="com">③ On simplifie : C / C = 1, et B x 1 = B.</span>
+      <span class="eq"><span class="cherche">B</span> = <span class="frac"><span>A</span><span>C</span></span></span>
+      <span class="com">④ On écrit la formule en commençant par la grandeur cherchée.</span>
+    </div>
+    <p>De la même façon, pour exprimer <span class="cherche">C</span>, on divise les deux membres par B :</p>
+    <div class="etapes">
+      <span class="eq">A = B x <span class="cherche">C</span></span>
+      <span class="com">On cherche C ; le facteur qui l'accompagne est B.</span>
+      <span class="eq"><span class="frac"><span>A</span><span>B</span></span> = <span class="frac"><span>B x <span class="cherche">C</span></span><span>B</span></span></span>
+      <span class="com">On divise les deux membres par B (B ≠ 0).</span>
+      <span class="eq"><span class="cherche">C</span> = <span class="frac"><span>A</span><span>B</span></span></span>
+      <span class="com">B / B = 1 : il reste C.</span>
+    </div>
+    <div class="tip"><strong>Bien dire ce que l'on fait.</strong> Plutôt que « je fais passer C de l'autre côté », on dit « <strong>je divise les deux membres par C</strong> ». Cette phrase rappelle la règle utilisée et évite les erreurs (on ne « passe » pas un facteur en le soustrayant ou en le multipliant).</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>Vérifier sa formule avec des nombres</h2>
+    <p>Pour être sûr de sa transformation, on <strong>teste</strong> la formule obtenue avec des nombres simples.</p>
+    <div class="example">
+      <p>On prend A = 12, B = 4 et C = 3 : on a bien 12 = 4 x 3.</p>
+      <p>Formule B = A / C : 12 / 3 = 4 ✔ on retrouve B.</p>
+      <p>Formule C = A / B : 12 / 4 = 3 ✔ on retrouve C.</p>
+      <p>Formule fausse B = C / A : 3 / 12 = 0,25 ✘ ce n'est pas 4.</p>
+      <p>Formule fausse B = A x C : 12 x 3 = 36 ✘ ce n'est pas 4.</p>
+    </div>
+    <div class="warn"><strong>Erreurs fréquentes :</strong>
+      <ul>
+        <li><strong>inverser l'opération</strong> : multiplier au lieu de diviser (B = A x C) ;</li>
+        <li><strong>inverser le quotient</strong> : écrire B = C / A au lieu de B = A / C. La grandeur qui était seule dans un membre (A) se retrouve toujours <strong>au numérateur</strong>, en haut.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>Ne pas oublier les unités</h2>
+    <p>La transformation s'applique aussi aux unités : l'unité de B est l'unité de A divisée par l'unité de C.</p>
+    <div class="scroll">
+      <table class="conv">
+        <thead><tr><th>Formule</th><th>Formule transformée</th><th>Unité obtenue</th></tr></thead>
+        <tbody>
+          <tr><td>U = R x I</td><td>R = U / I</td><td>V / A = Ω (ohm)</td></tr>
+          <tr><td>E = P x t</td><td>t = E / P</td><td>kWh / kW = h (heure)</td></tr>
+          <tr><td>P = m x g</td><td>g = P / m</td><td>N / kg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip">Avant le calcul, on vérifie que les valeurs sont dans des unités qui vont ensemble (par exemple des volts et des ampères pour obtenir des ohms). Sinon, on convertit d'abord (voir la <a href="methode-02-convertir-unites.html">méthode 2</a>).</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">6</span>En physique-chimie</h2>
+    <p>Voici des formules du collège, chacune écrite de trois façons :</p>
+    <div class="scroll">
+      <table class="conv">
+        <thead><tr><th>Formule</th><th>Pour calculer…</th><th>Pour calculer…</th></tr></thead>
+        <tbody>
+          <tr><td>U = R x I</td><td>R = U / I</td><td>I = U / R</td></tr>
+          <tr><td>P = U x I</td><td>U = P / I</td><td>I = P / U</td></tr>
+          <tr><td>E = P x t</td><td>P = E / t</td><td>t = E / P</td></tr>
+          <tr><td>P = m x g</td><td>m = P / g</td><td>g = P / m</td></tr>
+          <tr><td>m = ρ x V</td><td>ρ = m / V</td><td>V = m / ρ</td></tr>
+          <tr><td>d = v x t</td><td>v = d / t</td><td>t = d / v</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example">
+      <p><strong>Exemple rédigé.</strong> Un four de puissance P = 3,5 kW a consommé une énergie E = 14 kWh. Pendant combien de temps a-t-il fonctionné ?</p>
+      <p>• Formule : E = P x t. On cherche t.</p>
+      <p>• On divise les deux membres par P : t = E / P.</p>
+      <p>• Unités : E en kWh et P en kW, donc t sera en heures.</p>
+      <p>• Calcul : t = 14 / 3,5 = 4 h.</p>
+      <p>• Vérification : 3,5 x 4 = 14 ✔</p>
+      <p>• Phrase-réponse : le four a fonctionné pendant 4 heures.</p>
+    </div>
+    <p>Pour rédiger un calcul complet, voir aussi la <a href="methode-01-calcul-redaction.html">méthode 1</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">7</span>À retenir</h2>
+    <p class="formula">A = B x C &nbsp;⟹&nbsp; B = <span class="frac"><span>A</span><span>C</span></span> &nbsp;et&nbsp; C = <span class="frac"><span>A</span><span>B</span></span></p>
+    <ol class="steps">
+      <li>Je repère la grandeur cherchée et le facteur qui l'accompagne.</li>
+      <li>Je divise les deux membres par ce facteur (jamais par 0).</li>
+      <li>J'écris la formule en commençant par la grandeur cherchée : la grandeur qui était seule va au numérateur.</li>
+      <li>Je vérifie avec des nombres simples, puis je contrôle les unités.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">8</span>Entraînement</h2>
+    <p class="explain">Clique sur la réponse de ton choix : la correction s'affiche aussitôt. La calculatrice est autorisée.</p>
+    <div id="exos"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">9</span>Pour les enseignants : références</h2>
+    <p>Cette fiche s'appuie sur les textes suivants :</p>
+    <ul class="sources">
+      <li><strong>Ministère de l'Éducation nationale</strong>, <em>Annexe 2 – Programme de mathématiques pour le cycle 4</em> (2026), <a href="https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf">education.gouv.fr</a> : vocabulaire du quotient (p. 6) ; « Faire vivre la notion de nombre quotient en complétant des multiplications à trou » (p. 8) ; « Résoudre des équations du type a𝑥 = c […] par des méthodes arithmétiques s'appuyant sur les opérations inverses », « faire le lien entre multiplication et division », la fraction comme « le nombre, qui, multiplié par 7 donne 3 » (p. 9) ; « Tester si un nombre vérifie une égalité », « Produire des formules et tester leur vraisemblance » (p. 10) ; « Utiliser des grandeurs quotients, avec ou sans unités » (p. 19).</li>
+      <li><strong>Eduscol</strong>, ressource d'accompagnement du cycle 4, <em>Utiliser les nombres pour comparer, calculer et résoudre des problèmes : les fractions</em> (mars 2016), <a href="https://eduscol.education.fr/document/17239/download">eduscol.education.fr</a>, p. 1 : quotient a/b (b ≠ 0) « défini comme le nombre dont le produit par b vaut a ».</li>
+      <li><strong>Eduscol</strong>, <em>Exploitation des évaluations nationales de 4e – Accompagnement personnalisé en mathématiques, fiche professeur</em> (2023), <a href="https://eduscol.education.fr/document/51652/download">eduscol.education.fr</a>, p. 5 : erreur repérée « L'élève a inversé l'opération attendue ».</li>
+    </ul>
+    <p>Le conseil de dire « je divise les deux membres par… » plutôt que « je fais passer… » est un choix pédagogique de cette fiche, cohérent avec la définition du quotient ; il n'est pas formulé tel quel dans ces textes.</p>
+  </section>
+
+  <nav class="nav-methodes" aria-label="Autres méthodes">
+    <a href="methode-05-proportionnalite.html">← Méthode 5 : proportionnalité</a>
+    <a href="methode-01-calcul-redaction.html">Méthode 1 : calcul et rédaction →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">Physique-chimie · espace pédagogique — fiche méthode, utilisable dans tous les chapitres.<br>© 2026 Claude PETINIOT – Tous droits réservés</footer>
+
+<script>
+/* Exercices : chaque exercice a un énoncé et des questions à choix (ordre des réponses mélangé). */
+const EXOS=[
+  {t:"Exercice 1 · Avec des nombres",
+   e:"On sait que 35 = 7 x 5.",
+   q:[{q:"Quelle égalité est juste ?",o:["7 = 35 / 5","7 = 5 / 35","7 = 35 x 5"],c:0,e:"7 est le nombre qui, multiplié par 5, donne 35 : 7 = 35 / 5. Vérification : 35 / 5 = 7."},
+      {q:"Quel nombre faut-il écrire ? 24 = … x 6",o:["4","144","0,25"],c:0,e:"On cherche le nombre qui, multiplié par 6, donne 24 : 24 / 6 = 4. Vérification : 4 x 6 = 24."}]},
+  {t:"Exercice 2 · Avec des lettres",
+   e:"On part de la formule A = B x C.",
+   q:[{q:"Pour obtenir C, par quoi divise-t-on les deux membres ?",o:["Par B","Par A","Par C"],c:0,e:"C est multiplié par B : on divise les deux membres par B, et B / B = 1. On obtient C = A / B."},
+      {q:"Quelle formule est juste ?",o:["C = A / B","C = B / A","C = A x B"],c:0,e:"C = A / B. Test avec A = 12, B = 4, C = 3 : 12 / 4 = 3 ✔ ; 4 / 12 ≈ 0,33 ✘ ; 12 x 4 = 48 ✘."}]},
+  {t:"Exercice 3 · La loi d'Ohm",
+   e:"La loi d'Ohm s'écrit U = R x I.",
+   q:[{q:"Quelle formule permet de calculer l'intensité I ?",o:["I = U / R","I = R / U","I = U x R"],c:0,e:"On divise les deux membres par R : U / R = I, donc I = U / R."},
+      {q:"Un résistor de 220 Ω est soumis à une tension de 11 V. Quelle est l'intensité du courant ?",o:["0,05 A","20 A","2 420 A"],c:0,e:"I = U / R = 11 / 220 = 0,05 A. Vérification : 220 x 0,05 = 11 ✔"}]},
+  {t:"Exercice 4 · Le four",
+   e:"L'énergie consommée par un appareil est E = P x t. Un four consomme 10,5 kWh en 3 h.",
+   q:[{q:"Quelle formule donne la puissance P ?",o:["P = E / t","P = t / E","P = E x t"],c:0,e:"On divise les deux membres par t : P = E / t."},
+      {q:"Quelle est la puissance du four ?",o:["3,5 kW","31,5 kW","0,29 kW"],c:0,e:"P = 10,5 / 3 = 3,5 kW (kWh / h = kW). Vérification : 3,5 x 3 = 10,5 ✔"}]},
+  {t:"Exercice 5 · Masse et volume",
+   e:"Pour un liquide, m = ρ x V, où ρ est la masse volumique. L'huile a une masse volumique de 0,92 g/mL.",
+   q:[{q:"Quelle formule permet de calculer le volume V ?",o:["V = m / ρ","V = ρ / m","V = m x ρ"],c:0,e:"On divise les deux membres par ρ : V = m / ρ."},
+      {q:"Quel est le volume de 460 g d'huile ?",o:["500 mL","423,2 mL","0,002 mL"],c:0,e:"V = 460 / 0,92 = 500 mL (g / (g/mL) = mL). Vérification : 0,92 x 500 = 460 ✔"}]},
+  {t:"Exercice 6 · Repérer l'erreur",
+   e:"Pour calculer une masse à partir du poids, un élève part de P = m x g et écrit : m = g / P.",
+   q:[{q:"Que penser de cette formule ?",o:["Elle est fausse : il faut m = P / g","Elle est juste","Elle est fausse : il faut m = P x g"],c:0,e:"L’élève a inversé le quotient. En divisant les deux membres par g, on obtient m = P / g : la grandeur qui était seule (P) va au numérateur. Test : P = 98 N, g = 9,8 N/kg → m = 98 / 9,8 = 10 kg."}]}
+];
+const box=document.getElementById("exos"),score=document.getElementById("score");let n=0,bon=0,total=0;
+EXOS.forEach(ex=>{
+  const b=document.createElement("div");b.className="ex-bloc";
+  b.innerHTML='<p class="ex-titre">'+ex.t+'</p><div>'+ex.e+'</div>';
+  ex.q.forEach((q,i)=>{
+    total++;
+    const d=document.createElement("div");d.style.margin="12px 0";
+    d.innerHTML="<p><strong>"+(i+1)+". "+q.q+"</strong></p>";
+    const c=document.createElement("div");c.className="choices";
+    const p=document.createElement("p");p.className="explain";
+    const ordre=q.o.map((t,k)=>[t,k]).sort(()=>Math.random()-.5);
+    const opts=ordre.map(x=>x[0]),juste=ordre.findIndex(x=>x[1]===q.c);
+    opts.forEach((t,j)=>{const bt=document.createElement("button");bt.type="button";bt.textContent=t;
+      bt.onclick=()=>{c.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===juste)x.classList.add("ok")});
+        if(j!==juste)bt.classList.add("ko");else bon++;n++;
+        p.textContent=(j===juste?"Exact ! ":"Non. ")+q.e;
+        score.textContent="Score : "+bon+" / "+n+(n===total?" — entraînement terminé !":"");};
+      c.appendChild(bt)});
+    d.appendChild(c);d.appendChild(p);b.appendChild(d);
+  });
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>
