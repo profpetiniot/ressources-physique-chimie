@@ -1,0 +1,77 @@
+# Consignes pour travailler sur ce site
+
+Site pédagogique de physique-chimie (collège), publié avec GitHub Pages.
+
+## Copyright — OBLIGATOIRE pour tout nouveau document
+
+Tous les documents du site portent la mention :
+
+    © 2026 Claude PETINIOT – Tous droits réservés
+
+- **PDF** : la mention figure en bas à droite de **chaque page**.
+- **Pages HTML** : mention visible en pied de page + balises `<meta name="author">` et `<meta name="copyright">`.
+- **Images SVG** : mention dans une balise `<metadata>`.
+
+Après avoir ajouté ou remplacé un PDF, une page HTML ou une image SVG, lancer depuis la racine :
+
+    python3 outils/copyright.py
+
+Le script ne modifie pas un document déjà marqué : on peut le relancer sans risque.
+Avant d'ajouter un PDF, vérifier que le bas à droite des pages est libre (la mention est placée à 9 pt du bord).
+Ensuite, alléger le PDF (photos réduites à ~170 ppp, texte intact) : `python3 outils/alleger_pdf.py pdf/FICHIER.pdf`, puis le chiffrer (voir ci-dessous).
+
+## Accès réservé — tout est CHIFFRÉ ou verrouillé (OBLIGATOIRE)
+
+Seul le quiz « Teste tes connaissances » de l'accueil (section `id="quiz"`) est en accès libre, avec l'accueil lui-même et les mentions légales.
+Les cours PDF (`pdf/*.pdf`), toutes les pages de `interactif/`, `methodes/`, `chasse-au-tresor/`,
+`blackout-lumen-city/` et `mission-neovia/`, ainsi que les énoncés des escape games (`*/js/enigmes.js`),
+sont stockés **chiffrés** (AES-256-GCM, clé dérivée du mot de passe par PBKDF2-SHA256, 600 000 itérations)
+avec `outils/chiffrement.py`. Le navigateur les déchiffre avec le mot de passe (`acces.js`, `acces-module.js`).
+Ces pages portent aussi `<meta name="robots" content="noindex, nofollow">`.
+Les pages de niveau (`classe-*.html`) et « Pour aller plus loin » (`escape-games.html`, `simulations.html`, `animations.html`)
+chargent `acces.js` dans le `<head>` avec `data-protege` : écran du mot de passe tant que l'accès est fermé (leur contenu vient de `ressources.js`, qui reste lisible : titres et descriptions des chapitres seulement).
+
+- **Ne jamais écrire le mot de passe dans le dépôt** (ni dans un fichier, ni dans un commit, ni dans un message de commit).
+  Le script le demande au clavier ou le lit dans la variable d'environnement `MOT_DE_PASSE_SITE` : le demander à l'enseignant.
+- **Ne jamais publier une page réservée ni un cours PDF en clair.** Avant chaque commit : `python3 outils/chiffrement.py etat` doit indiquer 0 fichier en clair.
+- **Cours PDF** : un PDF chiffré garde son nom (`pdf/X.pdf`) mais n'est plus un PDF lisible. Le site l'ouvre avec `lire.html?f=X.pdf`
+  (les cartes de `ressources.js` gardent `pdf: "pdf/X.pdf"` : `script.js` fait le lien vers `lire.html`).
+  Ajouter ou remplacer un cours : déposer le PDF en clair, `python3 outils/copyright.py`, `python3 outils/alleger_pdf.py pdf/X.pdf`,
+  puis `python3 outils/chiffrement.py chiffrer`. Modifier un cours existant : `python3 outils/chiffrement.py ouvrir pdf/X.pdf` d'abord.
+- Modifier une page réservée : `python3 outils/chiffrement.py ouvrir FICHIER` (déchiffre sur place), modifier,
+  lancer `python3 outils/acces.py` et `python3 outils/copyright.py`, puis `python3 outils/chiffrement.py chiffrer`.
+- Nouvelle page réservée : la créer en clair, lancer `outils/acces.py`, `outils/copyright.py`, puis `outils/chiffrement.py chiffrer`.
+- Changer le mot de passe : `python3 outils/chiffrement.py changer` (rechiffre tout, PDF compris).
+
+## Organisation
+
+- `ressources.js` : la liste des cartes (seul fichier à modifier pour ajouter un chapitre). Champ `partie` pour la 6e, la 4e et la 3e (liste des parties : constante `PARTIES` dans `script.js`).
+- `classe-6e.html`, `classe-4e.html`, `classe-3e.html` : pages de niveau (cartes générées par `script.js`).
+- `escape-games.html`, `simulations.html`, `animations.html` : pages « Pour aller plus loin » ouvertes depuis les trois cadres de l'accueil ; leurs colonnes 6ème / 4ème / 3ème sont générées par `script.js` à partir de `ressources.js` (liens `escape`, `simulation`, `animation`). Rien à modifier à la main.
+- Quiz de l'accueil (section `id="quiz"`, accès libre) : questions dans `quiz-accueil-questions.js` (bonne réponse toujours en premier, chaque mauvaise réponse avec sa phrase de remédiation), moteur dans `quiz-accueil.js`. Après l'ajout d'un chapitre, y ajouter ses questions et augmenter le `?v=` dans `index.html`. Ne rien y mettre qui relève d'une page réservée.
+- Cartes mentales (`interactif/*-carte-mentale-*.html`) : format commun, thème au centre et 3 à 6 cartes autour (`<div class="carte-radiale nN" id="carte">`, cartes `branch p1`…`pN`), flèches courbes et version A4 paysage dessinées par `interactif/carte-radiale.js`, styles dans `interactif/carte-radiale.css`. Chaque page contient son PDF A4 en base64 (`PDF_CARTE`, dans la page chiffrée : jamais de PDF de carte en clair dans le dépôt). Si le texte d'une carte change, régénérer ce PDF (impression A4 de la page) ; le bouton « Imprimer » suit automatiquement.
+- `pdf/` : les cours ; `interactif/` : cartes mentales, activités, quiz, exercices, animations, simulations.
+- Nommage : `RÉFÉRENCE-type-sujet-classe.html` (voir `README.md`).
+- `mentions-legales.html` : mentions légales et confidentialité (éditeur, hébergeur, données, escape games). La mettre à jour si une page se met à utiliser un service externe ou à enregistrer de nouvelles données ; lien en pied de page des pages principales et de l'accueil des escape games.
+- Logo du collège : `images/logo-college-joliot-curie.webp` (créé au collège, libre de droits, fourni par l'enseignant), dans l'en-tête des 8 pages principales (bloc `college-brand`) et dans « À propos de l'auteur » d'`index.html`. **À chaque rentrée**, mettre à jour « Année scolaire 2026-2027 » dans l'en-tête des 8 pages.
+- Polices : hébergées dans `fonts/` (fichiers woff2 + `fonts/polices.css`, licence SIL OFL). Ne jamais charger de police depuis Google Fonts ou un autre site externe (l'adresse IP des visiteurs partirait chez un tiers). Pour une nouvelle police : ajouter ses fichiers woff2 et sa licence dans `fonts/`, et ses `@font-face` dans `fonts/polices.css`.
+- Cache : après une modification de `ressources.js`, `script.js` ou `style.css`, augmenter le numéro `?v=` correspondant dans `index.html` et les pages `classe-*.html`.
+- Icônes : en cas de changement d'icône, augmenter le numéro `?v=` dans toutes les pages (Safari garde les icônes en cache).
+
+## Escape games
+
+Les escape games apparaissent automatiquement dans la page `escape-games.html` (ouverte depuis le cadre « Escape game » de l'accueil, section `id="explorer"`) à partir des cartes de type `escape` intitulées « Escape Game de fin de séquence » (`ressources.js`) : partie Chimie en 6e, partie Électricité en 4e et en 3e. Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
+
+- **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
+- **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.
+  Il utilise le même projet Firebase que la chasse au trésor, avec ses données sous la clé `blackout/`.
+  Image `blackout-lumen-city/img/lumen-city-jour.jpg` : libre de droits, fournie par l'enseignant.
+- **« Mission Néovia 2050 : objectif zéro carbone » (3e, chapitres En1, C1, C2, E1, E3 — pas E2, volontairement)** : dossier `mission-neovia/`. Seul `mission-neovia/js/config.js` se règle.
+  Même projet Firebase, données sous la clé `neovia/`. Photos libres de droits fournies par l'enseignant dans `mission-neovia/img/`.
+- Règles Firebase : `mission-neovia/database.rules.json` est le fichier **fusionné** (règles de la chasse au trésor et du blackout à l'identique + celles de Néovia). C'est lui qu'il faut publier dans Firebase ; ne plus republier `chasse-au-tresor/database.rules.json` ni `blackout-lumen-city/database.rules.json`, qui effaceraient les règles des autres jeux.
+- Les jeux d'évasion ne figurent pas dans `sitemap.xml` (pages réservées).
+
+## Référencement
+
+- `index.html` porte la balise `google-site-verification` (Google Search Console) : ne pas la supprimer.
+- `sitemap.xml` ne liste que les pages publiques : l'accueil et les mentions légales. Ne pas y ajouter les cours ni les pages de niveau (réservés).

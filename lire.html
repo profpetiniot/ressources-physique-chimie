@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Claude PETINIOT">
+<meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
+<title>Cours – Physique-Chimie</title>
+<!-- Lecture d'un cours PDF : pdf/X.pdf est chiffré (outils/chiffrement.py) ; cette page le déchiffre
+     dans le navigateur avec la clé issue du mot de passe (acces.js), puis l'affiche. Aucun contenu ici. -->
+<script src="acces.js?v=2" data-protege></script>
+<link rel="icon" href="favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg?v=5">
+<link rel="stylesheet" href="fonts/polices.css">
+<style>
+  :root{--ink:#26435a;--muted:#53697c;--teal-dark:#1d727c;--line:#d9e8ea;--grad:linear-gradient(90deg,#14968a,#2a6fd6,#7a4fd6)}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;display:flex;flex-direction:column;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:#f4f8f9}
+  .barre{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(16px,3%);background:#fff;border-bottom:3px solid transparent;border-image:var(--grad) 1;box-shadow:0 6px 18px #13304512}
+  .marque{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:800 12px Manrope,sans-serif;letter-spacing:.08em}
+  .marque span{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:19px}
+  .titre{flex:1;min-width:180px;margin:0;font:700 15px/1.3 Manrope,sans-serif}
+  .titre small{display:block;font:700 10px 'DM Sans',sans-serif;letter-spacing:.14em;color:var(--teal-dark)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .bouton{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:8px;font:700 13px 'DM Sans',sans-serif;text-decoration:none;border:1px solid #9cc9c6;color:var(--ink);background:#fff;cursor:pointer}
+  .bouton.principal{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+  .bouton[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  main{flex:1;display:flex;min-height:0}
+  iframe{flex:1;width:100%;border:0;background:#525659}
+  .message{margin:auto;max-width:440px;padding:28px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 15px 40px #193a4c14}
+  .message h1{font:800 20px Manrope,sans-serif;margin:0 0 8px}
+  .message p{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .message .actions{justify-content:center}
+  .pied{text-align:center;font-size:11px;color:#7a8b99;padding:6px;background:#fff;border-top:1px solid var(--line)}
+  .pied a{color:inherit}
+</style>
+</head>
+<body>
+  <header class="barre">
+    <a class="marque" href="index.html" title="Retour à l'accueil"><span aria-hidden="true">⚛</span>PHYSIQUE-CHIMIE</a>
+    <h1 class="titre" id="titre"><small id="soustitre">COURS</small>Ouverture du cours…</h1>
+    <div class="actions">
+      <a class="bouton" id="ouvrir" href="#" target="_blank" rel="noopener" aria-disabled="true">↗ Plein écran</a>
+      <a class="bouton principal" id="telecharger" href="#" aria-disabled="true">⬇ Télécharger</a>
+    </div>
+  </header>
+  <main id="zone">
+    <div class="message" id="message"><h1>Déchiffrement du cours…</h1><p>Un instant, le cours s'ouvre.</p></div>
+  </main>
+  <p class="pied">© 2026 Claude PETINIOT – Tous droits réservés · <a href="mentions-legales.html">Mentions légales</a></p>
+
+  <script src="ressources.js?v=8"></script>
+  <script>
+  (function () {
+    'use strict';
+    var zone = document.getElementById('zone');
+    var nom = new URLSearchParams(location.search).get('f') || '';
+    var ouvrirLien = document.getElementById('ouvrir'), telLien = document.getElementById('telecharger');
+
+    function message(titre, texte, boutons) {
+      zone.innerHTML = '';
+      var m = document.createElement('div'); m.className = 'message';
+      var h = document.createElement('h1'); h.textContent = titre; m.appendChild(h);
+      var p = document.createElement('p'); p.textContent = texte; m.appendChild(p);
+      if (boutons) m.appendChild(boutons);
+      zone.appendChild(m);
+    }
+
+    /* nom de fichier attendu : lettres, chiffres, tirets, points ; rien d'autre (pas de chemin) */
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/.test(nom)) {
+      message('Cours introuvable', 'Le lien utilisé ne correspond à aucun cours.');
+      return;
+    }
+
+    /* titre du cours, lu dans ressources.js */
+    var infos = null;
+    if (typeof RESSOURCES !== 'undefined') RESSOURCES.forEach(function (r) {
+      if (r.liens && r.liens.pdf === 'pdf/' + nom) infos = r;
+    });
+    var titre = infos ? (infos.code ? infos.code + ' – ' : '') + infos.titre : nom.replace(/\.pdf$/, '');
+    document.getElementById('titre').lastChild.textContent = titre;
+    document.getElementById('soustitre').textContent = infos ? 'COURS · ' + infos.niveau.toUpperCase() : 'COURS';
+    document.title = titre + ' – Physique-Chimie';
+
+    var enCours = false;
+    function ouvrir() {
+      if (enCours || !window.Acces || !Acces.estDeverrouille()) return;
+      enCours = true;
+      fetch('pdf/' + encodeURIComponent(nom), { cache: 'no-cache' })
+        .then(function (rep) { if (!rep.ok) throw new Error('absent'); return rep.arrayBuffer(); })
+        .then(function (tampon) {
+          var debut = new Uint8Array(tampon, 0, 5);
+          var clair = String.fromCharCode.apply(null, debut) === '%PDF-';   /* PDF pas encore chiffré */
+          return clair ? tampon : Acces.dechiffrerPdf(tampon).catch(function () { throw new Error('cle'); });
+        })
+        .then(function (octets) {
+          var url = URL.createObjectURL(new Blob([octets], { type: 'application/pdf' }));
+          telLien.href = url; telLien.download = nom; telLien.removeAttribute('aria-disabled');
+          ouvrirLien.href = url; ouvrirLien.removeAttribute('aria-disabled');
+          var tactile = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+          if (navigator.pdfViewerEnabled !== false && !tactile) {
+            zone.innerHTML = '';
+            var cadre = document.createElement('iframe');
+            cadre.title = titre; cadre.src = url;
+            zone.appendChild(cadre);
+          } else {
+            /* téléphone ou tablette : le PDF s'ouvre dans la visionneuse de l'appareil */
+            var b = document.createElement('div'); b.className = 'actions';
+            var o = document.createElement('a'); o.className = 'bouton principal'; o.href = url; o.textContent = '📖 Lire le cours';
+            var t = document.createElement('a'); t.className = 'bouton'; t.href = url; t.download = nom; t.textContent = '⬇ Télécharger';
+            b.appendChild(o); b.appendChild(t);
+            document.querySelector('.barre .actions').style.display = 'none';
+            message('Le cours est prêt', titre, b);
+          }
+        })
+        .catch(function (e) {
+          enCours = false;
+          if (e && e.message === 'cle') {
+            /* clé périmée (mot de passe changé) : on redemande le mot de passe */
+            Acces.verrouiller();
+            Acces.ecranVerrou(function (ecran) { document.documentElement.classList.remove('acces-verrou'); ecran.remove(); ouvrir(); });
+          } else {
+            message('Cours introuvable', 'Ce cours n’existe pas ou n’a pas pu être chargé. Vérifie ta connexion, puis recharge la page.');
+          }
+        });
+    }
+    window.addEventListener('acces-ouvert', function () { setTimeout(ouvrir, 0); });
+    ouvrir();
+  })();
+  </script>
+</body>
+</html>

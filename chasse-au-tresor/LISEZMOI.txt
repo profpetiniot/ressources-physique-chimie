@@ -1,0 +1,29 @@
+© 2026 Claude PETINIOT – Tous droits réservés
+
+LA CHASSE AU TRÉSOR DES SCIENCES – jeu d'évasion pour la 6e (matériaux, états de la matière, masse et volume)
+
+Contenu du dossier
+  index.html           accueil : création et choix de l'équipe
+  jeu.html             plateau de jeu (5 portes, cartes A à D, classement en direct)
+  resultat.html        page de victoire / page de félicitations
+  prof.html            espace enseignant (démarrer, suivre, réinitialiser)
+  test-connexion.html  test pas à pas de l'installation
+  database.rules.json  règles de sécurité à coller dans Firebase
+  css/ et js/          mise en page, images, énigmes et connexion
+  js/config.js         LE SEUL FICHIER À MODIFIER (mode et réglages Firebase)
+
+Pour mettre le jeu en ligne : suivre le « Guide d'installation » (document Word fourni séparément).
+Ne pas déposer le « Corrigé enseignant » dans le dépôt : il contient les solutions.
+Polices Fredoka et Lexend : licence SIL Open Font License (voir css/fonts).
+
+Limites à connaître
+  - Les pages du jeu et le fichier js/enigmes.js sont chiffrés dans le dépôt (voir outils/chiffrement.py) :
+    sans le mot de passe du site, les énoncés sont illisibles. Pour modifier les énigmes : déchiffrer js/enigmes.js
+    avec « python3 outils/chiffrement.py ouvrir », le modifier, puis relancer « chiffrer ».
+  - Codes des énigmes : une fois le jeu ouvert avec le mot de passe, un élève qui fouille le code de la page peut
+    retrouver un code (4 ou 5 chiffres) en quelques secondes. Le jeu ne doit pas être présenté comme infalsifiable :
+    c'est un jeu de classe, sans note ni enjeu.
+  - Règles Firebase : elles limitent les écritures, mais ne vérifient pas que le bon code a été trouvé.
+  - Données : un identifiant anonyme, le nom d'équipe et l'avancement sont enregistrés dans Firebase (Google,
+    base en Europe) le temps de la partie. Réinitialiser le jeu efface les équipes. Voir la page
+    « Mentions légales et confidentialité » du site (mentions-legales.html).

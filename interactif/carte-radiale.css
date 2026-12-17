@@ -1,0 +1,62 @@
+/* Cartes mentales : thème au centre, cartes autour, flèches courbes (SVG dessinées par carte-radiale.js).
+   Utilisé par toutes les pages interactif/*-carte-mentale-*.html.
+   © 2026 Claude PETINIOT – Tous droits réservés */
+
+.wrap.radiale{max-width:1180px}
+
+/* Boutons PDF / impression */
+.outils-carte{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 26px}
+.outils-carte .btn{display:inline-flex;align-items:center;gap:8px}
+.aide-pdf{max-width:680px;margin:-12px auto 26px;text-align:center;font-size:.92rem;color:var(--ink-soft);
+  background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.aide-pdf a{color:var(--sel-bd);font-weight:600}
+
+/* ---------- Écran : grille 3 x 3, le thème dans la case centrale ---------- */
+.carte-radiale{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-areas:"tl tc tr" "ml c mr" "bl bc br";gap:56px 64px;align-items:center;padding:10px 0 20px}
+.carte-radiale .mindmap-hub{grid-area:c;margin:0;justify-self:center;align-self:center;width:100%;max-width:260px;
+  padding:26px 22px;font-size:1.2rem;border-width:3px;border-radius:50%;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;flex-direction:column}
+.carte-radiale .branch{width:auto;z-index:2}
+.carte-radiale .branch::before{display:none}
+.carte-radiale svg.liens{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+svg.liens path.lien{fill:none;stroke-width:3;stroke-linecap:round}
+
+/* Place des cartes selon leur nombre (sens des aiguilles d'une montre, en partant d'en haut à gauche) */
+.n3 .p1{grid-area:tl}.n3 .p2{grid-area:tr}.n3 .p3{grid-area:bc}
+.n4 .p1{grid-area:tl}.n4 .p2{grid-area:tr}.n4 .p3{grid-area:br}.n4 .p4{grid-area:bl}
+.n5 .p1{grid-area:tl}.n5 .p2{grid-area:tr}.n5 .p3{grid-area:mr}.n5 .p4{grid-area:bc}.n5 .p5{grid-area:ml}
+.n6 .p1{grid-area:tl}.n6 .p2{grid-area:tr}.n6 .p3{grid-area:mr}.n6 .p4{grid-area:br}.n6 .p5{grid-area:bl}.n6 .p6{grid-area:ml}
+
+/* Téléphone et petite tablette : une colonne, tige à gauche */
+@media screen and (max-width:900px){
+  #carte{grid-template-columns:1fr;grid-template-areas:none;gap:22px;padding-left:34px}
+  #carte .mindmap-hub,#carte .branch{grid-area:auto!important}
+  #carte .mindmap-hub{max-width:210px;font-size:1.05rem;margin-left:-34px}
+}
+
+/* ---------- Version A4 paysage : copie de la carte, hors écran ; c'est elle qui s'imprime ---------- */
+#impression{position:absolute;left:-10000px;top:0;width:277mm;height:190mm;background:#fff;color:var(--ink);overflow:hidden;--fs:9pt}
+#impression .imp-titre{position:absolute;left:0;right:0;top:0;height:12mm;display:flex;align-items:baseline;justify-content:space-between;gap:8mm;
+  border-bottom:1.2pt solid #86d5d1;font-family:'Space Grotesk',sans-serif}
+#impression .imp-titre strong{font-size:16pt}
+#impression .imp-titre span{font-size:10pt;color:var(--muted);white-space:nowrap}
+#impression .imp-zone{position:absolute;left:0;top:15mm;width:277mm;height:168mm;display:flex;align-items:center}
+#impression .carte-radiale{width:100%;padding:0;gap:5mm 12mm}
+#impression .mindmap-hub{max-width:44mm;width:44mm;padding:3mm;font-size:calc(var(--fs) + 4pt);border-width:2.5pt;box-shadow:none}
+#impression .branch{box-shadow:none;border:1pt solid #d3e3e4;border-top:4pt solid var(--branch-c);padding-bottom:2.6mm}
+#impression .branch h3{font-size:calc(var(--fs) - .8pt);margin:2.4mm 3.2mm 1mm}
+#impression .branch h4{font-size:calc(var(--fs) + 1.2pt);margin:0 3.2mm 1.4mm}
+#impression .branch ul{font-size:var(--fs);padding:0 3.2mm 0 7mm;line-height:1.3}
+#impression .branch ul li{margin-bottom:.7mm}
+#impression .branch .note{font-size:calc(var(--fs) - .6pt);margin:1.4mm 3.2mm 0;padding:1.3mm 2.2mm}
+#impression svg.liens path.lien{stroke-width:2.2}
+#impression .imp-copy{position:absolute;right:0;bottom:0;font-size:8pt;color:var(--muted)}
+
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  html,body{background:#fff!important}
+  body>*{display:none!important}
+  body>#impression{display:block!important;position:relative;left:0}
+  #impression *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
