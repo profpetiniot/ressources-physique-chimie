@@ -376,23 +376,6 @@ if (!accesOuvert()) {
 
 /* ---------- 4. Quiz de l'accueil : voir quiz-accueil.js ---------- */
 
-/* ---------- 4 bis. En-tête compact au défilement ----------
-   En haut de page : grand logo du collège. Dès qu'on descend, l'en-tête rétrécit
-   (classe header-compact, styles dans style.css). Seuils différents pour éviter le clignotement. */
-(function () {
-  const entete = document.querySelector('.site-header');
-  if (!entete) return;
-  let compact = false, attente = false;
-  function maj() {
-    attente = false;
-    const y = window.scrollY || document.documentElement.scrollTop;
-    if (!compact && y > 60) { compact = true; entete.classList.add('header-compact'); }
-    else if (compact && y < 20) { compact = false; entete.classList.remove('header-compact'); }
-  }
-  window.addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(maj); } }, { passive: true });
-  maj();
-})();
-
 /* ---------- 5. Année du pied de page ---------- */
 const annee = document.getElementById('year');
 if (annee) annee.textContent = new Date().getFullYear();
