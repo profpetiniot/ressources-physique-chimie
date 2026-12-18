@@ -28,7 +28,9 @@
   .bouton.principal{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
   .bouton[aria-disabled="true"]{opacity:.45;pointer-events:none}
   main{flex:1;display:flex;min-height:0}
-  iframe{flex:1;width:100%;border:0;background:#525659}
+  .pages{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 10px 24px;background:#525659}
+  .pages canvas{display:block;max-width:100%;height:auto;background:#fff;box-shadow:0 4px 14px #0006}
+  .chargement{color:#e8edf1;font-size:14px;margin:auto}
   .message{margin:auto;max-width:440px;padding:28px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 15px 40px #193a4c14}
   .message h1{font:800 20px Manrope,sans-serif;margin:0 0 8px}
   .message p{color:var(--muted);font-size:14px;margin:0 0 16px}
@@ -52,6 +54,7 @@
   <p class="pied">© 2026 Claude PETINIOT – Tous droits réservés · <a href="mentions-legales.html">Mentions légales</a></p>
 
   <script src="ressources.js?v=8"></script>
+  <script src="vendor/pdfjs/pdf.min.js"></script>
   <script>
   (function () {
     'use strict';
@@ -98,22 +101,26 @@
         .then(function (octets) {
           var url = URL.createObjectURL(new Blob([octets], { type: 'application/pdf' }));
           telLien.href = url; telLien.download = nom; telLien.removeAttribute('aria-disabled');
-          ouvrirLien.href = url; ouvrirLien.removeAttribute('aria-disabled');
-          var tactile = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-          if (navigator.pdfViewerEnabled !== false && !tactile) {
-            zone.innerHTML = '';
-            var cadre = document.createElement('iframe');
-            cadre.title = titre; cadre.src = url;
-            zone.appendChild(cadre);
+          /* « Plein écran » : plein écran de la zone de lecture (API Fullscreen), masqué si l'appareil ne le permet pas */
+          var plein = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+          if (plein) {
+            ouvrirLien.removeAttribute('aria-disabled'); ouvrirLien.removeAttribute('target'); ouvrirLien.href = '#';
+            ouvrirLien.onclick = function (e) {
+              e.preventDefault();
+              var z = zone.querySelector('.pages') || zone;
+              (z.requestFullscreen || z.webkitRequestFullscreen).call(z);
+            };
           } else {
-            /* téléphone ou tablette : le PDF s'ouvre dans la visionneuse de l'appareil */
-            var b = document.createElement('div'); b.className = 'actions';
-            var o = document.createElement('a'); o.className = 'bouton principal'; o.href = url; o.textContent = '📖 Lire le cours';
-            var t = document.createElement('a'); t.className = 'bouton'; t.href = url; t.download = nom; t.textContent = '⬇ Télécharger';
-            b.appendChild(o); b.appendChild(t);
-            document.querySelector('.barre .actions').style.display = 'none';
-            message('Le cours est prêt', titre, b);
+            ouvrirLien.style.display = 'none';
           }
+          /* affichage page par page avec PDF.js (vendor/pdfjs) : ne dépend pas de la visionneuse PDF du navigateur,
+             qui refuse souvent d'afficher le cours (téléphones, tablettes, Chrome réglé pour télécharger les PDF) */
+          return afficher(new Uint8Array(octets)).catch(function () {
+            var b = document.createElement('div'); b.className = 'actions';
+            var t = document.createElement('a'); t.className = 'bouton principal'; t.href = url; t.download = nom; t.textContent = '⬇ Télécharger le cours';
+            b.appendChild(t);
+            message('Affichage impossible', 'Ce navigateur ne parvient pas à afficher le cours. Tu peux le télécharger pour le lire.', b);
+          });
         })
         .catch(function (e) {
           enCours = false;
@@ -126,6 +133,51 @@
           }
         });
     }
+    /* ---------- dessin des pages (PDF.js) ---------- */
+    var docPdf = null, largeurDessin = 0, rendu = 0;
+    function afficher(donnees) {
+      if (!window.pdfjsLib) return Promise.reject(new Error('pdfjs'));
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
+      return pdfjsLib.getDocument({ data: donnees, isEvalSupported: false, standardFontDataUrl: 'vendor/pdfjs/standard_fonts/' }).promise
+        .then(function (doc) { docPdf = doc; return dessiner(); });
+    }
+    function dessiner() {
+      var num = ++rendu;
+      zone.innerHTML = '';
+      var pages = document.createElement('div'); pages.className = 'pages';
+      pages.setAttribute('role', 'document'); pages.setAttribute('aria-label', titre);
+      zone.appendChild(pages);
+      largeurDessin = Math.min(pages.clientWidth - 20, 920);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var chaine = Promise.resolve();
+      for (var n = 1; n <= docPdf.numPages; n++) (function (n) {
+        chaine = chaine.then(function () {
+          if (num !== rendu) return;               /* un nouveau dessin a commencé (fenêtre redimensionnée) */
+          return docPdf.getPage(n).then(function (page) {
+            var v1 = page.getViewport({ scale: 1 });
+            var echelle = largeurDessin / v1.width;
+            var vue = page.getViewport({ scale: echelle * dpr });
+            var c = document.createElement('canvas');
+            c.width = Math.floor(vue.width); c.height = Math.floor(vue.height);
+            c.style.width = Math.floor(v1.width * echelle) + 'px';
+            c.setAttribute('aria-label', 'Page ' + n + ' sur ' + docPdf.numPages);
+            pages.appendChild(c);
+            return page.render({ canvasContext: c.getContext('2d'), viewport: vue }).promise;
+          });
+        });
+      })(n);
+      return chaine;
+    }
+    var minuterie;
+    window.addEventListener('resize', function () {
+      if (!docPdf) return;
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () {
+        var l = Math.min(zone.clientWidth - 20, 920);
+        if (Math.abs(l - largeurDessin) > 40) dessiner();
+      }, 300);
+    });
+
     window.addEventListener('acces-ouvert', function () { setTimeout(ouvrir, 0); });
     ouvrir();
   })();

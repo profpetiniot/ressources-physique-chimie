@@ -36,6 +36,7 @@ chargent `acces.js` dans le `<head>` avec `data-protege` : écran du mot de pass
 - **Ne jamais publier une page réservée ni un cours PDF en clair.** Avant chaque commit : `python3 outils/chiffrement.py etat` doit indiquer 0 fichier en clair.
 - **Cours PDF** : un PDF chiffré garde son nom (`pdf/X.pdf`) mais n'est plus un PDF lisible. Le site l'ouvre avec `lire.html?f=X.pdf`
   (les cartes de `ressources.js` gardent `pdf: "pdf/X.pdf"` : `script.js` fait le lien vers `lire.html`).
+  `lire.html` dessine les pages avec **PDF.js** (`vendor/pdfjs/`, Mozilla, licence Apache 2.0, hébergé dans le dépôt : ne jamais le charger depuis un CDN), et non avec la visionneuse PDF du navigateur, qui refuse souvent d'afficher le cours (téléphones, tablettes, Chrome réglé pour télécharger les PDF).
   Ajouter ou remplacer un cours : déposer le PDF en clair, `python3 outils/copyright.py`, `python3 outils/alleger_pdf.py pdf/X.pdf`,
   puis `python3 outils/chiffrement.py chiffrer`. Modifier un cours existant : `python3 outils/chiffrement.py ouvrir pdf/X.pdf` d'abord.
 - Modifier une page réservée : `python3 outils/chiffrement.py ouvrir FICHIER` (déchiffre sur place), modifier,
