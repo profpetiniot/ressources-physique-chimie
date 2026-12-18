@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="author" content="Claude PETINIOT">
 <meta name="copyright" content="© 2026 Claude PETINIOT – Tous droits réservés">
-<title>Cours – Physique-Chimie</title>
+<title>Cours – Le labo CP·PC</title>
 <!-- Lecture d'un cours PDF : pdf/X.pdf est chiffré (outils/chiffrement.py) ; cette page le déchiffre
      dans le navigateur avec la clé issue du mot de passe (acces.js), puis l'affiche. Aucun contenu ici. -->
 <script src="acces.js?v=2" data-protege></script>
@@ -41,7 +41,7 @@
 </head>
 <body>
   <header class="barre">
-    <a class="marque" href="index.html" title="Retour à l'accueil"><span aria-hidden="true">⚛</span>PHYSIQUE-CHIMIE</a>
+    <a class="marque" href="index.html" title="Retour à l'accueil"><span aria-hidden="true">⚛</span>LE LABO CP·PC</a>
     <h1 class="titre" id="titre"><small id="soustitre">COURS</small>Ouverture du cours…</h1>
     <div class="actions">
       <a class="bouton" id="ouvrir" href="#" target="_blank" rel="noopener" aria-disabled="true">↗ Plein écran</a>
@@ -85,7 +85,7 @@
     var titre = infos ? (infos.code ? infos.code + ' – ' : '') + infos.titre : nom.replace(/\.pdf$/, '');
     document.getElementById('titre').lastChild.textContent = titre;
     document.getElementById('soustitre').textContent = infos ? 'COURS · ' + infos.niveau.toUpperCase() : 'COURS';
-    document.title = titre + ' – Physique-Chimie';
+    document.title = titre + ' – Le labo CP·PC';
 
     var enCours = false;
     function ouvrir() {

@@ -388,3 +388,4 @@ body[data-niveau] .parts-pill:hover{background:var(--cn);border-color:var(--cn);
 @media(max-width:400px){.site-titre{font-size:15px;white-space:normal;line-height:1.05}}
 @media(min-width:1000px){.classes-btn .lib2 br{display:none}}
 @media(min-width:1000px) and (max-width:1279px){.main-nav{gap:16px}}
+.footer-brand small{white-space:nowrap}
