@@ -211,6 +211,16 @@ def planche():
             '<circle cx="40" cy="-6" r="4.5" fill="#fff"/>'
             + "".join(f'<path d="M-36,{y} Q-4,{y-4} 28,{y+2}" stroke="#8a5226" stroke-width="1" opacity=".45" fill="none"/>' for y in (-28, -18, -8, 2, 12, 22)))
 
+def meuble():
+    tiroirs = "".join(
+        f'<rect x="-34" y="{-30+i*20}" width="68" height="16" rx="2" fill="url(#bois)" stroke="#7a4a20" stroke-width="1.2"/>'
+        f'<rect x="-6" y="{-24+i*20}" width="12" height="4" rx="2" fill="#5b3317"/>'
+        f'<path d="M-30,{-24+i*20} Q-6,{-27+i*20} 30,{-23+i*20}" stroke="#8a5226" stroke-width=".8" opacity=".5" fill="none"/>' for i in range(3))
+    return ('<path d="M-42,-40 L42,-40 L46,-34 L-46,-34 Z" fill="#a9682f"/>'
+            '<rect x="-40" y="-34" width="80" height="64" rx="2" fill="#9c5f2a"/>' + tiroirs +
+            '<path d="M-36,30 L-38,46 L-30,46 L-28,30 Z M36,30 L38,46 L30,46 L28,30 Z" fill="#7a4a20"/>'
+            '<rect x="-40" y="28" width="80" height="4" fill="#7a4a20"/>')
+
 # ------------------------------------------------------------------ MÉTALLIQUES
 def canette():
     return ('<path d="M-20,-36 L20,-36 L22,-30 L22,34 L18,40 L-18,40 L-22,34 L-22,-30 Z" fill="url(#metal)"/>'
@@ -369,6 +379,10 @@ FAMILLES = {
     "ceramique": [verre_pied, verre_eau, bouteille_verre, pot_fleurs, tasse, assiette, brique, theiere, carreau, amphore, bol, bocal, carafe],
 }
 
+# Retouches demandées (appliquées après le tirage : la place des autres objets ne bouge pas)
+REMPLACEMENTS = {"carreau": ("organique", meuble)}           # le carreau de faïence devient un meuble en bois
+REGLAGES = {"chaussure": (-8, 0, 0.92), "boite_alimentaire": (16, 4, 0.92), "carreau": (-8, 0, 1)}   # (décalage x, décalage y, facteur d'échelle)
+
 def generer(graine=7):
     rnd = random.Random(graine)
     objets = [(fam, f) for fam, l in FAMILLES.items() for f in l]
@@ -406,6 +420,10 @@ def generer(graine=7):
         y = 58 + (H - 116) / len(rangs) * (r + 0.5) + rnd.uniform(-10, 10)
         s = rnd.uniform(1.22, 1.38)
         a = rnd.uniform(-20, 20)
+        dx, dy, k = REGLAGES.get(f.__name__, (0, 0, 1))
+        x += dx; y += dy; s *= k
+        if f.__name__ in REMPLACEMENTS:
+            fam, f = REMPLACEMENTS[f.__name__]
         corps.append(f'<g transform="translate({x:.1f},{y:.1f}) rotate({a:.1f}) scale({s:.2f})" filter="url(#ombre)"><!-- {fam} : {f.__name__} -->{f()}</g>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
             'aria-label="Une cinquantaine d\'objets du quotidien en désordre, faits de matières plastiques, de matériaux organiques, de métaux et de céramiques ou matériaux minéraux">\n'
@@ -416,4 +434,4 @@ if __name__ == "__main__":
     svg, objets = generer(int(sys.argv[2]) if len(sys.argv) > 2 else 7)
     open(sys.argv[1], "w", encoding="utf-8").write(svg)
     from collections import Counter
-    print(len(objets), Counter(f for f, _ in objets))
+    print(len(objets), Counter(REMPLACEMENTS.get(o.__name__, (f,))[0] for f, o in objets))
