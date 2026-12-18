@@ -392,9 +392,17 @@ body[data-niveau] .parts-pill:hover{background:var(--cn);border-color:var(--cn);
 /* ---- Sous-titre « Claude Pétiniot – Physique-Chimie » sous « Le labo CP·PC » ---- */
 .site-titre a{display:flex;flex-direction:column;align-items:center;gap:4px}
 .site-titre .titre-nom,.site-titre .titre-sous{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
-.site-titre .titre-nom span,.site-titre .titre-sous span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.site-titre .titre-nom span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .site-titre .titre-sous{font:700 13px/1 Manrope,sans-serif;letter-spacing:.02em;color:var(--ink)}
 @media(max-width:999px){.site-titre .titre-sous{font-size:11px}}
 @media(max-width:560px){.site-titre a{gap:2px}.site-titre .titre-sous{font-size:9px;letter-spacing:0}}
 @media(max-width:560px){.site-titre{min-width:0}.site-titre .titre-sous{white-space:normal;text-align:center;line-height:1.15}}
 @media(max-width:400px){.site-titre .titre-sous{font-size:8.5px}}
+/* Sous-titre : chaque mot prend la couleur du dégradé au centre de sa lettre dans « CP·PC »
+   (Claude = 1er C, Pétiniot = 1er P, Physique = 2e P, Chimie = 2e C) */
+.site-titre .titre-sous span{background:none;-webkit-background-clip:border-box;background-clip:border-box}
+.site-titre .titre-sous .c1{color:#117c8f}.site-titre .titre-sous .p1{color:#1f75b7}
+.site-titre .titre-sous .p2{color:#3a66d6}.site-titre .titre-sous .c2{color:#5a54d6}
+/* Bandeau non fixe : il défile avec la page (20/12/2026) */
+.site-header{position:relative}
+html{scroll-padding-top:16px}.legal-bloc{scroll-margin-top:16px}
