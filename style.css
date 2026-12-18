@@ -370,3 +370,21 @@ body[data-niveau] .parts-pill:hover{background:var(--cn);border-color:var(--cn);
 @media(min-width:1000px) and (max-width:1279px){.main-nav{gap:12px}.classes-btn{font-size:12.5px}.acces-btn{padding:6px 11px;font-size:11.5px}}
 @media(min-width:1100px){.classes-btn .lib2 br{display:none}}
 @media(min-width:1280px){.main-nav{gap:26px}}
+/* ---- Titre « Le labo CP·PC » (20/12/2026) ----
+   Dès 1000 px : bandeau sur deux étages — en haut le bloc Physique-Chimie (inchangé) et le titre au centre,
+   en bas les 6 boutons centrés. En dessous de 1000 px : le titre entre le bloc et le bouton ☰. */
+.site-titre{margin:0;font:800 30px/1 Manrope,sans-serif;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.site-titre a{color:inherit;text-decoration:none}
+.site-titre span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(min-width:1000px){
+  .site-header,.site-header.header-compact{height:auto;flex-wrap:wrap;padding-top:17px;padding-bottom:0;row-gap:0}
+  .site-titre{position:absolute;left:50%;top:17px;height:56px;display:flex;align-items:center;transform:translateX(-50%)}
+  .header-left{height:56px}
+  .main-nav{order:3;width:100%;justify-content:center;border-top:1px solid #e3ebf0;margin-top:10px;padding:9px 0 11px}
+  html{scroll-padding-top:150px}.legal-bloc{scroll-margin-top:150px}
+}
+@media(max-width:999px){.site-titre{flex:1;text-align:center;font-size:22px;padding:0 8px}}
+@media(max-width:560px){.site-titre{font-size:17px;padding:0 6px}}
+@media(max-width:400px){.site-titre{font-size:15px;white-space:normal;line-height:1.05}}
+@media(min-width:1000px){.classes-btn .lib2 br{display:none}}
+@media(min-width:1000px) and (max-width:1279px){.main-nav{gap:16px}}
