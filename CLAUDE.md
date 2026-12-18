@@ -48,7 +48,9 @@ chargent `acces.js` dans le `<head>` avec `data-protege` : écran du mot de pass
 
 - `ressources.js` : la liste des cartes (seul fichier à modifier pour ajouter un chapitre). Champ `partie` pour la 6e, la 4e et la 3e (liste des parties : constante `PARTIES` dans `script.js`).
 - `classe-6e.html`, `classe-4e.html`, `classe-3e.html` : pages de niveau (cartes générées par `script.js`).
-- `escape-games.html`, `simulations.html`, `animations.html` : pages « Pour aller plus loin » ouvertes depuis les trois cadres de l'accueil ; leurs colonnes 6ème / 4ème / 3ème sont générées par `script.js` à partir de `ressources.js` (liens `escape`, `simulation`, `animation`). Rien à modifier à la main.
+- Accueil, section « Méthodes » (`id="methodes"`, fond bleu foncé, à la place de l'ancienne section « Pour aller plus loin ») : 4 cartes écrites à la main dans `index.html` — Outils mathématiques (M1, M6, M7), Unités (M2), Graphique (M3, M4, M6), Raisonnement scientifique (M5). Une nouvelle méthode s'ajoute dans la bonne carte et dans le menu « Méthodes » des 8 pages.
+- Bandeau des 8 pages : menus déroulants « Escape games », « Simulations interactives » et « Animations » (`<ul class="classes-menu" data-rubrique="…">`), remplis par `script.js` à partir de `ressources.js` (liens `escape`, `simulation`, `animation`), classés par niveau. Rien à modifier à la main. En dessous de 1280 px de large, les menus passent dans le bouton ☰.
+  Les pages `escape-games.html`, `simulations.html`, `animations.html` existent encore (colonnes par niveau générées par `script.js`) mais ne sont plus liées depuis l'accueil.
 - Quiz de l'accueil (section `id="quiz"`, accès libre) : questions dans `quiz-accueil-questions.js` (bonne réponse toujours en premier, chaque mauvaise réponse avec sa phrase de remédiation), moteur dans `quiz-accueil.js`. Après l'ajout d'un chapitre, y ajouter ses questions et augmenter le `?v=` dans `index.html`. Ne rien y mettre qui relève d'une page réservée.
 - Cartes mentales (`interactif/*-carte-mentale-*.html`) : format commun, thème au centre et 3 à 6 cartes autour (`<div class="carte-radiale nN" id="carte">`, cartes `branch p1`…`pN`), flèches courbes et version A4 paysage dessinées par `interactif/carte-radiale.js`, styles dans `interactif/carte-radiale.css`. Chaque page contient son PDF A4 en base64 (`PDF_CARTE`, dans la page chiffrée : jamais de PDF de carte en clair dans le dépôt). Si le texte d'une carte change, régénérer ce PDF (impression A4 de la page) ; le bouton « Imprimer » suit automatiquement.
 - `pdf/` : les cours ; `interactif/` : cartes mentales, activités, quiz, exercices, animations, simulations.
@@ -62,7 +64,7 @@ chargent `acces.js` dans le `<head>` avec `data-protege` : écran du mot de pass
 
 ## Escape games
 
-Les escape games apparaissent automatiquement dans la page `escape-games.html` (ouverte depuis le cadre « Escape game » de l'accueil, section `id="explorer"`) à partir des cartes de type `escape` intitulées « Escape Game de fin de séquence » (`ressources.js`) : partie Chimie en 6e, partie Électricité en 4e et en 3e. Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
+Les escape games apparaissent automatiquement dans le menu « Escape games » du bandeau (et dans `escape-games.html`) à partir des cartes de type `escape` intitulées « Escape Game de fin de séquence » (`ressources.js`) : partie Chimie en 6e, partie Électricité en 4e et en 3e. Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
 
 - **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
 - **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.

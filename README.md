@@ -48,7 +48,7 @@ Les fiches de la section « Méthodes » de l'accueil sont dans `methodes/` (`me
 
 ## Escape games
 
-Deux jeux d'évasion en équipe, liés depuis l'encadré « Escape game » de l'accueil (section `id="explorer"` de `index.html`) et depuis une carte « Escape Game de fin de séquence » (partie Chimie en 6e, partie Électricité en 4e ; cartes de type `"escape"` dans `ressources.js`, non comptées comme chapitres) :
+Deux jeux d'évasion en équipe, liés depuis le menu « Escape games » du bandeau et depuis une carte « Escape Game de fin de séquence » (partie Chimie en 6e, partie Électricité en 4e ; cartes de type `"escape"` dans `ressources.js`, non comptées comme chapitres) :
 
 - `chasse-au-tresor/` : « La chasse au trésor des sciences » (6e) ;
 - `blackout-lumen-city/` : « Blackout sur Lumen City » (4e, électricité, chapitres E1 à E4).

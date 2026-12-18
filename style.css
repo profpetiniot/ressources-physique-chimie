@@ -330,3 +330,35 @@ body[data-niveau] .parts-pill:hover{background:var(--cn);border-color:var(--cn);
 .site-header.header-compact{height:70px;margin-bottom:24px}.header-compact .main-nav{top:70px}
 .header-compact .college-brand img{height:42px}.header-compact .college-brand span{font-size:7.5px}}
 @media(prefers-reduced-motion:reduce){.site-header,.college-brand img,.college-brand span{transition:none}}
+/* ---- Section « Méthodes » de l'accueil (fond bleu foncé, 4 cartes thématiques) ---- */
+.methodes-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.methode-carte{background:#fff;color:var(--ink);border-radius:12px;padding:22px 18px 18px;border-top:4px solid #22b8b0;box-shadow:0 14px 30px #0000003d;display:flex;flex-direction:column}
+.methode-unites{border-top-color:#2a6fd6}.methode-graphique{border-top-color:#e85a37}.methode-raisonnement{border-top-color:#8a5cd6}
+.methode-symbole{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:800;background:#e7f8f4;color:#0f9a96}
+.methode-unites .methode-symbole{background:#e8f1ff;color:#2a6fd6}.methode-graphique .methode-symbole{background:#ffeee8;color:#e85a37}.methode-raisonnement .methode-symbole{background:#f1ebff;color:#7a4fc8}
+.methode-carte h3{font:800 18px Manrope,sans-serif;margin:14px 0 10px;letter-spacing:-.01em}
+.methode-liste{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.methode-liste a{display:flex;align-items:flex-start;gap:10px;padding:8px;border-radius:8px;font-size:13.5px;line-height:1.35;color:var(--ink);transition:background .2s}
+.methode-liste a:hover{background:#eef5ff;color:#2a6fd6}
+.methode-code{flex:none;display:inline-grid;place-items:center;min-width:32px;height:24px;border-radius:6px;background:var(--grad);color:#fff;font-size:11px;font-weight:800}
+.methode-liste a.lien-verrou::after{content:"🔒";margin-left:auto;padding-left:6px;font-size:12px}
+@media(max-width:1000px){.methodes-grille{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.methodes-grille{grid-template-columns:1fr}}
+/* ---- Menus « Escape games », « Simulations interactives », « Animations » ---- */
+.rubrique-menu{min-width:340px;max-height:min(70vh,520px);overflow-y:auto}
+.rubrique-menu li.rubrique-niveau{display:flex;align-items:center;gap:8px;padding:8px 10px 2px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6a7c8c}
+.rubrique-menu li.rubrique-niveau:not(:first-child){border-top:1px solid #e6edf2;margin-top:4px;padding-top:10px}
+.rubrique-code{flex:none;display:inline-grid;place-items:center;min-width:30px;height:22px;border-radius:6px;background:#eef3f7;color:#3a5266;font-size:11px;font-weight:800}
+.rubrique-vide{padding:10px;font-size:13px;color:#6a7c8c}
+/* ---- Bandeau : 6 menus. Libellé sur deux lignes, espaces réduits ; menu ☰ en dessous de 1280 px ---- */
+.main-nav{gap:18px}
+.classes-btn .lib2{display:inline-block;text-align:left;line-height:1.15}
+@media(max-width:1279px){
+  .menu-toggle{display:block}
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:15px 5% 22px;flex-direction:column;align-items:flex-start;gap:15px;box-shadow:0 14px 30px #13304524;max-height:calc(100vh - 90px);overflow-y:auto}
+  .main-nav.open{display:flex}
+  .classes-nav{flex-direction:column;align-items:flex-start;align-self:stretch}
+  .classes-menu{position:static;transform:none;width:100%;margin-top:8px;box-shadow:none;max-height:none}
+  .classes-menu::before{display:none}
+  .classes-btn .lib2 br{display:none}
+}

@@ -73,6 +73,51 @@ document.addEventListener('click', e => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }, true);
 
+/* ---------- 1 ter (a). Escape games, simulations et animations (construits à partir de ressources.js) ---------- */
+const RUBRIQUES = {
+  escape:     { prefixe: /^Lancer\s+/i,                  un: 'escape game', plusieurs: 'escape games' },
+  simulation: { prefixe: /^Simulation\s*:\s*/i,          un: 'simulation',  plusieurs: 'simulations' },
+  animation:  { prefixe: /^Animation\s*:\s*/i,           un: 'animation',   plusieurs: 'animations' }
+};
+const NIVEAUX = [['6e', '6ème'], ['4e', '4ème'], ['3e', '3ème']];
+function collecter(type) {
+  if (typeof RESSOURCES === 'undefined' || !RUBRIQUES[type]) return [];
+  const items = [];
+  RESSOURCES.forEach(r => {
+    const v = r.liens && r.liens[type];
+    if (!v) return;
+    /* une adresse seule : on affiche le titre du chapitre ; une liste : le texte de chaque bouton */
+    const liste = Array.isArray(v) ? v.map(l => ({ nom: (l.texte || r.titre).replace(RUBRIQUES[type].prefixe, ''), url: l.url }))
+                                   : [{ nom: r.titre, url: v }];
+    liste.forEach(l => items.push({ niveau: r.niveau, code: r.code, chapitre: r.titre, nom: l.nom.charAt(0).toUpperCase() + l.nom.slice(1), url: l.url }));
+  });
+  return items;
+}
+function nombre(n, type) { return n + ' ' + (n > 1 ? RUBRIQUES[type].plusieurs : RUBRIQUES[type].un); }
+
+/* menus déroulants « Escape games », « Simulations interactives », « Animations » du bandeau, classés par niveau */
+document.querySelectorAll('.classes-menu[data-rubrique]').forEach(menu => {
+  const items = collecter(menu.dataset.rubrique);
+  if (!items.length) { menu.appendChild(el('li', 'rubrique-vide', 'Bientôt disponible')); return; }
+  NIVEAUX.forEach(([niv, nom]) => {
+    const du = items.filter(it => it.niveau === niv);
+    if (!du.length) return;
+    const t = el('li', 'rubrique-niveau');
+    t.appendChild(el('span', 'classes-badge classes-badge-' + niv, niv));
+    t.appendChild(document.createTextNode(nom));
+    menu.appendChild(t);
+    du.forEach(it => {
+      const li = el('li');
+      const a = el('a');
+      a.href = it.url;
+      if (it.code) a.appendChild(el('span', 'rubrique-code', it.code));
+      a.appendChild(el('span', 'rubrique-nom', it.nom));
+      li.appendChild(a);
+      menu.appendChild(li);
+    });
+  });
+});
+
 /* ---------- 1 ter. Menus déroulants de la barre de navigation (« Les classes », « Méthodes ») ---------- */
 const MENUS = [...document.querySelectorAll('.classes-nav')].map(nav => {
   const btn = nav.querySelector('.classes-btn');
@@ -277,26 +322,6 @@ document.querySelectorAll('.class-card').forEach(card => {
 /* « Pour aller plus loin » : escape games, simulations et animations, construits à partir de ressources.js.
    - accueil : nombre de ressources sur chaque cadre (le cadre ouvre la page de la rubrique) ;
    - escape-games.html, simulations.html, animations.html : trois colonnes 6ème / 4ème / 3ème. */
-const RUBRIQUES = {
-  escape:     { prefixe: /^Lancer\s+/i,                  un: 'escape game', plusieurs: 'escape games' },
-  simulation: { prefixe: /^Simulation\s*:\s*/i,          un: 'simulation',  plusieurs: 'simulations' },
-  animation:  { prefixe: /^Animation\s*:\s*/i,           un: 'animation',   plusieurs: 'animations' }
-};
-const NIVEAUX = [['6e', '6ème'], ['4e', '4ème'], ['3e', '3ème']];
-function collecter(type) {
-  if (!ressourcesOk || !RUBRIQUES[type]) return [];
-  const items = [];
-  RESSOURCES.forEach(r => {
-    const v = r.liens && r.liens[type];
-    if (!v) return;
-    /* une adresse seule : on affiche le titre du chapitre ; une liste : le texte de chaque bouton */
-    const liste = Array.isArray(v) ? v.map(l => ({ nom: (l.texte || r.titre).replace(RUBRIQUES[type].prefixe, ''), url: l.url }))
-                                   : [{ nom: r.titre, url: v }];
-    liste.forEach(l => items.push({ niveau: r.niveau, code: r.code, chapitre: r.titre, nom: l.nom.charAt(0).toUpperCase() + l.nom.slice(1), url: l.url }));
-  });
-  return items;
-}
-function nombre(n, type) { return n + ' ' + (n > 1 ? RUBRIQUES[type].plusieurs : RUBRIQUES[type].un); }
 
 document.querySelectorAll('.explore-more[data-compte]').forEach(s => {
   const n = collecter(s.dataset.compte).length;
