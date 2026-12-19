@@ -406,3 +406,13 @@ body[data-niveau] .parts-pill:hover{background:var(--cn);border-color:var(--cn);
 /* Bandeau non fixe : il défile avec la page (20/12/2026) */
 .site-header{position:relative}
 html{scroll-padding-top:16px}.legal-bloc{scroll-margin-top:16px}
+/* ---- Titre agrandi (19/12/2026) : +50 % sur ordinateur, plus modéré sur tablette et téléphone ---- */
+@media(min-width:1000px){
+  .site-titre{font-size:45px;top:9px;height:80px}
+  .site-titre .titre-sous{font-size:19.5px}
+  .site-titre a{gap:6px}
+  .main-nav{margin-top:24px}
+}
+@media(min-width:561px) and (max-width:999px){.site-titre{font-size:27px}.site-titre .titre-sous{font-size:13px}}
+@media(max-width:560px){.site-titre{font-size:18.5px}.site-titre .titre-sous{font-size:9.5px}}
+@media(max-width:400px){.site-titre{font-size:16px}.site-titre .titre-sous{font-size:9px}}
