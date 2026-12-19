@@ -69,7 +69,7 @@ Les escape games apparaissent automatiquement dans le menu « Escape games » du
 - **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
 - **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.
   Il utilise le même projet Firebase que la chasse au trésor, avec ses données sous la clé `blackout/`.
-  Image `blackout-lumen-city/img/lumen-city-jour.jpg` : libre de droits, fournie par l'enseignant.
+  Image `blackout-lumen-city/img/lumen-city-jour.jpg` : créée avec Claude (précision de l'enseignant).
 - **« Mission Néovia 2050 : objectif zéro carbone » (3e, chapitres En1, C1, C2, E1, E3 — pas E2, volontairement)** : dossier `mission-neovia/`. Seul `mission-neovia/js/config.js` se règle.
   Même projet Firebase, données sous la clé `neovia/`. Photos libres de droits fournies par l'enseignant dans `mission-neovia/img/`.
 - Règles Firebase : `mission-neovia/database.rules.json` est le fichier **fusionné** (règles de la chasse au trésor et du blackout à l'identique + celles de Néovia). C'est lui qu'il faut publier dans Firebase ; ne plus republier `chasse-au-tresor/database.rules.json` ni `blackout-lumen-city/database.rules.json`, qui effaceraient les règles des autres jeux.
