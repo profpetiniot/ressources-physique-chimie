@@ -128,7 +128,7 @@
      Le script de comptage est hébergé sur le site (goatcounter.js, licence ISC).
      Pour ne pas compter ses propres visites : ouvrir une page du site en ajoutant
      #toggle-goatcounter à la fin de l'adresse (une fois par navigateur). */
-  var GOATCOUNTER = '';
+  var GOATCOUNTER = 'labocppc';
   function compterVisite() {
     if (!GOATCOUNTER || document.querySelector('script[data-goatcounter]')) return;
     var s = document.createElement('script');
