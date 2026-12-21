@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 860" width="1460" height="860" role="img" aria-label="1 L = 1 dm³ = 1000 cm³">
+<metadata>© 2026 Claude PETINIOT – Tous droits réservés</metadata>
+<defs>
+<linearGradient id="wF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f5" stop-opacity=".55"/><stop offset="1" stop-color="#2a7fd0" stop-opacity=".7"/></linearGradient>
+<linearGradient id="wS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa8e6" stop-opacity=".55"/><stop offset="1" stop-color="#1d63ad" stop-opacity=".75"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#132f45"/></marker>
+<marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e0301f"/></marker>
+</defs>
+<rect width="1460" height="860" fill="#ffffff"/>
+<path d="M290,170 L590,170 L590,470 L290,470 Z" fill="none" stroke="#132f45" stroke-width="1.5" stroke-dasharray="6 5" opacity=".5"/>
+<path d="M170,550 L290,470" stroke="#132f45" stroke-width="1.5" stroke-dasharray="6 5" opacity=".5"/>
+<path d="M470,250 L590,170 L590,470 L470,550 Z" fill="url(#wS)"/>
+<path d="M170,250 L290,170 L590,170 L470,250 Z" fill="#a9dbfb" fill-opacity=".85"/>
+<rect x="170" y="250" width="300" height="300" fill="url(#wF)"/>
+<path d="M200,290 q20,-6 40,0 t40,0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<path d="M200,304 q20,-6 40,0 t40,0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<path d="M200,318 q20,-6 40,0 t40,0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<path d="M170,250 L470,250 L470,550 L170,550 Z M170,250 L290,170 L590,170 L470,250 M590,170 L590,470 L470,550" fill="none" stroke="#132f45" stroke-width="3" stroke-linejoin="round"/>
+<text x="320.0" y="394.0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="56" font-weight="800" fill="#0d3566" text-anchor="middle" >1 dm³</text>
+<text x="320.0" y="446.0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="40" font-weight="800" fill="#0d3566" text-anchor="middle" >= 1 L</text>
+<line x1="170" y1="580" x2="470" y2="580" stroke="#132f45" stroke-width="2.2" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="320.0" y="614" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="middle" >1 dm = 10 cm</text>
+<line x1="142" y1="250" x2="142" y2="550" stroke="#132f45" stroke-width="2.2" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="0" y="0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="middle" ></text>
+<text x="128" y="400.0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="middle" transform="rotate(-90 128 400.0)">1 dm</text>
+<line x1="486" y1="564" x2="606" y2="484" stroke="#132f45" stroke-width="2.2" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="570.0" y="550.0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="start" >1 dm</text>
+<text x="380.0" y="130" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#132f45" text-anchor="middle" >Cube de 1 dm d’arête</text>
+<rect x="690" y="372.0" width="80" height="16" rx="4" fill="#132f45"/><rect x="690" y="412.0" width="80" height="16" rx="4" fill="#132f45"/>
+<path d="M900,250 L1020,170 L1320,170 L1200,250 Z" fill="#eaf3fb"/>
+<path d="M1200,250 L1320,170 L1320,470 L1200,550 Z" fill="#cfe0f0"/>
+<rect x="900" y="250" width="300" height="300" fill="#f7fbff"/>
+<path d="M900.0,250 L900.0,550 M900,250.0 L1200,250.0 M900.0,250 L1020.0,170 M900.0,250.0 L1200.0,250.0 M1200,250.0 L1320,170.0 M1200.0,250.0 L1200.0,550.0 M930.0,250 L930.0,550 M900,280.0 L1200,280.0 M930.0,250 L1050.0,170 M912.0,242.0 L1212.0,242.0 M1200,280.0 L1320,200.0 M1212.0,242.0 L1212.0,542.0 M960.0,250 L960.0,550 M900,310.0 L1200,310.0 M960.0,250 L1080.0,170 M924.0,234.0 L1224.0,234.0 M1200,310.0 L1320,230.0 M1224.0,234.0 L1224.0,534.0 M990.0,250 L990.0,550 M900,340.0 L1200,340.0 M990.0,250 L1110.0,170 M936.0,226.0 L1236.0,226.0 M1200,340.0 L1320,260.0 M1236.0,226.0 L1236.0,526.0 M1020.0,250 L1020.0,550 M900,370.0 L1200,370.0 M1020.0,250 L1140.0,170 M948.0,218.0 L1248.0,218.0 M1200,370.0 L1320,290.0 M1248.0,218.0 L1248.0,518.0 M1050.0,250 L1050.0,550 M900,400.0 L1200,400.0 M1050.0,250 L1170.0,170 M960.0,210.0 L1260.0,210.0 M1200,400.0 L1320,320.0 M1260.0,210.0 L1260.0,510.0 M1080.0,250 L1080.0,550 M900,430.0 L1200,430.0 M1080.0,250 L1200.0,170 M972.0,202.0 L1272.0,202.0 M1200,430.0 L1320,350.0 M1272.0,202.0 L1272.0,502.0 M1110.0,250 L1110.0,550 M900,460.0 L1200,460.0 M1110.0,250 L1230.0,170 M984.0,194.0 L1284.0,194.0 M1200,460.0 L1320,380.0 M1284.0,194.0 L1284.0,494.0 M1140.0,250 L1140.0,550 M900,490.0 L1200,490.0 M1140.0,250 L1260.0,170 M996.0,186.0 L1296.0,186.0 M1200,490.0 L1320,410.0 M1296.0,186.0 L1296.0,486.0 M1170.0,250 L1170.0,550 M900,520.0 L1200,520.0 M1170.0,250 L1290.0,170 M1008.0,178.0 L1308.0,178.0 M1200,520.0 L1320,440.0 M1308.0,178.0 L1308.0,478.0 M1200.0,250 L1200.0,550 M900,550.0 L1200,550.0 M1200.0,250 L1320.0,170 M1020.0,170.0 L1320.0,170.0 M1200,550.0 L1320,470.0 M1320.0,170.0 L1320.0,470.0" stroke="#56718a" stroke-width="1.1" fill="none"/>
+<rect x="1170.0" y="250" width="30.0" height="30.0" fill="#e0301f" stroke="#7a1209" stroke-width="1.2"/>
+<path d="M1170.0,250 L1182.0,242.0 L1212.0,242.0 L1200.0,250 Z" fill="#ff7a6b" stroke="#7a1209" stroke-width="1.2"/>
+<path d="M1200.0,250 L1212.0,242.0 L1212.0,272.0 L1200.0,280.0 Z" fill="#b3200f" stroke="#7a1209" stroke-width="1.2"/>
+<path d="M900,250 L1200,250 L1200,550 L900,550 Z M900,250 L1020,170 L1320,170 L1200,250 M1320,170 L1320,470 L1200,550" fill="none" stroke="#132f45" stroke-width="3" stroke-linejoin="round"/>
+<text x="1210" y="96" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#e0301f" text-anchor="middle" >1 petit cube de 1 cm d’arête</text>
+<text x="1210" y="128" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#e0301f" text-anchor="middle" >= 1 cm³</text>
+<path d="M1060,126 Q1175.0,136 1189.0,238" fill="none" stroke="#e0301f" stroke-width="3.5" marker-end="url(#arR)"/>
+<line x1="900" y1="580" x2="1200" y2="580" stroke="#132f45" stroke-width="2.2" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="1050.0" y="614" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="middle" >10 cubes = 10 cm</text>
+<line x1="872" y1="250" x2="872" y2="550" stroke="#132f45" stroke-width="2.2" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="0" y="0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="middle" ></text>
+<text x="858" y="400.0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="middle" transform="rotate(-90 858 400.0)">10 cubes = 10 cm</text>
+<line x1="1216" y1="564" x2="1336" y2="484" stroke="#132f45" stroke-width="2.2" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="1300.0" y="550.0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="start" >10 cubes</text>
+<text x="1300.0" y="576.0" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132f45" text-anchor="start" >= 10 cm</text>
+<rect x="60" y="690" width="1340" height="140" rx="20" fill="#eef5ff" stroke="#b9d3f2" stroke-width="2"/>
+<text x="730.0" y="740" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#132f45" text-anchor="middle" >Nombre de petits cubes : 10 × 10 × 10 = 1 000</text>
+<text x="730.0" y="798" font-family="DM Sans, Arial, Helvetica, sans-serif" font-size="44" font-weight="800" text-anchor="middle" fill="#132f45"><tspan fill="#2a6fd6">1 L</tspan> = 1 dm³ = <tspan fill="#e0301f">1 000 cm³</tspan></text>
+</svg>

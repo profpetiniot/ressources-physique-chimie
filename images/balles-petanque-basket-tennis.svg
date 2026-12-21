@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Boule de pétanque, ballon de basket et balle de tennis à la même échelle">
+<metadata>© 2026 Claude PETINIOT – Tous droits réservés</metadata>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f6"/></linearGradient>
+<radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1b2633" stop-opacity=".35"/><stop offset="1" stop-color="#1b2633" stop-opacity="0"/></radialGradient>
+<radialGradient id="steel" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#d9dde2"/><stop offset=".55" stop-color="#8d949c"/><stop offset=".85" stop-color="#4b5158"/><stop offset="1" stop-color="#2d3237"/></radialGradient>
+<radialGradient id="orange" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffb072"/><stop offset=".35" stop-color="#e8702a"/><stop offset=".8" stop-color="#b44a14"/><stop offset="1" stop-color="#7c300b"/></radialGradient>
+<radialGradient id="yellow" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#f8ff9a"/><stop offset=".35" stop-color="#dcf03a"/><stop offset=".8" stop-color="#a9c218"/><stop offset="1" stop-color="#7d9210"/></radialGradient>
+<radialGradient id="shine" cx=".35" cy=".28" r=".35"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<pattern id="pebble" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#5a2306" opacity=".22"/><circle cx="5.5" cy="5.2" r="1" fill="#5a2306" opacity=".18"/></pattern>
+<filter id="fuzz"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .8  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<rect width="1200" height="560" fill="url(#bg)"/>
+<line x1="60" y1="470" x2="1140" y2="470" stroke="#d3dbe3" stroke-width="2"/>
+<ellipse cx="230" cy="470" rx="58.8" ry="7.3" fill="url(#sh)"/>
+<ellipse cx="600" cy="470" rx="200.5" ry="24.8" fill="url(#sh)"/>
+<ellipse cx="970" cy="470" rx="58.8" ry="7.3" fill="url(#sh)"/>
+<g><clipPath id="cp"><circle cx="230" cy="414.0" r="56.0"/></clipPath>
+<circle cx="230" cy="414.0" r="56.0" fill="url(#steel)"/>
+<g clip-path="url(#cp)" fill="none" stroke="#2d3237" stroke-opacity=".45" stroke-width="1.2">
+<ellipse cx="249.6" cy="388.8" rx="20.2" ry="12.5" transform="rotate(-35 249.6 388.8)"/>
+<ellipse cx="249.6" cy="388.8" rx="26.3" ry="16.3" transform="rotate(-35 249.6 388.8)"/>
+<ellipse cx="249.6" cy="388.8" rx="32.5" ry="20.1" transform="rotate(-35 249.6 388.8)"/>
+</g>
+<circle cx="230" cy="414.0" r="56.0" fill="url(#shine)"/><circle cx="230" cy="414.0" r="56.0" fill="none" stroke="#2a2e33" stroke-width="1.2"/></g>
+<clipPath id="cb"><circle cx="600" cy="279.0" r="191.0"/></clipPath>
+<circle cx="600" cy="279.0" r="191.0" fill="url(#orange)"/>
+<circle cx="600" cy="279.0" r="191.0" fill="url(#pebble)"/>
+<g clip-path="url(#cb)" fill="none" stroke="#1d130d" stroke-width="6.7" stroke-linecap="round">
+<path d="M409.01406828972557,269.5 Q600,301.9 790.9859317102744,269.5"/>
+<path d="M611.5,88.02813657945114 Q584.7,279.01406828972557 611.5,470.0"/>
+<path d="M462.5,141.5 Q546.5,279.01406828972557 462.5,416.5"/>
+<path d="M749.0,153.0 Q668.8,279.01406828972557 749.0,405.1"/>
+</g>
+<circle cx="600" cy="279.0" r="191.0" fill="url(#shine)"/><circle cx="600" cy="279.0" r="191.0" fill="none" stroke="#5e2408" stroke-width="1.5"/>
+<clipPath id="ct"><circle cx="970" cy="414.0" r="56.0"/></clipPath>
+<circle cx="970" cy="414.0" r="56.0" fill="url(#yellow)"/>
+<circle cx="970" cy="414.0" r="56.0" fill="#fff" filter="url(#fuzz)" opacity=".6"/>
+<g clip-path="url(#ct)" fill="none" stroke-linecap="round"><path d="M911.2,394.4 C944.8,383.2 961.6,416.8 975.6,428.0 S1012.0,444.8 1028.8,425.2" stroke="#c9d58a" stroke-width="11.2" opacity=".5"/><path d="M911.2,394.4 C944.8,383.2 961.6,416.8 975.6,428.0 S1012.0,444.8 1028.8,425.2" stroke="#ffffff" stroke-width="5.6"/></g>
+<circle cx="970" cy="414.0" r="56.0" fill="url(#shine)"/><circle cx="970" cy="414.0" r="56.0" fill="none" stroke="#7d9210" stroke-width="1"/>
+</svg>
