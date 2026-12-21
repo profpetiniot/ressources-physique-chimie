@@ -122,6 +122,22 @@
   var racine = script ? script.getAttribute('src').replace(/acces\.js.*$/, '') : '';
   injecterCSS();
 
+  /* ---------- mesure d'audience : GoatCounter (sans cookie, données agrégées) ----------
+     GOATCOUNTER = code du site choisi à l'inscription sur goatcounter.com
+     (statistiques sur https://CODE.goatcounter.com). Vide : rien n'est compté.
+     Le script de comptage est hébergé sur le site (goatcounter.js, licence ISC).
+     Pour ne pas compter ses propres visites : ouvrir une page du site en ajoutant
+     #toggle-goatcounter à la fin de l'adresse (une fois par navigateur). */
+  var GOATCOUNTER = '';
+  function compterVisite() {
+    if (!GOATCOUNTER || document.querySelector('script[data-goatcounter]')) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = racine + 'goatcounter.js';
+    s.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count');
+    (document.head || document.documentElement).appendChild(s);
+  }
+
   function ecranVerrou(surSucces) {
     document.documentElement.classList.add('acces-verrou');
     var montrer = function () {
@@ -149,11 +165,15 @@
     var essayer = function () {
       ouvrirPageChiffree().catch(function () {
         verrouiller();   /* clé absente ou périmée (mot de passe changé) */
+        compterVisite();   /* visite d'une page réservée sans le mot de passe */
         ecranVerrou(function () { ouvrirPageChiffree(); });
       });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', essayer); else essayer();
-  } else if (protege && !estDeverrouille()) {
+  } else {
+    compterVisite();   /* page en clair ou page réservée déchiffrée (comptée une seule fois) */
+  }
+  if (!chiffree && protege && !estDeverrouille()) {
     ecranVerrou(function (ecran) { document.documentElement.classList.remove('acces-verrou'); ecran.remove(); });
   }
 
