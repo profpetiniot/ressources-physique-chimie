@@ -169,7 +169,10 @@
         ecranVerrou(function () { ouvrirPageChiffree(); });
       });
     };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', essayer); else essayer();
+    /* attendre la fin du chargement avant de réécrire le document : sinon le navigateur abandonne
+       parfois les scripts externes de la page déchiffrée (quiz, classification… restaient vides) */
+    if (document.readyState === 'complete') essayer();
+    else window.addEventListener('load', function () { setTimeout(essayer, 0); });
   } else {
     compterVisite();   /* page en clair ou page réservée déchiffrée (comptée une seule fois) */
   }

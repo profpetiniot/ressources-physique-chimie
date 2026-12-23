@@ -976,3 +976,55 @@ Q("3e","C2","Quel lien y a-t-il entre consommation d'énergie et effet de serre 
  ["Aucun lien","La production d'énergie est une source importante de gaz à effet de serre."],
  ["Consommer de l'énergie retire du CO₂ de l'air","C'est l'inverse : la production d'énergie en rejette."],
  ["Seule l'énergie solaire produit du CO₂","Ce sont surtout les énergies fossiles qui produisent du CO₂."]);
+
+/* ---------- M1 · La structure de l'atome (3e) ---------- */
+Q("3e","M1","Quelles particules trouve-t-on dans le noyau d'un atome ?",
+ ["Des protons et des neutrons","Le noyau contient les nucléons : protons et neutrons. Les électrons sont autour."],
+ ["Des électrons seulement","Les électrons tournent autour du noyau, ils ne sont pas dedans."],
+ ["Des protons et des électrons","Les électrons ne sont pas dans le noyau : ils forment le cortège électronique."],
+ ["Des molécules","C'est l'inverse : les molécules sont formées d'atomes."]);
+Q("3e","M1","Parmi ces particules, laquelle ne porte aucune charge électrique ?",
+ ["Le neutron","Le neutron est neutre, comme son nom l'indique."],
+ ["Le proton","Le proton porte une charge positive."],
+ ["L'électron","L'électron porte une charge négative."],
+ ["Aucune : elles sont toutes chargées","Le neutron n'est pas chargé."]);
+Q("3e","M1","Un atome possède 8 protons. Combien possède-t-il d'électrons ?",
+ ["8","Un atome est électriquement neutre : autant d'électrons que de protons."],
+ ["16","On n'additionne pas : il faut 8 charges négatives pour compenser 8 charges positives."],
+ ["0","Sans électrons, l'ensemble serait chargé positivement : ce ne serait pas un atome."],
+ ["On ne peut pas le savoir","Si : un atome est neutre, il a autant d'électrons que de protons."]);
+Q("3e","M1","Que désigne la lettre Z ?",
+ ["Le numéro atomique, c'est-à-dire le nombre de protons","Z est le nombre de charges positives du noyau."],
+ ["Le nombre de neutrons","Le nombre de neutrons se calcule par A − Z."],
+ ["Le nombre de nucléons","Le nombre de nucléons est le nombre de masse, noté A."],
+ ["La taille de l'atome","Z compte des protons, ce n'est pas une longueur."]);
+Q("3e","M1","Un atome de phosphore a Z = 15 et A = 31. Combien a-t-il de neutrons ?",
+ ["16","Neutrons = A − Z = 31 − 15 = 16."],
+ ["15","15 est le nombre de protons (et d'électrons)."],
+ ["31","31 est le nombre de nucléons : protons et neutrons ensemble."],
+ ["46","Il faut soustraire Z de A, pas les additionner."]);
+Q("3e","M1","Quel est l'ordre de grandeur du diamètre d'un atome simple ?",
+ ["10⁻¹⁰ m","Soit 0,1 nm : un dixième de milliardième de mètre."],
+ ["10⁻³ m","10⁻³ m, c'est un millimètre : on le voit à l'œil nu."],
+ ["10⁻⁶ m","10⁻⁶ m est un micromètre : c'est encore 10 000 fois plus grand qu'un atome."],
+ ["10⁻¹⁵ m","C'est l'ordre de grandeur du noyau, pas de l'atome."]);
+Q("3e","M1","La masse d'un atome est presque égale à la masse…",
+ ["de son noyau","Les électrons sont très légers : leur masse est négligeable."],
+ ["de ses électrons","Les électrons sont bien plus légers que les nucléons."],
+ ["de ses neutrons seulement","Les protons comptent aussi : tous les nucléons."],
+ ["du vide qu'il contient","Le vide n'a pas de masse."]);
+Q("3e","M1","Qu'est-ce qu'un modèle de l'atome ?",
+ ["Une représentation imaginée pour décrire sa constitution","Quand un modèle ne convient plus, on en propose un plus performant."],
+ ["Une photo très agrandie de l'atome","Un modèle n'est pas une photographie : c'est une représentation imaginée."],
+ ["Un atome pris comme référence dans un musée","Il ne s'agit pas d'un objet conservé."],
+ ["Une description qui ne change jamais","Les modèles de l'atome ont changé au fil de l'histoire."]);
+Q("3e","M1","Qu'est-ce qui permet de savoir à quel élément chimique appartient un atome ?",
+ ["Son nombre de protons","Des atomes qui ont le même nombre de protons appartiennent au même élément."],
+ ["Son nombre d'orbites","Des éléments différents peuvent avoir le même nombre d'orbites."],
+ ["La taille du dessin","La taille d'un dessin n'a pas de sens physique."],
+ ["La molécule où il se trouve","Un atome d'oxygène reste de l'oxygène quelle que soit la molécule."]);
+Q("3e","M1","Dans la classification périodique, comment les éléments sont-ils rangés ?",
+ ["Par numéro atomique croissant","On passe d'une case à la suivante en ajoutant un proton."],
+ ["Par ordre alphabétique","H, He, Li… : ce n'est pas l'ordre alphabétique."],
+ ["Par couleur","Les couleurs indiquent les familles, pas l'ordre."],
+ ["Par date de découverte","L'or et le fer sont connus depuis l'Antiquité, mais ne sont pas en tête."]);

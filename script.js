@@ -176,6 +176,7 @@ const LIENS = {
   exercices:  'Exercices résolus',
   video:      'Voir la vidéo',
   simulation: 'Lancer la simulation',
+  classification: 'Classification périodique',
   animation:  'Voir l’animation',
   escape:     'Lancer l’escape game'
 };

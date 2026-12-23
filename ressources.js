@@ -23,7 +23,8 @@
    - description : une ou deux phrases
    - motsCles    : mots que la barre de recherche doit reconnaître (séparés par des espaces)
    - liens       : les boutons de la carte. Clés possibles :
-                   pdf, carte, activite, quiz, exercices, video, simulation, animation, escape
+                   pdf, carte, activite, quiz, exercices, video, simulation,
+                   classification, animation, escape
                    Le texte du bouton est créé automatiquement.
                    Pour mettre PLUSIEURS boutons du même type (ex. deux
                    simulations), remplace l'adresse par une liste :
@@ -349,6 +350,28 @@ const RESSOURCES = [
       escape: [
         { texte: "Lancer Blackout sur Lumen City", url: "blackout-lumen-city/" }
       ]
+    }
+  },
+
+  {
+    niveau: "3e",
+    type: "cours",
+    code: "M1",
+    partie: "Chimie",
+    titre: "La structure de l'atome",
+    description: "Chapitre M1 : les modèles de l'atome, le noyau et les électrons, la neutralité, le numéro atomique Z, le nombre de masse A et la classification périodique.",
+    motsCles: "cours atome structure modèle Thomson Rutherford Bohr Schrödinger noyau électron proton neutron nucléon numéro atomique nombre de masse élément chimique classification périodique tableau Mendeleïev lacunaire neutre",
+    liens: {
+      pdf: "pdf/M1-structure-de-l-atome-3e.pdf",
+      carte: "interactif/M1-carte-mentale-structure-atome-3e.html",
+      activite: "interactif/M1-activite-structure-atome-3e.html",
+      quiz: "interactif/M1-quiz-structure-atome-3e.html",
+      exercices: "interactif/M1-exercices-structure-atome-3e.html",
+      simulation: [
+        { texte: "Simulation : l'organisation de l'atome", url: "interactif/M1-simulation-organisation-atome-3e.html" },
+        { texte: "Simulation : protons, neutrons, électrons", url: "interactif/M1-simulation-particules-classification-3e.html" }
+      ],
+      classification: "interactif/M1-classification-periodique-3e.html"
     }
   },
 
