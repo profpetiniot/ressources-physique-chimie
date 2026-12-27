@@ -2,7 +2,7 @@
    Test pas à pas de l'installation. Chaque ligne passe au vert (réussi) ou au rouge (à corriger). */
 import { CONFIG } from "./config.js";
 import { connecter } from "./backend.js";
-import { messageErreur } from "./common.js";
+import { messageErreur } from "./common.js?v=3";
 
 const liste = document.getElementById("resultats");
 const ligne = (texte, etat, detail = "") => { const li = document.createElement("li"); li.className = etat; li.textContent = (etat === "ok" ? "✔ " : "✘ ") + texte + (detail ? " : " + detail : ""); liste.appendChild(li); return etat === "ok"; };

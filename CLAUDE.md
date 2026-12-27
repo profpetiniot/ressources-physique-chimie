@@ -70,6 +70,7 @@ chargent `acces.js` dans le `<head>` avec `data-protege` : écran du mot de pass
 Les escape games apparaissent automatiquement dans le menu « Escape games » du bandeau (et dans `escape-games.html`) à partir des cartes de type `escape` intitulées « Escape Game de fin de séquence » (`ressources.js`) : partie Chimie en 6e, partie Électricité en 4e et en 3e. Les cartes `escape` ne comptent pas comme des chapitres. Ne jamais déposer un corrigé enseignant dans le dépôt (public).
 
 - **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
+  Décors et personnages (`chasse-au-tresor/img/*.webp`, en clair) : images 3D calculées avec Blender pour le site, sans image ni modèle de tiers, générées par `outils/decors_chasse/` (voir son `LISEZMOI.md`). `js/decors.js` est écrit par `installer.py` ; l'animation est dans `js/scenes.js`. Après un changement d'image, de CSS ou de JS du jeu, augmenter les `?v=`.
 - **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.
   Il utilise le même projet Firebase que la chasse au trésor, avec ses données sous la clé `blackout/`.
   Image `blackout-lumen-city/img/lumen-city-jour.jpg` : créée avec Claude (précision de l'enseignant).

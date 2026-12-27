@@ -1,7 +1,7 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter, identite } from "./backend.js";
-import { SCENE_VICTOIRE, SCENE_FIN } from "./scenes.js";
-import { rendreRegate, messageErreur, esc } from "./common.js";
+import { SCENE_VICTOIRE, SCENE_FIN, imageZone } from "./scenes.js?v=3";
+import { rendreRegate, messageErreur, esc } from "./common.js?v=3";
 
 const $ = (s) => document.querySelector(s);
 const id = identite.lire();
@@ -28,10 +28,11 @@ async function rendre() {
   const etat = winner === id.teamId ? "victoire" : (equipe.stage >= 5 ? "termine" : "partiel");
   if (etat === affiche) return; affiche = etat;
   const bandeau = $("#bandeau");
+  document.body.style.setProperty("--decor", `url("${imageZone(etat === "victoire" ? 5 : 0)}")`);
   if (etat === "victoire") {
     $("#scene").innerHTML = SCENE_VICTOIRE();
     bandeau.className = "bandeau or";
-    bandeau.innerHTML = `<h1>BRAVO VOUS AVEZ GAGNÉ !!!</h1><div class="nom-gagnant">${esc(equipe.name || id.nom)}</div><p>Vous avez trouvé le trésor ! L'équipe « ${esc(id.nom)} » arrive la première au coffre. Bravo, les chasseurs de trésor !</p>`;
+    bandeau.innerHTML = `<h1>BRAVO VOUS AVEZ GAGNÉ&nbsp;!!!</h1><div class="nom-gagnant">${esc(equipe.name || id.nom)}</div><p>Vous avez trouvé le trésor ! L'équipe « ${esc(id.nom)} » arrive la première au coffre. Bravo, les chasseurs de trésor !</p>`;
   } else {
     $("#scene").innerHTML = SCENE_FIN();
     bandeau.className = "bandeau";

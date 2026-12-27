@@ -1,10 +1,11 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter, identite } from "./backend.js";
-import { SCENE_ACCUEIL } from "./scenes.js";
-import { nomValide, messageErreur } from "./common.js";
+import { SCENE_ACCUEIL, imageZone } from "./scenes.js?v=3";
+import { nomValide, messageErreur } from "./common.js?v=3";
 
 const $ = (s) => document.querySelector(s);
 $("#scene-accueil").innerHTML = SCENE_ACCUEIL();
+document.body.style.setProperty("--decor", `url("${imageZone(0)}")`);
 const erreur = (m) => { const e = $("#erreur"); e.textContent = m || ""; e.classList.toggle("cache", !m); };
 
 if (new URLSearchParams(location.search).has("nouvelle")) identite.effacer();

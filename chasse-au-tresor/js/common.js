@@ -1,6 +1,6 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés
    Fonctions communes : classement « La régate », chronomètre, messages d'erreur. */
-import { bateau, couleurEquipe } from "./scenes.js";
+import { bateau, couleurEquipe, imageZone } from "./scenes.js?v=3";
 import { ENIGMES } from "./enigmes.js";
 
 export const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -23,7 +23,7 @@ export function rendreRegate(conteneur, teams, monId, gagnantId) {
   let html = `<div class="piste" role="list">`;
   for (let p = 0; p <= 5; p++) {
     const ici = liste.filter(t => t.stage === p).sort((a, b) => (a.stamps?.[p] || a.createdAt || 0) - (b.stamps?.[p] || b.createdAt || 0));
-    html += `<div class="station${p === (teams?.[monId]?.stage ?? -1) ? " actuelle" : ""}" role="listitem"><h3>${esc(noms[p])}</h3><div class="voile-liste">` +
+    html += `<div class="station${p === (teams?.[monId]?.stage ?? -1) ? " actuelle" : ""}" role="listitem"><div class="vignette" style="background-image:url('${imageZone(p)}')"></div><h3>${esc(noms[p])}</h3><div class="voile-liste">` +
       (ici.length ? ici.map(t => `<div class="equipe-bateau${t.id === monId ? " moi" : ""}">${bateau(couleurEquipe(t.name || ""), 30)}<span>${esc(t.name)}${t.id === gagnantId ? " 🏆" : ""}</span></div>`).join("") : `<span class="vide">personne</span>`) +
       `</div></div>`;
   }

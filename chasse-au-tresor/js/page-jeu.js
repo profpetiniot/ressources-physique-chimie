@@ -1,9 +1,9 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter, identite } from "./backend.js";
 import { ENIGMES, SEL } from "./enigmes.js";
-import { SCENES, SCENE_ATTENTE } from "./scenes.js";
+import { SCENES, SCENE_ATTENTE, imageZone, imagePorte } from "./scenes.js?v=3";
 import { sha256 } from "./sha256.js";
-import { rendreRegate, mmss, messageErreur, esc } from "./common.js";
+import { rendreRegate, mmss, messageErreur, esc } from "./common.js?v=3";
 
 const $ = (s) => document.querySelector(s);
 const id = identite.lire();
@@ -45,16 +45,45 @@ async function rendre() {
   const n = equipe.stage + 1;
   if (n !== affichee) {
     const ancienne = affichee; affichee = n;
-    if (ancienne !== 0) await voile(`<h2>Porte ouverte !</h2><p>Votre équipe avance vers : <b>${esc(ENIGMES[n - 1].zone)}</b></p>`, 1700);
-    afficherEnigme(n);
+    if (ancienne !== 0) await ouvrirPorte(n, () => afficherEnigme(n));
+    else afficherEnigme(n);
   }
   majIndices(equipe, n);
 }
+
+/* La porte s'ouvre sur le nouveau lieu, montré en grand (un clic permet de passer). */
+function ouvrirPorte(n, derriere) {
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".porte, .plein").forEach(x => x.remove());
+  $("#voile").classList.add("cache");
+  const p = document.createElement("div"); p.className = "porte"; p.setAttribute("role", "status");
+  p.style.setProperty("--porte", `url("${imagePorte()}")`);
+  p.innerHTML = `<div class="porte-vue">${SCENES[n]()}<div class="battant g"></div><div class="battant d"></div><div class="eclat-porte"></div></div>
+    <div class="porte-titre"><h2>Porte ouverte !</h2><p>Votre équipe avance vers : <b>${esc(ENIGMES[n - 1].zone)}</b></p></div>`;
+  document.body.appendChild(p);
+  let ferme = false;
+  const finir = () => { if (ferme) return; ferme = true; p.classList.add("part"); setTimeout(() => p.remove(), 650); };
+  setTimeout(() => p.classList.add("ouverte"), calme ? 100 : 1300);
+  setTimeout(finir, calme ? 2500 : 5600);
+  p.addEventListener("click", () => { if (p.classList.contains("ouverte")) finir(); });
+  return new Promise(r => setTimeout(() => { derriere(); r(); }, 400));
+}
+
+$("#agrandir").addEventListener("click", () => {
+  const g = document.createElement("div"); g.className = "plein"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Image en grand : cliquer pour fermer");
+  g.innerHTML = `<div>${SCENES[affichee]()}</div>`;
+  const fermer = () => { g.remove(); removeEventListener("keydown", touche); };
+  const touche = (e) => { if (e.key === "Escape") fermer(); };
+  g.addEventListener("click", fermer); addEventListener("keydown", touche);
+  document.body.appendChild(g);
+});
 
 function afficherEnigme(n) {
   affichee = n; erreurs = 0; verrouJusqu = 0;
   const e = ENIGMES[n - 1], carte = e.cartes[id.lettre];
   $("#scene-zone").innerHTML = SCENES[n]();
+  document.body.style.setProperty("--decor", `url("${imageZone(n - 1)}")`);
+  const parch = $(".parchemin"); parch.style.animation = "none"; void parch.offsetWidth; parch.style.animation = "";
   $("#zone-titre").textContent = `Porte ${n} sur 5 : ${e.zone}`;
   $("#zone-info").textContent = `Chapitre ${e.chapitres}`;
   $("#histoire").textContent = e.histoire;
@@ -64,7 +93,7 @@ function afficherEnigme(n) {
   const zone = $("#chiffres"); zone.innerHTML = "";
   for (let i = 0; i < e.chiffres; i++) {
     const inp = document.createElement("input");
-    inp.inputMode = "numeric"; inp.maxLength = 1; inp.autocomplete = "off"; inp.setAttribute("aria-label", `Chiffre ${i + 1} sur ${e.chiffres}`);
+    inp.inputMode = "numeric"; inp.placeholder = " "; inp.maxLength = 1; inp.autocomplete = "off"; inp.setAttribute("aria-label", `Chiffre ${i + 1} sur ${e.chiffres}`);
     zone.appendChild(inp);
   }
   zone.firstChild.focus();
