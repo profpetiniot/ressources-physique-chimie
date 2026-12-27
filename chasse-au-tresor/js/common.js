@@ -1,6 +1,6 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés
    Fonctions communes : classement « La régate », chronomètre, messages d'erreur. */
-import { bateau, couleurEquipe, imageZone } from "./scenes.js?v=3";
+import { bateau, couleurEquipe, imageZone } from "./scenes.js?v=4";
 import { ENIGMES } from "./enigmes.js";
 
 export const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

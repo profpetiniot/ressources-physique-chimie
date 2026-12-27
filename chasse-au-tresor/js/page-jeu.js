@@ -1,9 +1,9 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter, identite } from "./backend.js";
 import { ENIGMES, SEL } from "./enigmes.js";
-import { SCENES, SCENE_ATTENTE, imageZone, imagePorte } from "./scenes.js?v=3";
+import { SCENES, SCENE_ATTENTE, imageZone, imagePorte } from "./scenes.js?v=4";
 import { sha256 } from "./sha256.js";
-import { rendreRegate, mmss, messageErreur, esc } from "./common.js?v=3";
+import { rendreRegate, mmss, messageErreur, esc } from "./common.js?v=4";
 
 const $ = (s) => document.querySelector(s);
 const id = identite.lire();

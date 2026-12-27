@@ -2,9 +2,10 @@
    Les décors 3D du jeu (images calculées pour le site) et leurs animations.
    Chaque scène est faite de calques : le décor, les personnages (qui respirent et clignent des yeux),
    les effets (étincelles, braises, neige…) puis le premier plan, qui bouge avec la souris (relief). */
-import { DECORS } from "./decors.js?v=3";
+import { DECORS } from "./decors.js?v=4";
 
 const IMG = new URL("../img/", import.meta.url).href;
+const VER = "?v=4";          // à augmenter quand une image change (sinon le navigateur garde l'ancienne)
 const calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pc = (v) => (v * 100).toFixed(3) + "%";
 
@@ -14,20 +15,20 @@ function perso(p, i) {
   let cligne = "";
   if (p.cligne) {
     const [a, b, c, d] = p.cligne.box;
-    cligne = `<img class="s3d-clin" src="${IMG}${p.cligne.src}" alt="" style="left:${pc((a - x) / w)};top:${pc((b - y) / h)};width:${pc(c / w)};height:${pc(d / h)}">`;
+    cligne = `<img class="s3d-clin" src="${IMG}${p.cligne.src}${VER}" alt="" style="left:${pc((a - x) / w)};top:${pc((b - y) / h)};width:${pc(c / w)};height:${pc(d / h)}">`;
   }
   return `<div class="s3d-perso ${p.type}" style="left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(h)};--retard:-${(i * 1.37 % 3).toFixed(2)}s">
-    <div class="s3d-corps"><img src="${IMG}${p.src}" alt="">${cligne}</div></div>`;
+    <div class="s3d-corps"><img src="${IMG}${p.src}${VER}" alt="">${cligne}</div></div>`;
 }
 
 function scene(nom, texte) {
   const d = DECORS[nom];
   return `<div class="s3d" data-scene="${nom}" role="img" aria-label="${texte}">
     <div class="s3d-monde">
-      <img class="s3d-fond" src="${IMG}${d.fond}" alt="">
+      <img class="s3d-fond" src="${IMG}${d.fond}${VER}" alt="">
       ${d.persos.map(perso).join("")}
       <canvas class="s3d-fx" aria-hidden="true"></canvas>
-      ${d.avant ? `<img class="s3d-avant" src="${IMG}${d.avant}" alt="">` : ""}
+      ${d.avant ? `<img class="s3d-avant" src="${IMG}${d.avant}${VER}" alt="">` : ""}
     </div>
     <div class="s3d-lumiere" aria-hidden="true"></div>
   </div>`;
@@ -44,8 +45,8 @@ export const SCENES = {
   4: () => scene("grotte", "La grotte de glace : un sorcier et deux flacons, un bleu et un rouge."),
   5: () => scene("crique", "La crique du trésor : un coffre fermé, une balance, une éprouvette et un aimant."),
 };
-export const imageZone = (n) => IMG + DECORS[["plage", "jungle", "volcan", "grotte", "crique", "victoire"][n]].fond;
-export const imagePorte = () => IMG + DECORS.porte.fond;
+export const imageZone = (n) => IMG + DECORS[["plage", "jungle", "volcan", "grotte", "crique", "victoire"][n]].fond + VER;
+export const imagePorte = () => IMG + DECORS.porte.fond + VER;
 
 /* ───────── les voiliers de la régate ───────── */
 const VOILES = ["#F2603F", "#FFC233", "#7B5CD6", "#2E8B57", "#E0489A", "#1F7ACF", "#F28C28", "#19A7A8"];

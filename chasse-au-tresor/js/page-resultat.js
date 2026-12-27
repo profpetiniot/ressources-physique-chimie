@@ -1,7 +1,7 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter, identite } from "./backend.js";
-import { SCENE_VICTOIRE, SCENE_FIN, imageZone } from "./scenes.js?v=3";
-import { rendreRegate, messageErreur, esc } from "./common.js?v=3";
+import { SCENE_VICTOIRE, SCENE_FIN, imageZone } from "./scenes.js?v=4";
+import { rendreRegate, messageErreur, esc } from "./common.js?v=4";
 
 const $ = (s) => document.querySelector(s);
 const id = identite.lire();

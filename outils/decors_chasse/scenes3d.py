@@ -575,11 +575,11 @@ def victoire():
         piece((x, rr.uniform(0.0, 0.9), z), 0.062, rot=(rr.uniform(0,3), rr.uniform(0,3), rr.uniform(0,3)))
     palmier(-4.4, 2.0, -0.1, h=3.4, pente=0.7, seed=64); palmier(4.5, 1.9, -0.1, h=3.3, pente=-0.75, seed=67)
     a = explorateur('A', loc=(-2.45,-0.25,fz(-2.45,-.25)+0.18), rot=0.25, scale=1.12, bras=bras_('haut','haut'), bouche='ouvert',
-                    jambes=[[(-0.11,0,0.58),(-0.2,-0.02,0.36),(-0.3,0.06,0.2)], [(0.11,0,0.58),(0.16,-0.1,0.38),(0.14,0.06,0.17)]])
+                    jambes=[[(-0.072,0,0.70),(-0.17,-0.03,0.47),(-0.27,0.07,0.27)], [(0.072,0,0.70),(0.125,-0.12,0.48),(0.12,0.05,0.23)]])
     b = explorateur('B', loc=(-1.45,0.75,fz(-1.45,.75)+0.1), rot=0.15, scale=1.1, bras=bras_('salut','haut'), bouche='ouvert')
     c = explorateur('C', loc=(1.45,0.75,fz(1.45,.75)+0.1), rot=-0.15, scale=1.1, bras=bras_('haut','salut'), bouche='ouvert')
     d = explorateur('D', loc=(2.45,-0.25,fz(2.45,-.25)+0.18), rot=-0.25, scale=1.12, bras=bras_('haut','haut'), bouche='ouvert',
-                    jambes=[[(-0.11,0,0.58),(-0.16,-0.1,0.38),(-0.14,0.06,0.17)], [(0.11,0,0.58),(0.2,-0.02,0.36),(0.3,0.06,0.2)]])
+                    jambes=[[(-0.072,0,0.70),(-0.125,-0.12,0.48),(-0.12,0.05,0.23)], [(0.072,0,0.70),(0.17,-0.03,0.47),(0.27,0.07,0.27)]])
     for q in (a,b,c,d): q['type'] = 'saute'
     p = perroquet((0.55, 0.0, 2.25), rot=-0.3, scale=0.85); p['type'] = 'oiseau_vol'
     return {'persos': [b, c, a, d, p], 'halo': 0.9, 'seuil': 182, 'sat': 1.14,
