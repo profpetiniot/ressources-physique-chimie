@@ -128,6 +128,7 @@ def page_chiffree(cle, source, chemin):
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{titre}</title>\n'
         f'<link rel="icon" href="{prof}/favicon.ico?v=5" sizes="any">\n'
+        '<link rel="apple-touch-icon" sizes="180x180" href="https://profpetiniot.github.io/ressources-physique-chimie/images/icons/apple-touch-icon.png?v=5">\n'
         '</head>\n<body>\n'
         '<!-- Ressource réservée : son contenu est chiffré (AES-256-GCM). Le mot de passe permet de la déchiffrer. -->\n'
         f'<script type="text/plain" {REPERE_HTML} data-iv="{b64(iv)}">{b64(donnees)}</script>\n'
