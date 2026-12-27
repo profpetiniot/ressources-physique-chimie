@@ -63,7 +63,7 @@ b, strong { font-weight: 700; }
 
 /* Accueil */
 .accueil-haut { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--bord); margin-bottom: 22px; }
-.accueil-haut svg { display: block; width: 100%; height: clamp(220px, 34vw, 430px); }
+.accueil-haut svg { display: block; width: 100%; height: clamp(240px, 40vw, min(580px, 68vh)); }
 .accueil-haut .titre { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 30px; background: linear-gradient(transparent, rgba(5, 11, 28, .92)); }
 .accueil-haut .surtitre { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--mag); text-shadow: 0 0 10px rgba(255, 61, 242, .6); }
 .accueil-haut p { max-width: 760px; color: #c5d4f2; margin: 0; }
@@ -77,7 +77,7 @@ b, strong { font-weight: 700; }
 /* Plateau de jeu */
 .jeu-grille { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
 .scene { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--bord); background: #070f24; }
-.scene svg { display: block; width: 100%; height: clamp(220px, 25vw, 440px); }
+.scene svg { display: block; width: 100%; height: auto; aspect-ratio: 12 / 7; max-height: 58vh; }
 .scene .legende { padding: 14px 22px 16px; background: linear-gradient(180deg, rgba(10, 18, 44, .98), rgba(5, 11, 28, .98)); border-top: 1px solid var(--bord); }
 .legende small { display: block; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--mag); text-shadow: 0 0 10px rgba(255, 61, 242, .6); }
 .legende h2 { font-size: clamp(1.3rem, 2.2vw, 2rem); font-weight: 800; margin: 4px 0 0; }
@@ -124,7 +124,7 @@ b, strong { font-weight: 700; }
 
 /* Attente */
 .attente { text-align: center; }
-.attente .scene svg { height: clamp(220px, 36vw, 480px); }
+.attente .scene svg { height: auto; max-height: 64vh; }
 .attente h1 { margin-top: 20px; } .attente p { color: var(--dim); max-width: 640px; margin: 0 auto; }
 .signal { display: inline-flex; gap: 8px; margin-top: 16px; } .signal i { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); animation: clign 1.4s infinite; }
 .signal i:nth-child(2) { animation-delay: .2s; } .signal i:nth-child(3) { animation-delay: .4s; }
@@ -149,7 +149,7 @@ b, strong { font-weight: 700; }
 .voile-noir { position: fixed; inset: 0; background: rgba(3, 7, 20, .82); backdrop-filter: blur(6px); display: grid; place-items: center; z-index: 50; padding: 20px; }
 .voile-noir .boite { width: min(760px, 100%); text-align: center; border-radius: 24px; padding: 26px; background: linear-gradient(160deg, rgba(20, 32, 78, .95), rgba(8, 14, 36, .97)); border: 1px solid rgba(93, 255, 176, .4); box-shadow: 0 0 60px rgba(93, 255, 176, .2); }
 .voile-noir h2 { font-size: 1.8rem; color: var(--vert); text-shadow: 0 0 16px rgba(93, 255, 176, .5); margin-top: 12px; }
-.rallume { border-radius: 16px; overflow: hidden; } .rallume svg { display: block; width: 100%; height: 300px; }
+.rallume { border-radius: 16px; overflow: hidden; } .rallume svg { display: block; width: 100%; height: auto; aspect-ratio: 12 / 7; max-height: 52vh; }
 
 /* Résultat */
 .resultat-scene { border-radius: 24px; overflow: hidden; border: 1px solid var(--bord); }
@@ -178,20 +178,55 @@ b, strong { font-weight: 700; }
 .essaim circle { transform: translate(var(--px), var(--py)); }
 @keyframes envol { from { transform: translate(calc(var(--px) + var(--sx)), calc(var(--py) + var(--sy))); opacity: 0; } 15% { opacity: 1; } to { transform: translate(var(--px), var(--py)); } }
 @keyframes flux { to { stroke-dashoffset: -120; } }
-@keyframes clign { 50% { opacity: .3; } }
-@keyframes plane { 50% { transform: translateY(-10px); } }
-@keyframes tourne { to { transform: rotate(360deg); } }
-@keyframes roule { 0% { transform: translateX(-30px); } 100% { transform: translateX(30px); } }
-@keyframes pulse { 50% { opacity: .55; } }
-@keyframes leve { from { transform: translateY(60px); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .flux { animation: flux 2.4s linear infinite; } }
+/* la ville de nuit (scenes.js) */
+.vl-scene image { user-select: none; -webkit-user-drag: none; }
+.vl-fusion { mix-blend-mode: screen; }
+.vl-etoile, .vl-filante, .vl-gresille, .vl-panne, .vl-monte, .vl-air, .vl-fumee, .vl-onde { pointer-events: none; }
+.vl-etoile { opacity: .55; }
+.vl-vol { transform: translateX(260px); }
+.vl-filante, .vl-gresille, .vl-panne, .vl-monte, .vl-air, .vl-fumee, .vl-onde { opacity: 0; }
+@keyframes vl-etoile { 50% { opacity: .05; } }
+@keyframes vl-filante { 0%, 84% { transform: translate(1040px, 30px) rotate(152deg); opacity: 0; } 87% { opacity: 1; } 95%, 100% { transform: translate(760px, 180px) rotate(152deg); opacity: 0; } }
+@keyframes vl-projecteur { from { transform: rotate(var(--a)); } to { transform: rotate(var(--b)); } }
+@keyframes vl-balise { 0%, 55% { opacity: 1; } 70%, 100% { opacity: .1; } }
+@keyframes vl-vol { from { transform: translateX(var(--a)); } to { transform: translateX(var(--b)); } }
+@keyframes vl-flotte { 50% { transform: translateY(-9px); } }
+@keyframes vl-gresille { 0%, 61%, 66%, 71%, 100% { opacity: 0; } 62%, 65% { opacity: .26; } 69% { opacity: .14; } }
+@keyframes vl-panne { 0%, 90%, 94%, 100% { opacity: 0; } 91%, 93% { opacity: .7; } 92% { opacity: .2; } }
+@keyframes vl-monte { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .8; } 100% { transform: translateY(-120px); opacity: 0; } }
+@keyframes vl-reflet { 0% { transform: translateX(0); } 60%, 100% { transform: translateX(720px); } }
+@keyframes vl-courant { to { stroke-dashoffset: -296; } }
+@keyframes vl-alerte { 50% { opacity: .25; } }
+@keyframes vl-tram { 0% { transform: translateX(-1000px); animation-timing-function: cubic-bezier(.2, .6, .35, 1); } 30%, 64% { transform: translateX(0); animation-timing-function: cubic-bezier(.65, 0, .8, .4); } 92%, 100% { transform: translateX(1000px); } }
+@keyframes vl-helice { to { transform: rotate(360deg); } }
+@keyframes vl-air { 0% { transform: translateY(14px); opacity: 0; } 40% { opacity: .65; } 100% { transform: translateY(-34px); opacity: 0; } }
+@keyframes vl-fumee { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: .9; } 100% { transform: translateY(-130px); opacity: 0; } }
+@keyframes vl-envol { from { transform: translate(var(--dx), var(--dy)) scale(.78); } to { transform: translate(0, 0) scale(1); } }
+@keyframes vl-pulse { 50% { opacity: .2; } }
+@keyframes vl-coeur { 0%, 30%, 100% { opacity: .2; } 10% { opacity: .85; } 20% { opacity: .35; } }
+@keyframes vl-onde { 0% { transform: scale(.1); opacity: .95; } 100% { transform: scale(1.7); opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .flux { animation: flux 2.4s linear infinite; }
-  .clign { animation: clign 3s ease-in-out infinite; }
-  .plane { animation: plane 3s ease-in-out infinite; }
-  .tourne { animation: tourne 6s linear infinite; }
-  .roule { animation: roule 5s ease-in-out infinite alternate; }
-  .pulse { animation: pulse 2.2s ease-in-out infinite; }
-  .leve { animation: leve 4s ease-out both; }
+  .vl-etoile { animation: vl-etoile 3s ease-in-out infinite; }
+  .vl-filante { animation: vl-filante 11s linear infinite; }
+  .vl-projecteur { animation: vl-projecteur 9s ease-in-out infinite alternate; }
+  .vl-balise { animation: vl-balise 2.4s linear infinite; }
+  .vl-vol { animation: vl-vol 18s linear infinite; }
+  .vl-flotte { animation: vl-flotte 3.2s ease-in-out infinite; }
+  .vl-gresille { animation: vl-gresille 4s linear infinite; }
+  .vl-panne { animation: vl-panne 7s linear infinite; }
+  .vl-monte { animation: vl-monte 8s ease-in infinite; }
+  .vl-reflet { animation: vl-reflet 3.6s ease-in-out infinite; }
+  .vl-courant { animation: vl-courant 2.2s linear infinite; }
+  .vl-alerte { animation: vl-alerte 1.3s ease-in-out infinite; }
+  .vl-tram { animation: vl-tram 11s infinite; animation-delay: -1.6s; }
+  .vl-helice { animation: vl-helice .9s linear infinite; }
+  .vl-air { animation: vl-air 1.6s linear infinite; }
+  .vl-fumee { animation: vl-fumee 4.4s ease-out infinite; }
+  .vl-envol { animation: vl-envol 2.1s cubic-bezier(.45, 0, .25, 1) both; }
+  .vl-pulse { animation: vl-pulse 1.8s ease-in-out infinite; }
+  .vl-coeur { animation: vl-coeur 2.2s ease-out infinite; }
+  .vl-onde { animation: vl-onde 3s linear infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .signal i { animation: none; } }
 

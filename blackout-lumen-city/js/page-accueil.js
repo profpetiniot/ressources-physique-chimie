@@ -1,6 +1,6 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter, identite } from "./backend.js";
-import { SCENE_ACCUEIL } from "./scenes.js";
+import { SCENE_ACCUEIL } from "./scenes.js?v=3";
 import { nomValide, messageErreur } from "./common.js";
 
 const $ = (s) => document.querySelector(s);

@@ -1,6 +1,6 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés
    Fonctions communes : carte de la ville en direct, chronomètre, messages d'erreur. */
-import { PALETTE } from "./scenes.js";
+import { PALETTE } from "./scenes.js?v=3";
 import { ENIGMES } from "./enigmes.js";
 
 export const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

@@ -71,6 +71,7 @@ Les escape games apparaissent automatiquement dans le menu « Escape games » du
 
 - **« La chasse au trésor des sciences » (6e)** : dossier `chasse-au-tresor/`. Seul `chasse-au-tresor/js/config.js` se règle (mode `demo` ou `firebase`).
   Décors et personnages (`chasse-au-tresor/img/*.webp`, en clair) : images 3D calculées avec Blender pour le site, sans image ni modèle de tiers, générées par `outils/decors_chasse/` (voir son `LISEZMOI.md`). `js/decors.js` est écrit par `installer.py` ; l'animation est dans `js/scenes.js`. Après un changement d'image, de CSS ou de JS du jeu, augmenter les `?v=`.
+  Lumen City de nuit (`blackout-lumen-city/img/nuit/*.webp`, en clair) : ville 3D calculée avec Blender pour le site, sans image ni modèle de tiers, générée par `outils/decors_lumen/` (voir son `LISEZMOI.md`). `js/decors.js` est écrit par `installer.py` ; l'animation est dans `js/scenes.js`.
 - **« Blackout sur Lumen City » (4e, électricité E1 à E4)** : dossier `blackout-lumen-city/`. Seul `blackout-lumen-city/js/config.js` se règle.
   Il utilise le même projet Firebase que la chasse au trésor, avec ses données sous la clé `blackout/`.
   Image `blackout-lumen-city/img/lumen-city-jour.jpg` : créée avec Claude (précision de l'enseignant).

@@ -1,7 +1,7 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter, identite } from "./backend.js";
 import { ENIGMES, SEL } from "./enigmes.js";
-import { SCENES, SCENE_ATTENTE, sceneRallumage } from "./scenes.js";
+import { SCENES, SCENE_ATTENTE, sceneRallumage } from "./scenes.js?v=3";
 import { sha256 } from "./sha256.js";
 import { rendreCarte, mmss, messageErreur, esc } from "./common.js";
 
@@ -22,7 +22,7 @@ function majPortes(stage) {
   $("#portes").innerHTML = ENIGMES.map(e => `<span class="porte${e.n <= stage ? " ok" : e.n === stage + 1 ? " ici" : ""}" title="Porte ${e.n} : ${esc(e.zone)}">${e.n}</span>`).join("");
 }
 
-let teams = null, game = null, gagnant = null, affichee = 0, verrouJusqu = 0, erreurs = 0, vusIndices = {}, tempsEcoule = false, envoi = false;
+let teams = null, game = null, gagnant = null, affichee = 0, verrouJusqu = 0, erreurs = 0, vusIndices = {}, tempsEcoule = false, envoi = false, finale = false;
 
 B.subscribeTeams((t) => { teams = t || {}; rendre(); });
 B.subscribeGame((g) => { game = g || { state: "waiting" }; rendre(); });
@@ -44,6 +44,12 @@ async function rendre() {
   rendreCarte($("#carte-ville"), teams, id.teamId, gagnant);
   majPortes(equipe.stage);
 
+  if (finale) return;
+  if (equipe.stage >= 5 && affichee === 5) {   // dernière porte : le cœur du réseau se rallume avant le résultat
+    finale = true;
+    await voile(`<div class="rallume">${sceneRallumage(5)}</div><h2>Secteur 5 rallumé !</h2><p>${esc(ENIGMES[4].zone)} : toute la ville a retrouvé l'énergie !</p>`, 3200);
+    return location.replace("resultat.html");
+  }
   if (game.state === "ended" || equipe.stage >= 5) return location.replace("resultat.html");
   if (game.state !== "running") { $("#attente").classList.remove("cache"); $("#partie").classList.add("cache"); return; }
   $("#attente").classList.add("cache"); $("#partie").classList.remove("cache");
@@ -73,7 +79,8 @@ function afficherEnigme(n) {
     inp.inputMode = "numeric"; inp.maxLength = 1; inp.autocomplete = "off"; inp.setAttribute("aria-label", `Chiffre ${i + 1} sur ${e.chiffres}`);
     zone.appendChild(inp);
   }
-  zone.firstChild.focus();
+  zone.firstChild.focus({ preventScroll: true });
+  window.scrollTo(0, 0);   // nouvelle porte : on commence par voir l'image
   $("#liste-indices").innerHTML = ""; $("#btn-indice").classList.remove("cache");
   delete vusIndices[n];
 }
