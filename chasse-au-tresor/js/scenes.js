@@ -2,10 +2,10 @@
    Les décors 3D du jeu (images calculées pour le site) et leurs animations.
    Chaque scène est faite de calques : le décor, les personnages (qui respirent et clignent des yeux),
    les effets (étincelles, braises, neige…) puis le premier plan, qui bouge avec la souris (relief). */
-import { DECORS } from "./decors.js?v=4";
+import { DECORS } from "./decors.js?v=5";
 
 const IMG = new URL("../img/", import.meta.url).href;
-const VER = "?v=4";          // à augmenter quand une image change (sinon le navigateur garde l'ancienne)
+const VER = "?v=5";          // à augmenter quand une image change (sinon le navigateur garde l'ancienne)
 const calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pc = (v) => (v * 100).toFixed(3) + "%";
 

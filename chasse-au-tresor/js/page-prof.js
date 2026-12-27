@@ -1,7 +1,7 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter } from "./backend.js";
 import { ENIGMES } from "./enigmes.js";
-import { classer, mmss, messageErreur, esc } from "./common.js?v=4";
+import { classer, mmss, messageErreur, esc } from "./common.js?v=5";
 
 const $ = (s) => document.querySelector(s);
 const erreur = (m) => { const e = $("#erreur"); e.textContent = m || ""; e.classList.toggle("cache", !m); };
