@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 817" width="952" height="817" role="img" aria-label="Molécule d'eau : un atome d'oxygène (rouge) lié à deux atomes d'hydrogène (blancs), formule H2O">
+<metadata>© 2026 Claude PETINIOT – Tous droits réservés</metadata>
+<defs>
+<radialGradient id="o" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#ff8a80"/><stop offset=".45" stop-color="#e02b20"/><stop offset="1" stop-color="#9c140d"/></radialGradient>
+<radialGradient id="h" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef1f4"/><stop offset="1" stop-color="#b3bec9"/></radialGradient>
+</defs>
+<!-- angle H-O-H : 104,5° -->
+<g stroke="#5b6875" stroke-width="30" stroke-linecap="round"><path d="M476 372 270 213"/><path d="M476 372 682 213"/></g>
+<circle cx="270" cy="213" r="98" fill="url(#h)" stroke="#6b7884" stroke-width="5"/>
+<circle cx="682" cy="213" r="98" fill="url(#h)" stroke="#6b7884" stroke-width="5"/>
+<circle cx="476" cy="372" r="140" fill="url(#o)" stroke="#7d0f09" stroke-width="5"/>
+<g font-family="Arial, 'Liberation Sans', sans-serif" font-weight="700" text-anchor="middle">
+<text x="270" y="250" font-size="104" fill="#1d2a36">H</text><text x="682" y="250" font-size="104" fill="#1d2a36">H</text>
+<text x="476" y="419" font-size="132" fill="#fff">O</text>
+<text x="476" y="720" font-size="170" fill="#1d2a36">H<tspan font-size="112" dy="34">2</tspan><tspan dy="-34" fill="#c8231a">O</tspan></text></g>
+</svg>
