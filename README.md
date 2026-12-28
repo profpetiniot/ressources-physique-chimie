@@ -4,7 +4,7 @@ Site pédagogique : https://profpetiniot.github.io/ressources-physique-chimie/
 
 ## Copyright
 
-Tous les documents portent la mention « © 2026 Claude PETINIOT – Tous droits réservés » : en bas de chaque page des PDF, en pied de page des pages web, et dans les images SVG. Après avoir ajouté un document, lancer `python3 outils/copyright.py` depuis la racine du dépôt (le script ignore les documents déjà marqués).
+Tous les documents portent la mention « © 2026 Claude PETINIOT – Tous droits réservés » (« © 2027 … » pour ceux ajoutés à partir du 1er janvier 2027) : en bas de chaque page des PDF, en pied de page des pages web, et dans les images SVG. Après avoir ajouté un document, lancer `python3 outils/copyright.py` depuis la racine du dépôt (le script ignore les documents déjà marqués).
 
 ## Accès réservé
 

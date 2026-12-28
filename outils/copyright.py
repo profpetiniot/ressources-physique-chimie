@@ -14,8 +14,17 @@ Utilisation (depuis la racine du dépôt) :
 Dépendances : pypdf et reportlab (pip install pypdf reportlab).
 """
 import io, os, re, subprocess, sys
+from datetime import date
 
-MENTION = "© 2026 Claude PETINIOT – Tous droits réservés"
+
+def mention_du(jour):
+    """Mention à poser sur un document marqué ce jour-là : 2027 à partir du 1er janvier 2027
+    (consigne de l'enseignant). Les documents déjà marqués 2026 gardent leur date."""
+    annee = 2027 if jour >= date(2027, 1, 1) else 2026
+    return f"© {annee} Claude PETINIOT – Tous droits réservés"
+
+
+MENTION = mention_du(date.today())         # repris par outils/chiffrement.py
 AUTEUR = "Claude PETINIOT"
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPERE_PDF = "/CopyrightPetiniot"          # marqueur dans les métadonnées du PDF

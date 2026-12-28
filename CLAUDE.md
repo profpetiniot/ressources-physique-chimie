@@ -6,7 +6,12 @@ Site pédagogique de physique-chimie (collège), publié avec GitHub Pages.
 
 Tous les documents du site portent la mention :
 
-    © 2026 Claude PETINIOT – Tous droits réservés
+    © 2026 Claude PETINIOT – Tous droits réservés      (documents marqués jusqu'au 31 décembre 2026)
+    © 2027 Claude PETINIOT – Tous droits réservés      (tout copyright ajouté à partir du 1er janvier 2027)
+
+Les documents déjà marqués 2026 gardent leur date. `outils/copyright.py` choisit l'année d'après la date du jour
+(`mention_du`) et `outils/chiffrement.py` conserve l'année du document qu'il rechiffre. Pour une mention écrite à la main
+(script de dessin, JS, page HTML), vérifier la date du jour. Un PDF fourni avec sa propre mention n'est pas retouché : vérifier son année.
 
 - **PDF** : la mention figure en bas à droite de **chaque page**.
 - **Pages HTML** : mention visible en pied de page + balises `<meta name="author">` et `<meta name="copyright">`.

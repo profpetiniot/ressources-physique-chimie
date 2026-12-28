@@ -32,6 +32,7 @@ outils/alleger_pdf.py sur ce PDF, et enfin « chiffrer ».
 import base64, getpass, glob, html, json, os, re, secrets, sys
 from hashlib import pbkdf2_hmac
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from copyright import MENTION   # outils/copyright.py : année selon la date du jour
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSSIERS = ("interactif", "methodes", "chasse-au-tresor", "blackout-lumen-city", "mission-neovia")
@@ -39,7 +40,6 @@ ENIGMES = ("chasse-au-tresor/js/enigmes.js", "blackout-lumen-city/js/enigmes.js"
 ACCES = os.path.join(RACINE, "acces.js")
 ITER = 600000
 TEMOIN_TEXTE = "acces-ok"
-MENTION = "© 2026 Claude PETINIOT – Tous droits réservés"
 REPERE_HTML = 'id="page-chiffree"'
 REPERE_JS = "// CONTENU-CHIFFRE"
 REPERE_PDF = b"PC-CHIFFRE-1\n"   # début d'un PDF chiffré
@@ -115,16 +115,22 @@ def titre_de(source):
     m = re.search(r"<title>(.*?)</title>", source, re.S | re.I)
     return html.unescape(m.group(1).strip()) if m else "Ressource réservée"
 
+def mention_de(source):
+    """Mention déjà portée par le document (il garde son année quand on le rechiffre), sinon celle du jour."""
+    m = re.search(r"© \d{4} Claude PETINIOT – Tous droits réservés", source)
+    return m.group(0) if m else MENTION
+
 def page_chiffree(cle, source, chemin):
     iv, donnees = chiffrer_octets(cle, source.encode("utf-8"))
     prof = os.path.relpath(RACINE, os.path.dirname(chemin)).replace(os.sep, "/")
     titre = html.escape(titre_de(source))
+    mention = mention_de(source)
     return (
         '<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8">\n'
         f'<script src="{prof}/acces.js" data-chiffre></script>\n'
         '<meta name="robots" content="noindex, nofollow">\n'
         '<meta name="author" content="Claude PETINIOT">\n'
-        f'<meta name="copyright" content="{MENTION}">\n'
+        f'<meta name="copyright" content="{mention}">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{titre}</title>\n'
         f'<link rel="icon" href="{prof}/favicon.ico?v=5" sizes="any">\n'
@@ -133,7 +139,7 @@ def page_chiffree(cle, source, chemin):
         '<!-- Ressource réservée : son contenu est chiffré (AES-256-GCM). Le mot de passe permet de la déchiffrer. -->\n'
         f'<script type="text/plain" {REPERE_HTML} data-iv="{b64(iv)}">{b64(donnees)}</script>\n'
         f'<noscript><p style="font-family:system-ui,sans-serif;padding:24px">Ressource réservée : activez JavaScript et saisissez le mot de passe pour l\'ouvrir.</p></noscript>\n'
-        f'<footer style="text-align:center;font:12px system-ui,sans-serif;color:#7a8b99;padding:12px">{MENTION}</footer>\n'
+        f'<footer style="text-align:center;font:12px system-ui,sans-serif;color:#7a8b99;padding:12px">{mention}</footer>\n'
         '</body></html>\n'
     )
 
@@ -144,7 +150,7 @@ def module_chiffre(cle, source, chemin):
     iv, donnees = chiffrer_octets(cle, source.encode("utf-8"))
     prof = os.path.relpath(RACINE, os.path.dirname(chemin)).replace(os.sep, "/")
     return (
-        f"/* {MENTION} */\n{REPERE_JS} : énoncés de l'escape game, chiffrés (AES-256-GCM). Voir outils/chiffrement.py.\n"
+        f"/* {mention_de(source)} */\n{REPERE_JS} : énoncés de l'escape game, chiffrés (AES-256-GCM). Voir outils/chiffrement.py.\n"
         f'import {{ dechiffrerModule }} from "{prof}/acces-module.js";\n'
         f'const m = await dechiffrerModule("{b64(iv)}", "{b64(donnees)}", import.meta.url);\n'
         f"export const {{ {', '.join(noms)} }} = m;\n"
