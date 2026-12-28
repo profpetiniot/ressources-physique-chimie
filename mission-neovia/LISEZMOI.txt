@@ -11,7 +11,6 @@ Contenu du dossier
   test-connexion.html  test pas à pas de l'installation
   database.rules.json  règles de sécurité FUSIONNÉES (chasse au trésor + Blackout + Néovia) à coller dans Firebase
   img/neovia/          images 3D calculées avec Blender pour le site (outils/decors_neovia/), sans image ni modèle de tiers
-  img/*.webp           anciennes photographies libres de droits fournies par l'enseignant (plus utilisées par le jeu)
   css/ et js/          mise en page, énigmes et connexion ; js/moteur.js anime les décors (WebGL)
   js/config.js         LE SEUL FICHIER À MODIFIER (mode et réglages Firebase)
 
