@@ -1,8 +1,8 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés
    Fonctions communes : carte de la vallée en direct, chronomètre, messages d'erreur. */
-import { PALETTE } from "./scenes.js";
-const calme = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+import { PALETTE } from "./scenes.js?v=2";
 import { ENIGMES } from "./enigmes.js";
+import { VERSION } from "./decors.js?v=1";
 
 export const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -17,67 +17,43 @@ export function classer(teams) {
     .sort((a, b) => (b.stage - a.stage) || ((a.stamps?.[a.stage] || a.createdAt || 0) - (b.stamps?.[b.stage] || b.createdAt || 0)));
 }
 
-/* Position des 5 sites sur la carte de la vallée (viewBox 900 × 520). */
-const SITES = [[130, 330], [300, 215], [470, 345], [640, 210], [790, 320]];
+/* Position des 5 sites sur la vue aérienne de la vallée (en % de l'image). */
+const SITES = [[15, 74], [31, 56], [54, 86], [83, 68], [51, 41]];
+const CHEMIN = "M15 74 C 17 62, 23 57, 31 56 S 38 84, 54 86 S 78 82, 83 68 S 66 46, 51 41";
 
-/* La carte de la vallée : la vallée verdit jusqu'au site le plus avancé ; chaque équipe a sa couleur et sa ligne de progression.
-   Elle n'affiche jamais les codes ni les réponses. */
+/* Le plan de la vallée : une vue aérienne qui verdit autour des sites convertis par l'équipe la plus avancée.
+   Chaque équipe a sa couleur et se déplace d'un site à l'autre. Le plan n'affiche jamais les codes ni les réponses. */
 export function rendreCarte(conteneur, teams, monId, gagnantId) {
   const liste = classer(teams);
   /* couleur de chaque équipe : par ordre de création, identique sur tous les écrans */
   const ordre = Object.entries(teams || {}).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0) || (a[0] < b[0] ? -1 : 1));
   const couleurs = Object.fromEntries(ordre.map(([id], i) => [id, PALETTE[i % PALETTE.length]]));
-  const couleurEquipe = (t) => couleurs[t.id];
-  const meilleur = liste.reduce((m, t) => Math.max(m, t.stage || 0), 0);
-  /* frontière entre la vallée verte et la vallée desséchée (en x) */
-  const front = meilleur <= 0 ? 0 : meilleur >= 5 ? 900 : (SITES[meilleur - 1][0] + SITES[meilleur][0]) / 2;
-  const f = (front / 900).toFixed(3), f2 = front <= 0 ? "0.000" : Math.min(1, +f + .03).toFixed(3);
-  let s = `<svg class="carte-svg" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" role="img" aria-label="Carte de la vallée de Néovia : ${meilleur} site(s) débloqué(s) sur 5">
-   <defs><linearGradient id="cciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f7"/><stop offset="1" stop-color="#eef7fb"/></linearGradient>
-   <linearGradient id="csol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${front <= 0 ? "#d4bf8e" : "#3cbf72"}"/><stop offset="${f}" stop-color="${front <= 0 ? "#d4bf8e" : "#79cf7c"}"/><stop offset="${f2}" stop-color="#d4bf8e"/><stop offset="1" stop-color="#c2a676"/></linearGradient>
-   <linearGradient id="csol2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${front <= 0 ? "#c8ad7b" : "#2fa862"}"/><stop offset="${f}" stop-color="${front <= 0 ? "#c8ad7b" : "#5fbd6c"}"/><stop offset="${f2}" stop-color="#c8ad7b"/><stop offset="1" stop-color="#b39462"/></linearGradient></defs>
-   <rect width="900" height="520" fill="url(#cciel)"/>
-   <path d="M0 175 L110 95 L210 150 L320 70 L440 140 L560 80 L670 150 L790 60 L900 120 V520 H0Z" fill="#9fb8c4" opacity=".5"/>
-   <path d="M0 255 C150 205 300 270 450 235 C620 195 760 260 900 225 V520 H0Z" fill="url(#csol)"/>
-   <path d="M0 400 C190 360 330 420 500 385 C660 350 780 405 900 375 V520 H0Z" fill="url(#csol2)"/>
-   <path d="M-10 470 C160 430 300 480 470 452 C640 425 780 470 910 448" fill="none" stroke="#4aa9e0" stroke-width="9" opacity=".75"/>`;
-  /* arbres dans la partie verte, craquelures dans la partie sèche */
-  [[40, 270], [75, 285], [210, 262], [245, 275], [370, 250], [410, 262], [540, 240], [575, 252], [700, 236], [735, 248], [850, 232]].forEach(([x, y]) => {
-    s += x < front ? `<path d="M${x} ${y} l9 -26 l9 26z" fill="#2c8a52"/><rect x="${x + 7.5}" y="${y}" width="3" height="6" fill="#6b4f2a"/>`
-                   : `<path d="M${x} ${y + 2} l6 -5 l5 4 l7 -6" fill="none" stroke="#8a6d45" stroke-width="2"/>`;
-  });
-  /* éoliennes dans la partie verte */
-  [[215, 175], [560, 168]].forEach(([x, y]) => {
-    if (x < front) s += `<g transform="translate(${x} ${y})"><rect x="-2" y="0" width="4" height="46" fill="#fff" stroke="#9fb8c4"/><g><path d="M0 0 L-3 -24 L3 -24Z M0 0 L21 12 L18 17Z M0 0 L-21 12 L-18 17Z" fill="#fff" stroke="#12324a" stroke-width="1.2"/>${calme() ? "" : '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>'}</g></g>`;
-  });
-  s += `<path d="${SITES.map(([x, y], i) => (i ? "L" : "M") + x + " " + y).join(" ")}" fill="none" stroke="#12324a" stroke-width="3" stroke-dasharray="8 8" opacity=".45"/>`;
-  ENIGMES.forEach((e, i) => {
-    const [x, y] = SITES[i], on = meilleur > i;
-    s += `<g transform="translate(${x} ${y})"><circle r="30" fill="${on ? "#1f9d5c" : "#ffffff"}" stroke="#12324a" stroke-width="3"/>
-     <text y="9" text-anchor="middle" font-size="25" font-weight="800" fill="${on ? "#fff" : "#12324a"}">${e.n}</text>
-     <rect x="-92" y="40" width="184" height="44" rx="12" fill="#fff" opacity=".93"/>
-     <text y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#12324a">${esc(e.zone)}</text>
-     <text y="77" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" fill="${on ? "#1f9d5c" : "#a0743a"}">${on ? "CONVERTI" : "À CONVERTIR"}</text></g>`;
-  });
+  const meilleur = Math.min(5, liste.reduce((m, t) => Math.max(m, t.stage || 0), 0));
+  let plan = conteneur.querySelector(".plan");
+  if (!plan) {      // construit une seule fois : les changements suivants sont animés
+    conteneur.innerHTML = `<div class="carte-grille"><div class="plan" role="img"><img src="img/neovia/carte-avant.webp?v=${VERSION}" alt="" decoding="async"><img class="verte" src="img/neovia/carte-apres.webp?v=${VERSION}" alt="" decoding="async">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="trace" d="${CHEMIN}"/></svg><div class="plan-titre"></div>
+      ${ENIGMES.map((e, i) => `<div class="repere" data-n="${e.n}" style="left:${SITES[i][0]}%;top:${SITES[i][1]}%"><i>${e.n}</i><span>${esc(e.zone)}<small></small></span></div>`).join("")}<div class="jetons"></div></div>
+      <ol class="equipes" aria-label="Avancement des équipes"></ol></div>`;
+    plan = conteneur.querySelector(".plan"); void plan.offsetWidth;
+  }
+  plan.setAttribute("aria-label", `Plan de la vallée de Néovia : ${meilleur} site(s) converti(s) sur 5`);
+  plan.dataset.fait = meilleur; for (let i = 1; i <= 5; i++) plan.style.setProperty(`--r${i}`, meilleur >= 5 ? "90%" : i <= meilleur ? "23%" : "0%");
+  plan.querySelector(".plan-titre").innerHTML = `Vallée de Néovia <b>${meilleur}<small>/5</small></b> site${meilleur > 1 ? "s" : ""} converti${meilleur > 1 ? "s" : ""}`;
+  plan.querySelectorAll(".repere").forEach(r => { const ok = r.dataset.n <= meilleur; r.classList.toggle("ok", ok); r.querySelector("small").textContent = ok ? "converti" : "à convertir"; });
   /* jetons : chaque équipe se tient près du site sur lequel elle travaille */
-  const parSite = {};
-  liste.forEach(t => { const k = Math.min(t.stage || 0, 4); (parSite[k] ||= []).push(t); });
-  Object.entries(parSite).forEach(([k, eqs]) => {
-    const [x, y] = SITES[k];
-    eqs.slice(0, 12).forEach((t, j) => {
-      const c = couleurEquipe(t), ang = -2.6 + j * .45, rx = x + Math.cos(ang) * 46, ry = y + Math.sin(ang) * 46;
-      s += `<circle cx="${rx.toFixed(0)}" cy="${ry.toFixed(0)}" r="${t.id === monId ? 10 : 8}" fill="${c}" stroke="${t.id === monId ? "#12324a" : "#fff"}" stroke-width="2.5"><title>${esc(t.name)}</title></circle>`;
-    });
+  const jetons = plan.querySelector(".jetons"), place = {}, vus = new Set();
+  liste.forEach(t => {
+    const k = Math.min(t.stage || 0, 4), j = place[k] = (place[k] ?? -1) + 1; if (j >= 12) return; vus.add(t.id);
+    let e = [...jetons.children].find(x => x.dataset.id === t.id); if (!e) { e = document.createElement("i"); e.dataset.id = t.id; jetons.append(e); }
+    const an = -2.7 + j * .46; e.title = t.name; e.className = t.id === monId ? "moi" : ""; e.style.cssText = `--c:${couleurs[t.id]};left:${SITES[k][0]}%;top:${SITES[k][1]}%;--dx:${(Math.cos(an) * 1).toFixed(2)};--dy:${(Math.sin(an) * 1).toFixed(2)}`;
   });
-  s += `<text x="24" y="38" font-size="20" font-weight="800" fill="#12324a">Vallée de Néovia · ${meilleur} site${meilleur > 1 ? "s" : ""} converti${meilleur > 1 ? "s" : ""} sur 5</text></svg>`;
-  const lignes = liste.length ? liste.map(t => {
-    const c = couleurEquipe(t), k = t.stage || 0;
-    return `<li class="eq${t.id === monId ? " moi" : ""}"><span class="pt" style="background:${c}"></span>
-      <div><b>${esc(t.name)}${t.id === gagnantId ? " 🏆" : ""}${t.id === monId ? ` <small class="vous">vous</small>` : ""}</b>
-      <small>${k >= 5 ? "vallée convertie !" : `site ${k + 1} en cours`}</small>
-      <div class="prog">${[1, 2, 3, 4, 5].map(i => `<span${i <= k ? ` style="background:${c}"` : ""}></span>`).join("")}</div></div><span class="nb">${k}/5</span></li>`;
+  [...jetons.children].forEach(x => { if (!vus.has(x.dataset.id)) x.remove(); });
+  conteneur.querySelector(".equipes").innerHTML = liste.length ? liste.map(t => {
+    const k = t.stage || 0;
+    return `<li class="${t.id === monId ? "moi" : ""}" style="--c:${couleurs[t.id]}"><span class="pt"></span><div><b>${esc(t.name)}${t.id === gagnantId ? " 🏆" : ""}${t.id === monId ? ` <small class="vous">vous</small>` : ""}</b>
+      <small>${k >= 5 ? "vallée convertie !" : `site ${k + 1} en cours`}</small><div class="prog">${[1, 2, 3, 4, 5].map(i => `<span${i <= k ? ' class="ok"' : ""}></span>`).join("")}</div></div><span class="nb">${k}<small>/5</small></span></li>`;
   }).join("") : `<li class="vide">Aucune équipe pour le moment.</li>`;
-  conteneur.innerHTML = `<div class="carte-grille"><div class="carte-plan">${s}</div><ol class="brigades" aria-label="Avancement des équipes">${lignes}</ol></div>`;
 }
 
 export function messageErreur(err) {

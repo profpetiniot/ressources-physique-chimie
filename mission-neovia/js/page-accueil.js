@@ -1,10 +1,12 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
 import { connecter, identite } from "./backend.js";
-import { SCENE_ACCUEIL } from "./scenes.js";
-import { nomValide, messageErreur } from "./common.js";
+import { creerDecor, titreAnime, precharger, decorDuSite, partir } from "./scenes.js?v=2";
+import { nomValide, messageErreur } from "./common.js?v=2";
 
 const $ = (s) => document.querySelector(s);
-$("#scene-accueil").innerHTML = SCENE_ACCUEIL();
+const D = creerDecor({ calage: .5 }); D.decrire("accueil", false);
+D.poser("accueil", 0).then(() => precharger(decorDuSite(1)), () => {});
+titreAnime($("#titre"), $("#titre").textContent);
 const erreur = (m) => { const e = $("#erreur"); e.textContent = m || ""; e.classList.toggle("cache", !m); };
 
 if (new URLSearchParams(location.search).has("nouvelle")) identite.effacer();
@@ -19,7 +21,7 @@ try {
 
 function montrerLettres(nom, code) {
   $("#nom-final").textContent = nom; $("#code-affiche").textContent = code;
-  $("#choix").classList.add("cache"); $("#lettre").classList.remove("cache"); erreur("");
+  $("#choix").classList.add("cache"); $("#lettre").classList.remove("cache"); $(".chapo").classList.add("cache"); erreur(""); scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 }
 
 $("#form-creer").addEventListener("submit", async (ev) => {
@@ -52,5 +54,5 @@ $("#lettres").addEventListener("click", (ev) => {
   $("#embarquer").disabled = false;
 });
 $("#embarquer").addEventListener("click", () => {
-  identite.ecrire({ ...equipe, lettre }); location.href = "jeu.html";
+  identite.ecrire({ ...equipe, lettre }); partir("jeu.html");
 });

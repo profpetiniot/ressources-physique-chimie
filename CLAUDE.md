@@ -76,7 +76,9 @@ Les escape games apparaissent automatiquement dans le menu « Escape games » du
   Il utilise le même projet Firebase que la chasse au trésor, avec ses données sous la clé `blackout/`.
   Image `blackout-lumen-city/img/lumen-city-jour.jpg` : créée avec Claude (précision de l'enseignant).
 - **« Mission Néovia 2050 : objectif zéro carbone » (3e, chapitres En1, C1, C2, E1, E3 — pas E2, volontairement)** : dossier `mission-neovia/`. Seul `mission-neovia/js/config.js` se règle.
-  Même projet Firebase, données sous la clé `neovia/`. Photos libres de droits fournies par l'enseignant dans `mission-neovia/img/`.
+  Même projet Firebase, données sous la clé `neovia/`.
+  Décors (`mission-neovia/img/neovia/*.webp`, en clair) : images 3D calculées avec Blender pour le site, sans image ni modèle de tiers, générées par `outils/decors_neovia/` (voir son `LISEZMOI.md`) : une même vallée, au même lever de Soleil, en deux versions (avant / après conversion). `js/decors.js` est écrit par `installer.py` ; l'animation est dans `js/moteur.js` (WebGL, repli en simples fondus sans carte graphique : ajouter `#webgl` à l'adresse pour le forcer) et la mise en scène dans `js/scenes.js` et `js/page-jeu.js`. Après un changement, augmenter les `?v=` (le même numéro partout pour un même module, sinon il serait chargé deux fois).
+  Les anciennes photos libres de droits de l'enseignant sont encore dans `mission-neovia/img/` (racine), mais le jeu ne les utilise plus.
 - Règles Firebase : `mission-neovia/database.rules.json` est le fichier **fusionné** (règles de la chasse au trésor et du blackout à l'identique + celles de Néovia). C'est lui qu'il faut publier dans Firebase ; ne plus republier `chasse-au-tresor/database.rules.json` ni `blackout-lumen-city/database.rules.json`, qui effaceraient les règles des autres jeux.
 - Les jeux d'évasion ne figurent pas dans `sitemap.xml` (pages réservées).
 
