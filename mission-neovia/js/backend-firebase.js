@@ -35,7 +35,10 @@ export async function createTeam(name) {
   let code = null;
   for (let essai = 0; essai < 12 && !code; essai++) {
     const c = alea(4, "ABCDEFGHJKLMNPQRSTUVWXYZ");
-    try { await F.set(ref("joinCodes/" + c), teamId); code = c; } catch { /* code déjà pris : on en tire un autre */ }
+    try { await F.set(ref("joinCodes/" + c), teamId); code = c; }
+    catch (e) {   // code déjà pris : on en tire un autre ; sinon (règles Firebase non publiées, par exemple), on montre la vraie erreur
+      if (!await F.get(ref("joinCodes/" + c)).then(s => s.exists(), () => false)) throw e;
+    }
   }
   if (!code) throw new Error("code-impossible");
   await F.set(ref("members/" + uid), teamId);
