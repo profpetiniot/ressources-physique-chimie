@@ -30,12 +30,16 @@ export async function init({ admin = false } = {}) {
 }
 export const serverNow = () => Date.now() + decalage;
 
-export async function createTeam(name) {
-  const teamId = "T" + alea(8, "abcdefghijklmnopqrstuvwxyz0123456789");
+/* taille : nombre de joueurs (2, 3 ou 4), inscrit dans l'identifiant de l'équipe (voir repartition.js) */
+export async function createTeam(name, taille = 4) {
+  const teamId = `T${taille}_` + alea(8, "abcdefghijklmnopqrstuvwxyz0123456789");
   let code = null;
   for (let essai = 0; essai < 12 && !code; essai++) {
     const c = alea(4, "ABCDEFGHJKLMNPQRSTUVWXYZ");
-    try { await F.set(ref("joinCodes/" + c), teamId); code = c; } catch { /* code déjà pris : on en tire un autre */ }
+    try { await F.set(ref("joinCodes/" + c), teamId); code = c; }
+    catch (e) {   // code déjà pris : on en tire un autre ; sinon (règles Firebase non publiées, par exemple), on montre la vraie erreur
+      if (!await F.get(ref("joinCodes/" + c)).then(s => s.exists(), () => false)) throw e;
+    }
   }
   if (!code) throw new Error("code-impossible");
   await F.set(ref("members/" + uid), teamId);

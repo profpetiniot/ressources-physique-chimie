@@ -111,6 +111,13 @@ main { width: min(1360px, 100%); margin: 0 auto; padding: 1.3rem; flex: 1; }
 .champ input.code { font-family: var(--titre); font-size: 1.7rem; letter-spacing: .3em; text-transform: uppercase; text-align: center; }
 .alerte { background: #FFF0C2; border-left: 8px solid var(--soleil); border-radius: 10px; padding: .6rem .9rem; margin: 0 0 1rem; font-size: .95rem; }
 .alerte.erreur { background: #FFE0DA; border-color: var(--corail); }
+/* nombre de joueurs de l'équipe */
+.taille { border: 0; padding: 0; margin: 0 0 1rem; } .taille legend { font-weight: 700; margin-bottom: .35rem; padding: 0; }
+.taille div { display: flex; gap: .7rem; } .taille label { flex: 1; position: relative; cursor: pointer; }
+.taille input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.taille span { display: block; text-align: center; font-family: var(--titre); font-weight: 700; font-size: 1.5rem; padding: .35rem 0; border: 3px solid #B48A4A; border-radius: 14px; background: #fff; color: var(--nuit); transition: transform .12s, background .15s; }
+.taille label:hover span { background: var(--ecume); } .taille input:focus-visible + span { outline: 4px solid var(--nuit); outline-offset: 2px; }
+.taille input:checked + span { background: linear-gradient(180deg, #4FD8D2, #0D8A8E); border-color: #07565a; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.3); transform: translateY(-3px); }
 .lettres { display: flex; gap: .7rem; margin: .5rem 0 1.2rem; }
 .lettres button { flex: 1; font-family: var(--titre); font-weight: 700; font-size: 2rem; padding: .55rem 0; border-radius: 18px; border: 0; cursor: pointer; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.3); transition: transform .12s, filter .15s; }
 .lettres button[data-l="A"] { background: linear-gradient(180deg, #FF9577, #D8452A); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 6px 0 #8E2A16; }
@@ -142,6 +149,8 @@ main { width: min(1360px, 100%); margin: 0 auto; padding: 1.3rem; flex: 1; }
 .parchemin .sceau { position: absolute; top: -26px; right: 20px; width: 64px; height: 64px; border-radius: 50%; color: #fff; font-family: var(--titre); font-weight: 700; font-size: 2.1rem; display: grid; place-items: center;
   background: radial-gradient(circle at 34% 30%, #FF8B6B, #D23A1E 55%, #8E1F0C); box-shadow: inset 0 0 0 5px rgba(120,20,5,.55), 0 6px 12px rgba(0,0,0,.4); text-shadow: 0 2px 3px rgba(0,0,0,.4); }
 .parchemin h3 { padding-right: 3.8rem; color: var(--bois); font-size: 1.3rem; }
+.documents { display: grid; gap: 2.6rem; } .documents .parchemin + .parchemin { transform: rotate(-.5deg); }
+.parchemin .numero { font-weight: 700; font-size: .85rem; color: #8A5B00; margin: 0 0 .1rem; }
 .parchemin .consigne { font-size: .9rem; color: #6a4a22; margin-bottom: .6rem; }
 .liste { margin: 0 0 .8em; padding-left: 1.2rem; } .liste li { margin-bottom: .4rem; }
 .tab { border-collapse: collapse; margin: .4rem 0 .8rem; width: 100%; background: rgba(255,255,255,.62); }

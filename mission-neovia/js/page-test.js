@@ -1,8 +1,8 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés
    Test pas à pas de l'installation. Chaque ligne passe au vert (réussi) ou au rouge (à corriger). */
 import { CONFIG } from "./config.js";
-import { connecter } from "./backend.js";
-import { messageErreur } from "./common.js";
+import { connecter } from "./backend.js?v=2";
+import { messageErreur } from "./common.js?v=2";
 
 const liste = document.getElementById("resultats");
 const ligne = (texte, etat, detail = "") => { const li = document.createElement("li"); li.className = etat; li.textContent = (etat === "ok" ? "✔ " : "✘ ") + texte + (detail ? " : " + detail : ""); liste.appendChild(li); return etat === "ok"; };

@@ -10,8 +10,8 @@ Contenu du dossier
   prof.html            espace enseignant (démarrer, suivre, réinitialiser, carte à projeter)
   test-connexion.html  test pas à pas de l'installation
   database.rules.json  règles de sécurité FUSIONNÉES (chasse au trésor + Blackout + Néovia) à coller dans Firebase
-  img/                 photographies libres de droits fournies par l'enseignant (plaque et logos floutés)
-  css/ et js/          mise en page, illustrations, énigmes et connexion
+  img/neovia/          images 3D calculées avec Blender pour le site (outils/decors_neovia/), sans image ni modèle de tiers
+  css/ et js/          mise en page, énigmes et connexion ; js/moteur.js anime les décors (WebGL)
   js/config.js         LE SEUL FICHIER À MODIFIER (mode et réglages Firebase)
 
 Le jeu utilise le même projet Firebase que « La chasse au trésor des sciences » et « Blackout sur Lumen City ».
@@ -19,7 +19,13 @@ Ses données sont rangées sous la clé « neovia » : les trois jeux ne se mél
 
 Pour passer en temps réel : suivre le « Guide d'installation » (document Word fourni séparément).
 Ne pas déposer le « Corrigé enseignant » dans le dépôt : il contient les solutions.
-Polices Inter (SIL Open Font License) et JetBrains Mono (licence indiquée dans css/fonts).
+Polices Sora et Inter (SIL Open Font License) et JetBrains Mono (licence indiquée dans css/fonts).
+
+Animations
+  - Décors animés, conversion de chaque site et trajet d'un site à l'autre : environ 12 secondes par site,
+    le bouton « Passer » les accélère. Le chronomètre continue pendant ce temps.
+  - Sur un ordinateur sans carte graphique utilisable, les images s'affichent avec de simples fondus.
+    Si l'appareil demande « moins d'animations », le jeu les réduit aussi.
 
 Limites à connaître
   - Les pages du jeu et le fichier js/enigmes.js sont chiffrés dans le dépôt (voir outils/chiffrement.py) :
@@ -32,3 +38,9 @@ Limites à connaître
   - Données : un identifiant anonyme, le nom d'équipe et l'avancement sont enregistrés dans Firebase (Google,
     base en Europe) le temps de la partie. Réinitialiser le jeu efface les équipes. Voir la page
     « Mentions légales et confidentialité » du site (mentions-legales.html).
+
+Équipes de 2, 3 ou 4 joueurs
+  - Le nombre de joueurs est demandé à la création de l'équipe. Les énigmes, les cartes, les indices et les codes sont les mêmes :
+    seule la répartition des 4 cartes change (à 2 : deux chacun ; à 3 : un élève en a deux, pas toujours le même).
+  - La répartition, site par site, se règle dans js/repartition.js.
+  - Le nombre de joueurs ne peut pas être modifié ensuite : en cas d'erreur, supprimer l'équipe dans l'espace enseignant et la recréer.

@@ -28,9 +28,10 @@ export async function init() {
 }
 export const serverNow = () => Date.now();
 
-export async function createTeam(name) {
+/* taille : nombre de joueurs (2, 3 ou 4), inscrit dans l'identifiant de l'équipe (voir repartition.js) */
+export async function createTeam(name, taille = 4) {
   const db = lire();
-  const teamId = "T" + alea(8, "abcdefghijklmnopqrstuvwxyz0123456789");
+  const teamId = `T${taille}_` + alea(8, "abcdefghijklmnopqrstuvwxyz0123456789");
   let code; do { code = alea(4, "ABCDEFGHJKLMNPQRSTUVWXYZ"); } while (db.joinCodes[code]);
   db.joinCodes[code] = teamId; db.members[uid] = teamId;
   db.teams[teamId] = { name, stage: 0, createdAt: Date.now() };

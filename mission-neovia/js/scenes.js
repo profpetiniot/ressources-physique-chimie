@@ -1,89 +1,63 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés
-   Illustrations de « Mission Néovia 2050 » : photographies libres de droits fournies par l'enseignant (dossier img/,
-   plaque d'immatriculation et logos floutés), carte de la vallée et animations originales en SVG.
-   Animations coupées si l'appareil demande « moins d'animations ». */
+   Mise en scène de « Mission Néovia 2050 » : images 3D calculées avec Blender pour le site (outils/decors_neovia/),
+   animées par js/moteur.js. Aucune image de tiers. Animations réduites si l'appareil le demande. */
 import { ENIGMES } from "./enigmes.js";
-
-const calme = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+import { Decor, precharger, calme } from "./moteur.js?v=1";
+export { precharger, calme };
 
 /* Couleurs des équipes, attribuées dans l'ordre de création (voir common.js). */
-export const PALETTE = ["#1f9d5c", "#2f7fd6", "#e08a1e", "#9b4fd0", "#d64545", "#0f9fa8", "#c2a100", "#e0569b", "#5a6b7d", "#7cb82f"];
+export const PALETTE = ["#7fd1a0", "#6fb4ff", "#ffb35c", "#c79bff", "#ff8a7a", "#5fd6d9", "#f2dc6a", "#ff9ecb", "#b4c4d2", "#c3e86b"];
 
-/* Cadrage de chaque photo (certaines sont verticales) : point de l'image à garder au centre. */
-const CADRAGE = { "maison": "50% 60%", "cheminee": "75% 52%", "voiture-electrique": "50% 74%", "terre-assechee": "50% 55%", "buanderie": "50% 50%", "ville-verte": "50% 55%" };
-const DESCRIPTION = {
-  "maison": "Maison moderne en bois et brique, au bord d'une forêt de pins",
-  "cheminee": "Haute cheminée industrielle rouge et blanche qui rejette un panache de fumée",
-  "voiture-electrique": "Petite voiture électrique orange vue de l'arrière, inscription « 100% electric »",
-  "terre-assechee": "Sol desséché et craquelé, ville au loin sous un ciel nuageux",
-  "buanderie": "Buanderie avec un lave-linge et un sèche-linge à hublot",
-  "ville-verte": "Ville dans la brume vue à travers une végétation très verte",
+/* image de chaque site (noms donnés dans enigmes.js) → décor animé */
+const DECOR = { "maison": "maison", "cheminee": "cheminee", "voiture-electrique": "garage", "terre-assechee": "climat", "buanderie": "buanderie" };
+export const decorDuSite = (n) => DECOR[ENIGMES[n - 1].image];
+export const DESCRIPTION = {
+  accueil: ["La vallée de Néovia dans la brume : une grande ville au bord d'un lac, au pied de montagnes enneigées", "La vallée de Néovia convertie : prairies vertes, air pur, ville au bord du lac et éoliennes sur les crêtes"],
+  maison: ["Maison de bois et de verre au milieu d'un jardin desséché, volets baissés", "Maison de bois et de verre au milieu d'un jardin vert, volets relevés, grands arbres et bassin d'eau de pluie"],
+  cheminee: ["Centrale thermique au bord d'un lac, haute cheminée rouge et blanche qui rejette un panache de fumée", "Centrale au bord du lac dont la cheminée ne fume plus : ciel dégagé, arbres plantés sur le quai et éoliennes"],
+  garage: ["Garage ouvert au soleil levant, voitures à l'arrêt et borne de recharge éteinte au voyant rouge", "Garage au soleil levant, voitures en charge sur des bornes au voyant vert"],
+  climat: ["Station météo plantée dans la vase craquelée d'un lac asséché, ville au loin dans la brume", "Station météo au bord d'un lac de nouveau rempli, roseaux verts et ville au loin"],
+  buanderie: ["Buanderie d'une maison avec deux machines à hublot anciennes, vue sur une forêt rousse", "Buanderie avec deux machines à hublot neuves, vue sur une forêt verte et des éoliennes"],
 };
-export const photo = (nom, classe = "photo") =>
-  `<img class="${classe}" src="img/${nom}.webp" alt="${DESCRIPTION[nom]}" style="object-position:${CADRAGE[nom]}" decoding="async">`;
-
-/* Scène de chaque site. */
-export const SCENES = Object.fromEntries(ENIGMES.map(e => [e.n, () => photo(e.image)]));
-
-/* Site débloqué : la photo passe au vert et une feuille apparaît. */
-export function sceneRallumage(n) {
-  const e = ENIGMES[n - 1];
-  return `<div class="converti">${photo(e.image)}<div class="converti-voile"></div>
-    <svg class="converti-badge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#1f9d5c"/>
-    <path d="M34 82c0-28 20-44 52-46-2 30-20 48-46 48" fill="#fff"/><path d="M36 84c12-14 24-24 38-32" stroke="#1f9d5c" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>`;
+export function creerDecor(options) {
+  const hote = document.querySelector("#decor"); const d = new Decor(hote, options);
+  d.decrire = (nom, converti) => { hote.setAttribute("role", "img"); hote.setAttribute("aria-label", DESCRIPTION[nom][converti ? 1 : 0]); };
+  window.__decor = d; return d;
 }
 
-export const SCENE_ATTENTE = () => photo("terre-assechee");
-export const SCENE_ACCUEIL = () => photo("terre-assechee");
+/* Titre animé : les mots montent un par un (le texte complet reste lisible par les lecteurs d'écran). */
+export function titreAnime(el, texte) {
+  el.setAttribute("aria-label", texte); el.classList.remove("titre-anime"); void el.offsetWidth;
+  el.replaceChildren(...texte.split(" ").flatMap((m, i) => { const s = document.createElement("span"), b = document.createElement("b"); s.className = "mot"; s.setAttribute("aria-hidden", "true"); b.textContent = m; b.style.setProperty("--i", i); s.append(b); return i ? [document.createTextNode(" "), s] : [s]; }));
+  el.classList.add("titre-anime");
+}
+/* Passage d'une page à l'autre : la brume dorée se referme avant de partir. */
+export function partir(adresse, remplacer = false) {
+  const aller = () => remplacer ? location.replace(adresse) : (location.href = adresse);
+  if (calme()) return aller(); document.body.classList.add("sortie"); setTimeout(aller, 850);
+}
 
-/* Victoire et fin de partie : la ville verte. */
-const WJ = 1200, HJ = 700;
-const villeVerte = (label, extra = "") => `<svg viewBox="0 0 ${WJ} ${HJ}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-  <image href="img/ville-verte.webp" x="0" y="0" width="${WJ}" height="${HJ}" preserveAspectRatio="xMidYMid slice"/>${extra}</svg>`;
-
-export const SCENE_VICTOIRE = () => villeVerte("La vallée de Néovia convertie : une ville verte. Des feuilles lumineuses écrivent le nom de l'équipe gagnante.",
-  `<defs><filter id="nomlueur" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-   <g class="essaim"></g><g class="nom-equipe"></g>`);
-export const SCENE_FIN = () => villeVerte("La vallée de Néovia convertie : une ville verte");
-
-/* Des feuilles lumineuses s'envolent de la forêt et dessinent le nom de l'équipe,
-   puis le nom s'affiche en toutes lettres, bien centré, sur un bandeau sombre et lisible. */
-export function lancerFeuilles(svg, nom) {
-  if (!svg) return;
-  const essaim = svg.querySelector(".essaim"), cadre = svg.querySelector(".nom-equipe");
-  if (!essaim || !cadre) return;
-  const texte = String(nom).toUpperCase().slice(0, 24);
-  const reduit = calme();
-  const c = document.createElement("canvas"), x = c.getContext("2d");
-  let taille = 66;
-  const police = (t) => `800 ${t}px Inter, sans-serif`;
-  x.font = police(taille);
-  while (x.measureText(texte).width > 940 && taille > 26) { taille -= 2; x.font = police(taille); }
-  const largeur = Math.ceil(x.measureText(texte).width), cy = 168;
-  const L = largeur + 20, Hc = Math.round(taille * 1.3);
-  c.width = L; c.height = Hc; x.font = police(taille);
-  x.fillStyle = "#000"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(texte, L / 2, Hc / 2);
-  const d = x.getImageData(0, 0, L, Hc).data;
-  let pas = Math.max(4, Math.round(taille / 16)), pts;
-  do {
-    pts = [];
-    for (let yy = 0; yy < Hc; yy += pas) for (let xx = 0; xx < L; xx += pas) if (d[(yy * L + xx) * 4 + 3] > 140) pts.push([WJ / 2 - L / 2 + xx, cy - Hc / 2 + yy]);
-    pas++;
-  } while (pts.length > 900);
-  pas--;
-  const teintes = ["#b8ffcf", "#8ff0b0", "#e2ffd0"];
-  essaim.innerHTML = pts.map(([px, py], i) => {
-    const sx = 60 + Math.random() * 1080, sy = HJ - 30 - Math.random() * 120, delai = (Math.random() * 1.4).toFixed(2);
-    return `<circle r="${(pas * .38).toFixed(1)}" fill="${teintes[i % 3]}" style="--px:${px}px;--py:${py}px;--sx:${(sx - px).toFixed(0)}px;--sy:${(sy - py).toFixed(0)}px;${reduit ? "" : `animation:envol 2.8s ${delai}s cubic-bezier(.2,.7,.2,1) both`}"/>`;
-  }).join("");
-  /* bandeau : « BRAVO VOUS AVEZ GAGNÉ !!! » puis, juste en dessous, le nom de l'équipe */
-  const TITRE = "BRAVO VOUS AVEZ GAGNÉ !!!", tT = 46;
-  x.font = police(tT); const lt = Math.ceil(x.measureText(TITRE).width);
-  const lb = Math.max(largeur, lt) + 100, haut = 30, bas = cy + Math.round(taille * .75) + 22;
-  cadre.innerHTML = `<rect x="${(WJ - lb) / 2}" y="${haut}" width="${lb}" height="${bas - haut}" rx="30" fill="#06261a" fill-opacity=".82" stroke="#8ff0b0" stroke-opacity=".9" stroke-width="2.5"/>
-    <text x="${WJ / 2}" y="${haut + 52}" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-weight="800" font-size="${tT}" letter-spacing="1" fill="#8ff0b0">${TITRE}</text>
-    <text x="${WJ / 2}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-weight="800" font-size="${taille}" letter-spacing="1" fill="#ffffff" filter="url(#nomlueur)">${esc(texte)}</text>`;
-  cadre.style.opacity = reduit ? "1" : "0";
-  if (!reduit) setTimeout(() => { cadre.style.transition = "opacity 1.2s"; cadre.style.opacity = "1"; essaim.style.transition = "opacity 1.5s"; essaim.style.opacity = ".3"; }, 4300);
+/* Le nom de l'équipe gagnante s'écrit en grains de lumière, montés de la vallée. */
+export function ecrireNom(toile, nom) {
+  const texte = String(nom).toUpperCase().slice(0, 24), L = toile.clientWidth, H = toile.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!L || !H) return;
+  toile.width = L * r; toile.height = H * r; const x = toile.getContext("2d"); x.scale(r, r);
+  const c = document.createElement("canvas"), y = c.getContext("2d", { willReadFrequently: true }); c.width = L; c.height = H;
+  let lignes = [texte], t = Math.min(150, H * .30); const police = (k) => `700 ${k}px Sora, Inter, sans-serif`, large = () => { y.font = police(t); return Math.max(...lignes.map(l => y.measureText(l).width)); };
+  if (L < 760 && texte.includes(" ") && texte.length > 9) { const m = texte.split(" "); let i = 1, best = 1, e = 1e9; for (; i < m.length; i++) { const q = Math.abs(m.slice(0, i).join(" ").length - m.slice(i).join(" ").length); if (q < e) { e = q; best = i; } } lignes = [m.slice(0, best).join(" "), m.slice(best).join(" ")]; }
+  while (large() > L * .90 && t > 18) t -= 2;
+  const cy = (i) => H * .5 + (i - (lignes.length - 1) / 2) * t * 1.14; y.textAlign = "center"; y.textBaseline = "middle"; y.fillStyle = "#fff"; lignes.forEach((l, i) => y.fillText(l, L / 2, cy(i)));
+  const dessinerTexte = (a) => { x.globalAlpha = a; x.globalCompositeOperation = "source-over"; x.font = police(t); x.textAlign = "center"; x.textBaseline = "middle"; x.shadowColor = "rgba(255,214,140,.75)"; x.shadowBlur = t * .28; x.fillStyle = "#fffaf0"; lignes.forEach((l, i) => x.fillText(l, L / 2, cy(i))); x.shadowBlur = 0; x.globalAlpha = 1; };
+  if (calme()) return dessinerTexte(1);
+  const d = y.getImageData(0, 0, L, H).data; let pas = 3, pts; do { pts = []; for (let j = 0; j < H; j += pas) for (let i = 0; i < L; i += pas) if (d[(j * L + i) * 4 + 3] > 130) pts.push([i, j]); pas++; } while (pts.length > 2600);
+  const g = pts.map(([a, b]) => ({ a, b, x0: L * (.05 + Math.random() * .9), y0: H * (1.0 + Math.random() * .25), d: Math.random() * 1500 + a / L * 900, s: .7 + Math.random() * 1.3, p: Math.random() * 6.3, c: Math.random() < .45 ? "255,205,120" : Math.random() < .6 ? "190,255,190" : "255,246,224" }));
+  const t0 = performance.now(), duree = 2600;
+  (function pas_(m) {
+    const e = m - t0; x.clearRect(0, 0, L, H); const net = Math.min(1, Math.max(0, (e - 3700) / 1300)); if (net > 0) dessinerTexte(net); x.globalCompositeOperation = "lighter";
+    for (const q of g) {
+      const k = Math.min(1, Math.max(0, (e - q.d) / duree)), z = 1 - Math.pow(1 - k, 4); if (k <= 0) continue; const o = (1 - z) * 90, sc = .55 + .45 * Math.sin(e / 420 + q.p);
+      const px = q.x0 + (q.a - q.x0) * z + Math.sin(e / 700 + q.p) * o * .6, py = q.y0 + (q.b - q.y0) * z + Math.cos(e / 600 + q.p) * o * .4 - net * 0;
+      x.fillStyle = `rgba(${q.c},${(.85 * Math.min(1, k * 4) * (1 - net * .94) * sc).toFixed(3)})`; const w = q.s * (1.9 - .7 * z); x.beginPath(); x.arc(px, py, w, 0, 6.3); x.fill();
+    }
+    requestAnimationFrame(pas_);
+  })(t0);
 }
