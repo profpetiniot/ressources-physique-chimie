@@ -194,6 +194,7 @@ function creerCarte(r) {
   const carte = el('article', 'resource-card');
   carte.dataset.level = r.niveau;
   carte.dataset.search = r.motsCles || '';
+  if (r.nouvelleLigne) carte.classList.add('nouvelle-ligne'); /* la carte commence une nouvelle ligne */
 
   carte.appendChild(el('div', 'resource-icon ' + type.classe, type.icone));
   const meta = r.niveau + ' · ' + type.etiquette + (r.code ? ' ' + r.code : '');

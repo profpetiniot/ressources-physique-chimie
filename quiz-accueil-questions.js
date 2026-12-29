@@ -278,6 +278,78 @@ Q("6e","B1","À volume égal, lequel de ces métaux est le plus lourd : or (19,3
  ["L'aluminium","L'aluminium est le moins dense des trois : c'est le plus léger à volume égal."],
  ["Ils ont tous la même masse","À volume égal, la masse dépend de la masse volumique du matériau."]);
 
+/* ---------- C1 · Les mélanges ---------- */
+Q("6e","C1","Qu'est-ce qu'un mélange ?",
+ ["Au moins deux substances différentes réunies","Un mélange contient au moins deux substances. Un corps pur n'en contient qu'une seule."],
+ ["Une seule substance","Une seule substance, c'est un corps pur : c'est le contraire d'un mélange."],
+ ["Forcément un liquide","Un mélange peut aussi être solide (l'acier) ou gazeux (l'air)."],
+ ["Forcément une substance colorée","L'eau salée est incolore et c'est pourtant un mélange d'eau et de sel."]);
+Q("6e","C1","Qu'est-ce qu'un mélange aqueux ?",
+ ["Un mélange qui contient de l'eau","L'eau salée, le café et le jus d'orange contiennent de l'eau : ce sont des mélanges aqueux."],
+ ["Un mélange transparent","L'eau boueuse n'est pas transparente, mais elle contient de l'eau : c'est un mélange aqueux."],
+ ["Un mélange sans eau","C'est l'inverse : « aqueux » veut dire « qui contient de l'eau »."],
+ ["De l'eau pure","L'eau pure est un corps pur : elle ne contient qu'une seule substance."]);
+Q("6e","C1","Quand dit-on qu'un mélange est homogène ?",
+ ["Quand on ne peut pas distinguer ses constituants à l'œil nu","C'est le cas de la menthe à l'eau, du café ou de l'eau salée."],
+ ["Quand on distingue au moins un de ses constituants à l'œil nu","C'est la définition d'un mélange hétérogène."],
+ ["Quand il est incolore","La couleur ne compte pas : la menthe à l'eau est verte et homogène."],
+ ["Quand il contient une seule substance","Une seule substance, c'est un corps pur, pas un mélange."]);
+Q("6e","C1","Lequel de ces mélanges est hétérogène ?",
+ ["Le jus d'orange avec pulpe","On distingue les morceaux de pulpe à l'œil nu : le mélange est hétérogène."],
+ ["L'eau salée","Le sel est dissous, on ne le voit pas : l'eau salée est homogène."],
+ ["La menthe à l'eau","On ne distingue pas le sirop de l'eau : la menthe à l'eau est homogène."],
+ ["Le café","On ne distingue pas ses constituants à l'œil nu : le café est homogène."]);
+Q("6e","C1","Pourquoi un soda qui pétille est-il un mélange hétérogène ?",
+ ["Parce qu'on voit les bulles de gaz","On distingue au moins un des constituants à l'œil nu : le gaz, sous forme de bulles."],
+ ["Parce qu'il est sucré","Le sucre est dissous : on ne le voit pas. Ce sont les bulles que l'on distingue."],
+ ["Parce qu'il est coloré","La couleur est la même partout. Ce sont les bulles que l'on distingue."],
+ ["Parce qu'il contient de l'eau","Un mélange qui contient de l'eau est aqueux ; il peut être homogène ou hétérogène."]);
+Q("6e","C1","L'eau et l'huile sont non miscibles. Qu'est-ce que cela signifie ?",
+ ["Elles forment un mélange hétérogène","Elles ne se mélangent pas : on distingue l'huile au-dessus de l'eau."],
+ ["Elles forment un mélange homogène","Ce sont les liquides miscibles, comme l'eau et l'alcool, qui forment un mélange homogène."],
+ ["Elles forment un corps pur","Il y a deux substances : c'est un mélange, pas un corps pur."],
+ ["Elles disparaissent quand on les mélange","Rien ne disparaît : l'eau et l'huile restent toutes les deux visibles."]);
+Q("6e","C1","En quoi consiste la décantation ?",
+ ["À laisser reposer un mélange hétérogène","Les constituants les plus denses tombent au fond, les moins denses montent à la surface."],
+ ["À faire passer un mélange dans un filtre","Cela, c'est la filtration."],
+ ["À chauffer un mélange pour le vaporiser","On chauffe le mélange lors d'une distillation."],
+ ["À agiter un mélange","C'est l'inverse : pour décanter, on ne touche plus au mélange."]);
+Q("6e","C1","Dans une ampoule à décanter, on a mis de l'eau et de l'huile. Quel liquide sort en premier par le robinet du bas ?",
+ ["L'eau, car elle est plus dense","Le liquide le plus dense se trouve en bas, près du robinet : il sort en premier."],
+ ["L'huile, car elle est plus dense","L'huile est moins dense que l'eau : elle se place au-dessus."],
+ ["Les deux en même temps","Après repos, les deux liquides sont séparés : celui du bas sort en premier."],
+ ["Aucun, il faut les filtrer","Un filtre laisse passer les deux liquides. L'ampoule à décanter suffit pour les séparer."]);
+Q("6e","C1","Pendant une filtration, qu'est-ce qui reste dans le filtre ?",
+ ["Les particules solides plus grosses que les trous","Le liquide passe par les trous du filtre, les grosses particules sont retenues."],
+ ["Le liquide","Le liquide traverse le filtre : c'est le filtrat que l'on recueille en dessous."],
+ ["Le sel dissous","Un solide dissous traverse le filtre avec l'eau."],
+ ["Tout le mélange","Le liquide traverse le filtre ; seules les grosses particules restent."]);
+Q("6e","C1","Comment appelle-t-on le liquide recueilli après une filtration ?",
+ ["Le filtrat","Avec un filtre assez fin, le filtrat est homogène."],
+ ["Le distillat","Le distillat est le liquide recueilli après une distillation."],
+ ["Le réfrigérant","Le réfrigérant est la partie du montage de distillation où la vapeur se liquéfie."],
+ ["Le constituant","Un constituant est une des substances du mélange."]);
+Q("6e","C1","On remplace un filtre par un autre dont les trous sont plus petits. La filtration est alors…",
+ ["Plus efficace, mais plus lente","Les petits trous retiennent plus de particules, mais le liquide passe plus lentement."],
+ ["Plus efficace et plus rapide","Plus les trous sont petits, plus le liquide met de temps à passer."],
+ ["Moins efficace, mais plus rapide","C'est ce qui se passe avec des trous plus gros."],
+ ["Identique","La taille des trous change à la fois l'efficacité et la durée."]);
+Q("6e","C1","Quelle méthode permet de séparer l'eau et le sel de l'eau salée ?",
+ ["La distillation","L'eau salée est homogène : on vaporise l'eau, puis on la liquéfie. Le sel reste dans le ballon."],
+ ["La filtration","Le sel est dissous : il traverse le filtre avec l'eau."],
+ ["La décantation","Le sel dissous ne retombe pas au fond, même si on attend longtemps."],
+ ["Aucune, c'est impossible","La distillation permet de séparer les constituants d'un mélange homogène."]);
+Q("6e","C1","Lors d'une distillation, que se passe-t-il dans le réfrigérant ?",
+ ["La vapeur se liquéfie","Refroidie, la vapeur redevient liquide et coule dans l'erlenmeyer : c'est le distillat."],
+ ["Le liquide se vaporise","La vaporisation a lieu dans le ballon, que l'on chauffe."],
+ ["Le liquide gèle","La vapeur est refroidie, mais elle devient seulement liquide."],
+ ["Le sel se dissout","Le sel ne passe pas dans le réfrigérant : il reste dans le ballon."]);
+Q("6e","C1","L'alcool bout à 78 °C et l'eau à 100 °C. Si on distille un mélange d'eau et d'alcool, lequel se vaporise en premier ?",
+ ["L'alcool, car il est plus volatil","La substance qui a la température d'ébullition la plus basse est la plus volatile."],
+ ["L'eau, car elle bout à 100 °C","100 °C est plus haut que 78 °C : l'eau est moins volatile que l'alcool."],
+ ["L'eau, car elle est plus dense","Ce n'est pas la masse volumique qui compte ici, mais la température d'ébullition."],
+ ["Aucun des deux","En chauffant assez, le mélange bout et l'alcool se vaporise en premier."]);
+
 /* ===================================================================== 4e */
 /* ---------- E1 · Rappels d'électricité ---------- */
 Q("4e","E1","Qu'est-ce qu'un dipôle ?",

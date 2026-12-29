@@ -42,6 +42,8 @@ La page de 6e est découpée en trois parties : Chimie, Mécanique et Électrici
 
 La page de 3e est découpée en cinq parties : Énergie, Climat et effet de serre, Électricité, Chimie et Mécanique.
 
+Dans une partie, les cartes se suivent de gauche à droite dans l'ordre de `ressources.js`. Pour qu'une carte commence une nouvelle ligne (premier chapitre d'une nouvelle série, comme C1 en 6e, placé sous B1), lui ajouter le champ `nouvelleLigne: true,`.
+
 ## Fiches méthodes
 
 Les fiches de la section « Méthodes » de l'accueil sont dans `methodes/` (`methode-01-…html` à `methode-07-…html`). Elles utilisent `interactif/style-interactif.css` et `methodes/methodes.css`. Les liens sont écrits directement dans `index.html` (section `id="methodes"`).

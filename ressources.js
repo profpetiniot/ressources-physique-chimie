@@ -19,6 +19,8 @@
                    En 6e : "Chimie", "Mécanique" ou "Électricité".
                    En 4e : "Électricité", "Chimie", "Mécanique" ou "Signaux".
                    En 3e : "Énergie", "Climat et effet de serre", "Électricité", "Chimie" ou "Mécanique".
+   - nouvelleLigne : (facultatif) true pour que la carte commence une nouvelle ligne, tout à gauche
+                   (utile pour le premier chapitre d'une nouvelle série : C1 sous B1, puis C2, C3 à sa droite)
    - titre       : le titre affiché sur la carte
    - description : une ou deux phrases
    - motsCles    : mots que la barre de recherche doit reconnaître (séparés par des espaces)
@@ -334,6 +336,32 @@ const RESSOURCES = [
     liens: {
       escape: [
         { texte: "Lancer la chasse au trésor des sciences", url: "chasse-au-tresor/" }
+      ]
+    }
+  },
+
+  {
+    niveau: "6e",
+    type: "cours",
+    code: "C1",
+    partie: "Chimie",
+    nouvelleLigne: true,
+    titre: "Les mélanges",
+    description: "Chapitre C1 : mélanges homogènes et hétérogènes, et trois méthodes pour séparer leurs constituants : la décantation, la filtration et la distillation.",
+    motsCles: "cours mélange mélanges homogène hétérogène aqueux corps pur miscible non miscible décantation ampoule à décanter filtration filtre filtrat distillation distillat réfrigérant erlenmeyer volatil eau salée eau boueuse simulation animation",
+    liens: {
+      pdf: "pdf/C1-les-melanges-6e.pdf",
+      carte: "interactif/C1-carte-mentale-les-melanges-6e.html",
+      activite: "interactif/C1-activite-les-melanges-6e.html",
+      quiz: "interactif/C1-quiz-les-melanges-6e.html",
+      exercices: "interactif/C1-exercices-les-melanges-6e.html",
+      simulation: [
+        { texte: "Simulation : la filtration", url: "interactif/C1-simulation-filtration-6e.html" },
+        { texte: "Simulation : la distillation", url: "interactif/C1-simulation-distillation-6e.html" }
+      ],
+      animation: [
+        { texte: "Animation : homogène ou hétérogène ?", url: "interactif/C1-animation-homogene-heterogene-6e.html" },
+        { texte: "Animation : la décantation", url: "interactif/C1-animation-decantation-6e.html" }
       ]
     }
   },
