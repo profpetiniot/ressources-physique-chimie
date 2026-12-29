@@ -1,5 +1,5 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
-import { connecter, identite } from "./backend.js";
+import { connecter, identite } from "./backend.js?v=2";
 import { SCENE_VICTOIRE, SCENE_FIN, imageZone } from "./scenes.js?v=5";
 import { rendreRegate, messageErreur, esc } from "./common.js?v=5";
 

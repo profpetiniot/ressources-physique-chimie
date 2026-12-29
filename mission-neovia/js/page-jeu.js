@@ -1,7 +1,8 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
-import { connecter, identite } from "./backend.js";
+import { connecter, identite } from "./backend.js?v=2";
 import { ENIGMES, SEL } from "./enigmes.js";
 import { creerDecor, decorDuSite, precharger, titreAnime, partir, calme } from "./scenes.js?v=2";
+import { tailleEquipe, cartesDe } from "./repartition.js?v=1";
 import { sha256 } from "./sha256.js";
 import { rendreCarte, mmss, messageErreur, esc } from "./common.js?v=2";
 
@@ -24,6 +25,23 @@ function majSites(stage) {
   $("#co2").style.setProperty("--niveau", taux / 100); $("#co2-valeur").textContent = `${taux} %`;
   $("#co2").setAttribute("aria-label", `Émissions de CO₂ de la vallée : ${taux} %`);
 }
+
+/* Les cartes du joueur (une ou deux selon le nombre de joueurs). */
+const taille = tailleEquipe(id.teamId);
+function rendreCartes(n) {
+  const cartes = cartesDe(n, id.lettre, taille).map(l => ENIGMES[n - 1].cartes[l]), deux = cartes.length > 1;
+  const reste = deux ? "les deux autres" : "les trois autres", qui = taille === 2 ? "L'autre élève de l'équipe a" : "Les autres élèves de l'équipe ont";
+  $("#documents").classList.toggle("deux", deux); $("#documents").scrollTop = 0;
+  $("#documents").innerHTML = cartes.map((c, i) => `<article class="carte-joueur" aria-labelledby="doc-${i}">
+    <header><div class="sceau">${esc(id.lettre)}</div><div>${deux ? `<p class="numero">Carte ${i + 1} sur 2</p>` : ""}<h3 id="doc-${i}">${c.titre}</h3>
+      ${i ? "" : `<p class="consigne">${deux ? "Vous avez deux cartes." : "Cette carte est la vôtre."} ${qui} ${reste}.</p>`}</div></header>
+    <div class="contenu">${c.html}</div></article>`).join("");
+  requestAnimationFrame(majSuite);
+}
+/* Deux cartes trop hautes pour l'écran : un bouton signale qu'il y a une suite. */
+const majSuite = () => { const d = $("#documents"); $("#suite").classList.toggle("cache", d.scrollHeight - d.clientHeight - d.scrollTop < 24); };
+$("#documents").addEventListener("scroll", majSuite, { passive: true }); new ResizeObserver(majSuite).observe($("#documents"));
+$("#suite").addEventListener("click", () => $("#documents").scrollTo({ top: $("#documents").scrollHeight, behavior: calme() ? "auto" : "smooth" }));
 
 let teams = null, game = null, gagnant = null, affichee = 0, verrouJusqu = 0, erreurs = 0, vusIndices = {}, tempsEcoule = false, envoi = false, enSequence = false, parti = false;
 
@@ -113,12 +131,12 @@ async function rendre() {
 
 function afficherEnigme(n) {
   erreurs = 0; verrouJusqu = 0;
-  const e = ENIGMES[n - 1], carte = e.cartes[id.lettre];
+  const e = ENIGMES[n - 1];
   $("#zone-info").textContent = `Site ${n} sur 5 · ${e.zone} · ${e.chapitres}`;
   $("#zone-titre").textContent = e.titre;
   $("#histoire").textContent = e.histoire;
   $("#question").textContent = e.question;
-  $("#carte-lettre").textContent = id.lettre; $("#carte-titre").textContent = carte.titre; $("#carte-contenu").innerHTML = carte.html; $(".carte-joueur").scrollTop = 0;
+  rendreCartes(n);
   $("#message").textContent = ""; $("#message").className = "message";
   const zone = $("#chiffres"); zone.innerHTML = ""; zone.classList.remove("juste");
   for (let i = 0; i < e.chiffres; i++) {

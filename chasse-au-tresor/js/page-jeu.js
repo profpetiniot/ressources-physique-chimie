@@ -1,7 +1,8 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
-import { connecter, identite } from "./backend.js";
+import { connecter, identite } from "./backend.js?v=2";
 import { ENIGMES, SEL } from "./enigmes.js";
 import { SCENES, SCENE_ATTENTE, imageZone, imagePorte } from "./scenes.js?v=5";
+import { tailleEquipe, documentsDe } from "./repartition.js?v=1";
 import { sha256 } from "./sha256.js";
 import { rendreRegate, mmss, messageErreur, esc } from "./common.js?v=5";
 
@@ -16,6 +17,18 @@ if (B.mode === "demo") $("#bandeau-demo").classList.remove("cache");
 
 $("#h-equipe").textContent = id.nom; $("#h-lettre").textContent = id.lettre; $("#h-code").textContent = id.code;
 $("#scene-attente").innerHTML = SCENE_ATTENTE();
+
+/* Les documents du joueur (un ou deux selon la taille de l'équipe). */
+const taille = tailleEquipe(id.teamId);
+function rendreDocuments(n) {
+  const docs = documentsDe(n, id.lettre, taille).map(l => ENIGMES[n - 1].cartes[l]);
+  const reste = docs.length === 1 ? "les trois autres" : "les deux autres", qui = taille === 2 ? "L'autre élève de l'équipe a" : "Les autres élèves de l'équipe ont";
+  $("#documents").innerHTML = docs.map((d, i) => `<article class="parchemin" aria-labelledby="doc-${i}">
+    <div class="sceau">${esc(id.lettre)}</div>${docs.length > 1 ? `<p class="numero">Document ${i + 1} sur ${docs.length}</p>` : ""}
+    <h3 id="doc-${i}">${d.titre}</h3>
+    ${i ? "" : `<p class="consigne">${docs.length === 1 ? "Ce document est le vôtre." : "Vous avez deux documents."} ${qui} ${reste}.</p>`}
+    <div>${d.html}</div></article>`).join("");
+}
 
 let teams = null, game = null, gagnant = null, affichee = 0, verrouJusqu = 0, erreurs = 0, vusIndices = {}, tempsEcoule = false, envoi = false;
 
@@ -80,15 +93,14 @@ $("#agrandir").addEventListener("click", () => {
 
 function afficherEnigme(n) {
   affichee = n; erreurs = 0; verrouJusqu = 0;
-  const e = ENIGMES[n - 1], carte = e.cartes[id.lettre];
+  const e = ENIGMES[n - 1];
   $("#scene-zone").innerHTML = SCENES[n]();
   document.body.style.setProperty("--decor", `url("${imageZone(n - 1)}")`);
-  const parch = $(".parchemin"); parch.style.animation = "none"; void parch.offsetWidth; parch.style.animation = "";
   $("#zone-titre").textContent = `Porte ${n} sur 5 : ${e.zone}`;
   $("#zone-info").textContent = `Chapitre ${e.chapitres}`;
   $("#histoire").textContent = e.histoire;
   $("#question").textContent = e.question;
-  $("#carte-lettre").textContent = id.lettre; $("#carte-titre").textContent = carte.titre; $("#carte-contenu").innerHTML = carte.html;
+  rendreDocuments(n);
   $("#message").textContent = ""; $("#message").className = "message";
   const zone = $("#chiffres"); zone.innerHTML = "";
   for (let i = 0; i < e.chiffres; i++) {

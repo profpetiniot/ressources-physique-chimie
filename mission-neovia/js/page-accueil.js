@@ -1,6 +1,7 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
-import { connecter, identite } from "./backend.js";
+import { connecter, identite } from "./backend.js?v=2";
 import { creerDecor, titreAnime, precharger, decorDuSite, partir } from "./scenes.js?v=2";
+import { tailleEquipe, lettresEquipe } from "./repartition.js?v=1";
 import { nomValide, messageErreur } from "./common.js?v=2";
 
 const $ = (s) => document.querySelector(s);
@@ -19,7 +20,12 @@ try {
   if (deja && deja.lettre) location.replace("jeu.html");
 } catch (e) { erreur(messageErreur(e)); }
 
+/* Lettres proposées et consignes selon le nombre de joueurs. */
 function montrerLettres(nom, code) {
+  const taille = tailleEquipe(equipe.teamId), l = lettresEquipe(taille);
+  document.querySelectorAll("#lettres button").forEach(b => b.classList.toggle("cache", !l.includes(b.dataset.l)));
+  $("#nb-joueurs").textContent = taille; $("#liste-lettres").textContent = `${l.slice(0, -1).join(", ")} ou ${l[taille - 1]}`;
+  $("#regle-cartes").textContent = { 2: "À chaque site, chacun de vous a deux cartes.", 3: "À chaque site, un élève a deux cartes, les autres en ont une.", 4: "Chaque élève a une carte différente." }[taille];
   $("#nom-final").textContent = nom; $("#code-affiche").textContent = code;
   $("#choix").classList.add("cache"); $("#lettre").classList.remove("cache"); $(".chapo").classList.add("cache"); erreur(""); scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 }
@@ -28,8 +34,10 @@ $("#form-creer").addEventListener("submit", async (ev) => {
   ev.preventDefault(); erreur("");
   const nom = nomValide($("#nom-equipe").value);
   if (!nom) return erreur("Le nom de l'équipe doit avoir entre 2 et 24 caractères.");
+  const taille = Number(new FormData(ev.target).get("taille"));
+  if (!taille) return erreur("Indiquez le nombre de joueurs de l'équipe : 2, 3 ou 4.");
   try {
-    const { teamId, code } = await B.createTeam(nom);
+    const { teamId, code } = await B.createTeam(nom, taille);
     equipe = { teamId, nom, code }; montrerLettres(nom, code);
   } catch (e) { erreur(messageErreur(e)); }
 });

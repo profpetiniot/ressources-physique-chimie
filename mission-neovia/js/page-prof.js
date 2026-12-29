@@ -1,6 +1,7 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
-import { connecter } from "./backend.js";
+import { connecter } from "./backend.js?v=2";
 import { ENIGMES } from "./enigmes.js";
+import { tailleEquipe } from "./repartition.js?v=1";
 import { classer, mmss, messageErreur, esc, rendreCarte } from "./common.js?v=2";
 
 const $ = (s) => document.querySelector(s);
@@ -53,7 +54,7 @@ function dessiner() {
       return `<td class="non">${t.stage === i && game.state === "running" ? "en cours" : "–"}</td>`;
     }).join("");
     const ind = ENIGMES.map((_, i) => (t.hints && t.hints[i + 1]) || 0);
-    return `<tr class="${t.id === winner ? "gagnante" : ""}"><td><b>${esc(t.name)}</b>${t.id === winner ? " 🏆" : ""}</td>${cases}<td>${ind.reduce((a, b) => a + b, 0)} (${ind.join("/")})</td>
+    return `<tr class="${t.id === winner ? "gagnante" : ""}"><td><b>${esc(t.name)}</b>${t.id === winner ? " 🏆" : ""}<br><small>${tailleEquipe(t.id)} joueurs</small></td>${cases}<td>${ind.reduce((a, b) => a + b, 0)} (${ind.join("/")})</td>
       <td><button class="btn discret" data-a="renommer" data-id="${t.id}">Renommer</button> <button class="btn discret" data-a="supprimer" data-id="${t.id}">Supprimer</button></td></tr>`;
   }).join("");
 }

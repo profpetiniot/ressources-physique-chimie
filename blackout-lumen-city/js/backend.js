@@ -4,8 +4,8 @@ import { CONFIG } from "./config.js";
 
 export async function connecter(options = {}) {
   const module = CONFIG.MODE === "firebase"
-    ? await import("./backend-firebase.js")
-    : await import("./backend-demo.js");
+    ? await import("./backend-firebase.js?v=2")
+    : await import("./backend-demo.js?v=2");
   const infos = await module.init(options);
   return { ...module, ...infos, mode: CONFIG.MODE };
 }

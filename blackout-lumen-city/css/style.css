@@ -69,6 +69,13 @@ b, strong { font-weight: 700; }
 .accueil-haut p { max-width: 760px; color: #c5d4f2; margin: 0; }
 .accueil-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
 .code-equipe { font: 800 46px var(--mono); letter-spacing: .3em; color: var(--cyan); text-shadow: 0 0 18px rgba(60, 240, 255, .6); margin: 6px 0 14px; }
+/* nombre de joueurs de la brigade */
+.taille { border: 0; padding: 0; margin: 0 0 14px; } .taille legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.taille div { display: flex; gap: 10px; } .taille label { flex: 1; position: relative; cursor: pointer; }
+.taille input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.taille span { display: grid; place-items: center; height: 50px; border-radius: 12px; border: 1px solid rgba(60, 240, 255, .35); background: rgba(3, 8, 22, .7); font: 800 22px Inter, sans-serif; }
+.taille label:hover span { border-color: var(--cyan); } .taille input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.taille input:checked + span { background: linear-gradient(135deg, var(--cyan), var(--vio)); color: #061024; box-shadow: 0 0 22px rgba(60, 240, 255, .5); }
 .lettres { display: flex; gap: 12px; margin: 12px 0 18px; }
 .lettres button { width: 64px; height: 64px; border-radius: 16px; border: 1px solid rgba(60, 240, 255, .4); background: rgba(3, 8, 22, .6); color: var(--txt); font: 800 28px Inter, sans-serif; cursor: pointer; }
 .lettres button[aria-pressed="true"] { background: linear-gradient(135deg, var(--cyan), var(--vio)); color: #061024; box-shadow: 0 0 22px rgba(60, 240, 255, .5); }
@@ -96,6 +103,7 @@ b, strong { font-weight: 700; }
 .indice { background: rgba(255, 61, 242, .08); border: 1px solid rgba(255, 61, 242, .3); border-radius: 12px; padding: 10px 14px; }
 
 /* Carte du joueur */
+.documents { display: grid; gap: 22px; min-width: 0; } .numero { font-size: 13px; font-weight: 700; color: var(--cyan); margin: 0 0 2px; }
 .carte-joueur { position: relative; padding: 22px 24px; }
 .carte-joueur header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
 .sceau { flex: none; width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; font: 800 27px Inter, sans-serif; color: #061024; background: linear-gradient(135deg, var(--cyan), var(--vio)); box-shadow: 0 0 22px rgba(60, 240, 255, .45); }

@@ -38,3 +38,9 @@ Limites à connaître
   - Données : un identifiant anonyme, le nom d'équipe et l'avancement sont enregistrés dans Firebase (Google,
     base en Europe) le temps de la partie. Réinitialiser le jeu efface les équipes. Voir la page
     « Mentions légales et confidentialité » du site (mentions-legales.html).
+
+Équipes de 2, 3 ou 4 joueurs
+  - Le nombre de joueurs est demandé à la création de l'équipe. Les énigmes, les cartes, les indices et les codes sont les mêmes :
+    seule la répartition des 4 cartes change (à 2 : deux chacun ; à 3 : un élève en a deux, pas toujours le même).
+  - La répartition, site par site, se règle dans js/repartition.js.
+  - Le nombre de joueurs ne peut pas être modifié ensuite : en cas d'erreur, supprimer l'équipe dans l'espace enseignant et la recréer.

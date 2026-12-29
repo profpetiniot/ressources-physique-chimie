@@ -1,7 +1,8 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés */
-import { connecter, identite } from "./backend.js";
+import { connecter, identite } from "./backend.js?v=2";
 import { ENIGMES, SEL } from "./enigmes.js";
 import { SCENES, SCENE_ATTENTE, sceneRallumage } from "./scenes.js?v=3";
+import { tailleEquipe, cartesDe } from "./repartition.js?v=1";
 import { sha256 } from "./sha256.js";
 import { rendreCarte, mmss, messageErreur, esc } from "./common.js";
 
@@ -20,6 +21,18 @@ $("#scene-attente").innerHTML = SCENE_ATTENTE();
 /* Les 5 voyants de portes dans la barre du haut. */
 function majPortes(stage) {
   $("#portes").innerHTML = ENIGMES.map(e => `<span class="porte${e.n <= stage ? " ok" : e.n === stage + 1 ? " ici" : ""}" title="Porte ${e.n} : ${esc(e.zone)}">${e.n}</span>`).join("");
+}
+
+/* Les cartes du joueur (une ou deux selon le nombre de joueurs). */
+const taille = tailleEquipe(id.teamId);
+function rendreCartes(n) {
+  const cartes = cartesDe(n, id.lettre, taille).map(l => ENIGMES[n - 1].cartes[l]), deux = cartes.length > 1;
+  const reste = deux ? "les deux autres" : "les trois autres", qui = taille === 2 ? "L'autre élève de la brigade a" : "Les autres élèves de la brigade ont";
+  $("#documents").classList.toggle("deux", deux); $("#documents").scrollTop = 0;
+  $("#documents").innerHTML = cartes.map((c, i) => `<article class="panneau carte-joueur" aria-labelledby="doc-${i}">
+    <header><div class="sceau">${esc(id.lettre)}</div><div>${deux ? `<p class="numero">Carte ${i + 1} sur 2</p>` : ""}<h3 id="doc-${i}">${c.titre}</h3>
+      ${i ? "" : `<p class="consigne">${deux ? "Vous avez deux cartes." : "Cette carte est la vôtre."} ${qui} ${reste}.</p>`}</div></header>
+    <div class="contenu">${c.html}</div></article>`).join("");
 }
 
 let teams = null, game = null, gagnant = null, affichee = 0, verrouJusqu = 0, erreurs = 0, vusIndices = {}, tempsEcoule = false, envoi = false, finale = false;
@@ -65,13 +78,13 @@ async function rendre() {
 
 function afficherEnigme(n) {
   affichee = n; erreurs = 0; verrouJusqu = 0;
-  const e = ENIGMES[n - 1], carte = e.cartes[id.lettre];
+  const e = ENIGMES[n - 1];
   $("#scene-zone").innerHTML = SCENES[n]();
   $("#zone-info").textContent = `Porte ${n} sur 5 · ${e.zone} · ${e.chapitres}`;
   $("#zone-titre").textContent = e.titre;
   $("#histoire").textContent = e.histoire;
   $("#question").textContent = e.question;
-  $("#carte-lettre").textContent = id.lettre; $("#carte-titre").textContent = carte.titre; $("#carte-contenu").innerHTML = carte.html;
+  rendreCartes(n);
   $("#message").textContent = ""; $("#message").className = "message";
   const zone = $("#chiffres"); zone.innerHTML = "";
   for (let i = 0; i < e.chiffres; i++) {

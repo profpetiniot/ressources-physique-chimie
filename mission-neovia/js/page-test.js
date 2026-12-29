@@ -1,7 +1,7 @@
 /* © 2026 Claude PETINIOT – Tous droits réservés
    Test pas à pas de l'installation. Chaque ligne passe au vert (réussi) ou au rouge (à corriger). */
 import { CONFIG } from "./config.js";
-import { connecter } from "./backend.js";
+import { connecter } from "./backend.js?v=2";
 import { messageErreur } from "./common.js?v=2";
 
 const liste = document.getElementById("resultats");
