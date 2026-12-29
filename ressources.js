@@ -331,7 +331,7 @@ const RESSOURCES = [
     code: "",
     partie: "Chimie",
     titre: "Escape Game de fin de séquence",
-    description: "La chasse au trésor des sciences : escape game en équipes de 4 (45 minutes), 5 énigmes pour réviser les chapitres A1, A2, A3 et B1 en mettant ses connaissances en commun.",
+    description: "La chasse au trésor des sciences : escape game en équipes de 2 à 4 joueurs (45 minutes), 5 énigmes pour réviser les chapitres A1, A2, A3 et B1 en mettant ses connaissances en commun.",
     motsCles: "escape game jeu d'évasion chasse au trésor énigmes équipe révisions fin de séquence matériaux états de la matière masse volume",
     liens: {
       escape: [
@@ -372,7 +372,7 @@ const RESSOURCES = [
     code: "",
     partie: "Électricité",
     titre: "Escape Game de fin de séquence",
-    description: "Blackout sur Lumen City : escape game en équipes de 4 (45 minutes), rallumer une ville plongée dans le noir en résolvant 5 énigmes sur les chapitres E1 à E4.",
+    description: "Blackout sur Lumen City : escape game en équipes de 2 à 4 joueurs (45 minutes), rallumer une ville plongée dans le noir en résolvant 5 énigmes sur les chapitres E1 à E4.",
     motsCles: "escape game jeu d'évasion blackout Lumen City énigmes équipe révisions fin de séquence électricité circuit intensité tension résistance loi d'Ohm",
     liens: {
       escape: [
@@ -409,7 +409,7 @@ const RESSOURCES = [
     code: "",
     partie: "Électricité",
     titre: "Escape Game de fin de séquence",
-    description: "Mission Néovia 2050 : escape game en équipes de 4 (45 minutes), convertir une vallée à l'objectif zéro carbone en résolvant 5 énigmes sur les chapitres En1, C1, C2, E1 et E3.",
+    description: "Mission Néovia 2050 : escape game en équipes de 2 à 4 joueurs (45 minutes), convertir une vallée à l'objectif zéro carbone en résolvant 5 énigmes sur les chapitres En1, C1, C2, E1 et E3.",
     motsCles: "escape game jeu d'évasion Mission Néovia 2050 zéro carbone climat énigmes équipe révisions fin de séquence énergie conservation rendement centrale alternateur combustion dioxyde de carbone effet de serre puissance électrique kWh",
     liens: {
       escape: [
