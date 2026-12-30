@@ -215,6 +215,29 @@ const RESSOURCES = [
     }
   },
   {
+    niveau: "4e",
+    type: "cours",
+    code: "C2",
+    partie: "Chimie",
+    titre: "L'air, un mélange de molécules",
+    description: "Chapitre C2 : l'atmosphère, la composition précise et simplifiée de l'air, la masse des gaz, la pression d'un gaz et sa mesure.",
+    motsCles: "cours air atmosphère troposphère ozone UV diazote dioxygène argon dioxyde de carbone mélange composition pourcentage masse litre gaz dense butane pression pascal hectopascal bar millibar conversion manomètre baromètre compression détente cloche à vide molécules animation",
+    liens: {
+      pdf: "pdf/C2-l-air-un-melange-de-molecules-4e.pdf",
+      carte: "interactif/C2-carte-mentale-l-air-4e.html",
+      activite: [
+        { texte: "Activité interactive : la composition de l'air", url: "interactif/C2-activite-composition-de-l-air-4e.html" },
+        { texte: "Activité interactive : la pression d'un gaz", url: "interactif/C2-activite-pression-des-gaz-4e.html" }
+      ],
+      quiz: "interactif/C2-quiz-l-air-4e.html",
+      exercices: "interactif/C2-exercices-l-air-4e.html",
+      animation: [
+        { texte: "Animation : la composition de l'air", url: "interactif/C2-animation-composition-de-l-air-4e.html" },
+        { texte: "Animation : la pression d'un gaz", url: "interactif/C2-animation-pression-des-gaz-4e.html" }
+      ]
+    }
+  },
+  {
     niveau: "3e",
     type: "cours",
     code: "En1",

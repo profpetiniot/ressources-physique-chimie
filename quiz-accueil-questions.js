@@ -671,6 +671,68 @@ Q("4e","C1","Lors d'un changement d'état, qu'est-ce qui change à l'échelle de
  ["Le nombre de molécules","Le nombre de molécules ne change pas : c'est pour cela que la masse se conserve."],
  ["La taille des molécules","Les molécules gardent les mêmes dimensions."]);
 
+/* ---------- C2 · L'air, un mélange de molécules ---------- */
+Q("4e","C2","Qu'est-ce que l'air ?",
+ ["Un mélange de plusieurs gaz","L'air contient du diazote, du dioxygène, de l'argon, du dioxyde de carbone…"],
+ ["Un corps pur","Un corps pur ne contient qu'une seule sorte de molécule ; l'air en contient plusieurs."],
+ ["Un seul gaz : le dioxygène","Le dioxygène ne représente qu'environ 1/5 de l'air."],
+ ["Du vide","L'air est de la matière : il est formé de molécules et il a une masse."]);
+Q("4e","C2","Quel est le gaz le plus abondant dans l'air ?",
+ ["Le diazote","Il représente environ 78 % du volume de l'air."],
+ ["Le dioxygène","Il est indispensable pour respirer, mais il ne représente qu'environ 21 % de l'air."],
+ ["Le dioxyde de carbone","Il n'y en a qu'environ 0,04 % dans l'air."],
+ ["L'argon","L'argon représente moins de 1 % de l'air."]);
+Q("4e","C2","Quelle est la composition simplifiée de l'air, en volume ?",
+ ["80 % de diazote et 20 % de dioxygène","C'est 4/5 de diazote et 1/5 de dioxygène."],
+ ["20 % de diazote et 80 % de dioxygène","C'est l'inverse : le diazote est le plus abondant."],
+ ["50 % de diazote et 50 % de dioxygène","Il y a 4 fois plus de diazote que de dioxygène, pas autant."],
+ ["100 % de dioxygène","L'air est un mélange, surtout formé de diazote."]);
+Q("4e","C2","Quel volume de dioxygène y a-t-il dans 100 L d'air (composition simplifiée) ?",
+ ["20 L","Le dioxygène représente 20 % de l'air : 100 × 20/100 = 20 L."],
+ ["80 L","80 L est le volume de diazote."],
+ ["100 L","L'air n'est pas formé que de dioxygène."],
+ ["5 L","Le dioxygène représente 1/5 de l'air : 100 ÷ 5 = 20 L."]);
+Q("4e","C2","Un récipient contient 12 molécules de diazote. Combien de molécules de dioxygène faut-il ajouter pour obtenir de l'air ?",
+ ["3","Il y a 4 fois plus de diazote que de dioxygène dans l'air : 12 = 4 × 3."],
+ ["12","Il n'y a pas autant de dioxygène que de diazote dans l'air."],
+ ["48","C'est le diazote qui est 4 fois plus abondant, pas le dioxygène."],
+ ["4","4 × 4 = 16 : il faudrait 16 molécules de diazote."]);
+Q("4e","C2","Comment s'appelle la couche de gaz qui entoure la Terre ?",
+ ["L'atmosphère","Elle est retenue autour de la Terre par l'attraction terrestre."],
+ ["La couche d'ozone","La couche d'ozone n'est qu'une petite partie de l'atmosphère."],
+ ["La troposphère","La troposphère est seulement la couche la plus basse de l'atmosphère."],
+ ["L'espace","L'espace commence là où il n'y a presque plus d'air."]);
+Q("4e","C2","L'air a-t-il une masse ?",
+ ["Oui : 1 L d'air a une masse d'environ 1,3 g","Valeur à 0 °C et à la pression atmosphérique normale."],
+ ["Non, il est invisible","Invisible ne veut pas dire sans masse : l'air est formé de molécules."],
+ ["Non, puisqu'on ne le sent pas","Pèse un ballon dégonflé, puis bien gonflé : sa masse augmente."],
+ ["Oui : 1 L d'air a une masse d'environ 1 kg","C'est 1 L d'eau qui a une masse de 1 kg. L'air est beaucoup plus léger."]);
+Q("4e","C2","Que traduit la pression d'un gaz enfermé dans un récipient ?",
+ ["Les chocs de ses molécules contre les parois","Plus ces chocs sont nombreux et violents, plus la pression est grande."],
+ ["La taille de ses molécules","La taille des molécules ne change pas quand la pression change."],
+ ["La couleur du gaz","La couleur n'a pas de rapport avec la pression."],
+ ["La masse du récipient","La pression dépend du gaz, pas de la masse du récipient."]);
+Q("4e","C2","Quelle est l'unité légale de la pression ?",
+ ["Le pascal (Pa)","On utilise aussi le bar : 1 bar = 100 000 Pa."],
+ ["Le newton (N)","Le newton est l'unité de la force."],
+ ["Le gramme (g)","Le gramme est une unité de masse."],
+ ["Le litre (L)","Le litre est une unité de volume."]);
+Q("4e","C2","Avec quel appareil mesure-t-on la pression atmosphérique ?",
+ ["Un baromètre","Le manomètre, lui, mesure la pression d'un gaz enfermé."],
+ ["Un manomètre","Le manomètre mesure la pression d'un gaz enfermé, dans un pneu par exemple."],
+ ["Un thermomètre","Le thermomètre mesure la température."],
+ ["Une balance","La balance mesure la masse."]);
+Q("4e","C2","Combien vaut environ la pression atmosphérique au niveau de la mer ?",
+ ["1 000 hPa","C'est environ 1 bar, soit 100 000 Pa."],
+ ["1 Pa","1 Pa est une pression très faible : la pression atmosphérique vaut environ 100 000 Pa."],
+ ["100 bar","La pression atmosphérique vaut environ 1 bar."],
+ ["0 hPa","0 hPa correspondrait à un vide parfait."]);
+Q("4e","C2","Comment peut-on augmenter la pression du gaz enfermé dans une seringue bouchée ?",
+ ["En poussant le piston","Le volume diminue : c'est une compression, les chocs contre les parois sont plus nombreux."],
+ ["En tirant le piston","Le volume augmente : c'est une détente, la pression diminue."],
+ ["En refroidissant le gaz","Les molécules vont moins vite : la pression diminue."],
+ ["En retournant la seringue","Ni le volume, ni la température, ni le nombre de molécules ne changent."]);
+
 /* ===================================================================== 3e */
 /* ---------- En1 · Notion d'énergie ---------- */
 Q("3e","En1","Quelle est l'unité de l'énergie dans le système international ?",
